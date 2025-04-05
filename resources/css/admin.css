@@ -1,0 +1,222 @@
+/* Admin Panel Custom Styles */
+:root {
+  --primary-color: #198754;
+  --primary-light: #e8f5e9;
+  --primary-dark: #166c43;
+  --white: #ffffff;
+  --light-gray: #f8f9fa;
+  --border-color: #e9ecef;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  overflow-x: hidden;
+}
+
+/* Wrapper */
+.wrapper {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* Sidebar */
+#sidebar {
+  min-width: 250px;
+  max-width: 250px;
+  background: var(--primary-color);
+  color: var(--white);
+  transition: all 0.3s;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+
+#sidebar.active {
+  margin-left: -250px;
+}
+
+#sidebar .sidebar-header {
+  padding: 20px;
+  background: var(--primary-dark);
+  text-align: center;
+}
+
+#sidebar .sidebar-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+#sidebar .logo-small {
+  display: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+#sidebar .sidebar-profile {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#sidebar .profile-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  border: 3px solid var(--white);
+  object-fit: cover;
+}
+
+#sidebar .profile-info h5 {
+  margin-bottom: 5px;
+  font-size: 1rem;
+}
+
+#sidebar .profile-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+#sidebar ul.components {
+  padding: 20px 0;
+}
+
+#sidebar ul li a {
+  padding: 10px 20px;
+  display: block;
+  color: var(--white);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+#sidebar ul li a:hover {
+  background: var(--primary-dark);
+}
+
+#sidebar ul li.active > a {
+  background: var(--primary-dark);
+  border-left: 4px solid var(--white);
+}
+
+#sidebar ul li a i {
+  margin-right: 10px;
+  width: 20px;
+  text-align: center;
+}
+
+#sidebar ul li a span {
+  display: inline-block;
+}
+
+#sidebar ul.collapse.list-unstyled {
+  padding-left: 30px;
+}
+
+#sidebar ul.collapse.list-unstyled a {
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+/* Content */
+#content {
+  width: 100%;
+  min-height: 100vh;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  padding: 15px 10px;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+#sidebarCollapse {
+  background-color: var(--primary-color);
+  border: none;
+}
+
+#sidebarCollapse:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Cards */
+.card {
+  border-radius: 10px;
+  margin-bottom: 20px;
+  transition: all 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-header {
+  border-radius: 10px 10px 0 0 !important;
+  padding: 15px 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #sidebar {
+      margin-left: -250px;
+      position: fixed;
+      z-index: 1050;
+  }
+  
+  #sidebar.active {
+      margin-left: 0;
+  }
+  
+  #content {
+      width: 100%;
+  }
+  
+  #sidebarCollapse span {
+      display: none;
+  }
+}
+
+/* Dropdown menus */
+.dropdown-menu {
+  border: none;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  border-radius: 0.5rem;
+}
+
+.dropdown-item:active {
+  background-color: var(--primary-color);
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  background-color: transparent;
+  padding: 0;
+}
+
+.breadcrumb-item a {
+  color: var(--primary-color);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}

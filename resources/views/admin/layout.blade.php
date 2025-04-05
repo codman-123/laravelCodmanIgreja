@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>@yield('title', 'Painel Administrativo - Igreja')</title>
+
+    <!-- Vite Assets -->
+    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    
+    <!-- Additional Styles -->
+    @stack('styles')
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="active">
+            <div class="sidebar-header">
+                <h3>Igreja Graça</h3>
+                <div class="logo-small">IG</div>
+            </div>
+
+           
+
+            <ul class="list-unstyled components">
+                <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
+                    <a href=""><i class="fas fa-home"></i> <span>Dashboard</span></a>
+                </li>
+                <li>
+                    <a href="#cultoSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                        <i class="fas fa-church"></i> <span>Acadêmico</span>
+                    </a>
+                    <ul class="collapse list-unstyled" id="cultoSubmenu">
+                        <li>
+                            <a href="#"><i class="fas fa-calendar-check"></i> Cursos</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-microphone"></i> Disciplinas</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-book-open"></i> Turmas</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-book-open"></i> Matrículas</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#membrosSubmenu" >
+                        <i class="fas fa-users"></i> <span>Avaliações</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#membrosSubmenu" >
+                        <i class="fas fa-users"></i> <span>Atividades</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#membrosSubmenu" >
+                        <i class="fas fa-users"></i> <span>Documentos</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#membrosSubmenu" >
+                        <i class="fas fa-users"></i> <span>Frequência</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#ministeriosSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                        <i class="fas fa-hands-helping"></i> <span>Usuários</span>
+                    </a>
+                    <ul class="collapse list-unstyled" id="ministeriosSubmenu">
+                        <li>
+                            <a href="#"><i class="fas fa-music"></i>Sub-admin</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-music"></i> Professores</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-child"></i> Alunos</a>
+                        </li>
+                       
+                    </ul>
+                </li>
+
+            </ul>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content">
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <div class="container-fluid">
+                    
+                    <button type="button" id="sidebarCollapse" class="btn btn-success">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <div class="ms-auto d-flex align-items-center">
+                        <div class="dropdown me-3 position-relative">
+                            <a href="#" class="text-dark position-relative" id="messageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-envelope fa-lg"></i>
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    5
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="messageDropdown">
+                                <li><h6 class="dropdown-header">Mensagens</h6></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#">
+                                    <div class="d-flex">
+                                        <img src="{{ asset('images/member1.jpg') }}" alt="Membro" class="rounded-circle me-2" width="40">
+                                        <div>
+                                            <p class="mb-0 fw-bold">Maria Silva</p>
+                                            <p class="mb-0 small text-muted">Preciso de ajuda com...</p>
+                                            <p class="mb-0 small text-muted">Há 5 minutos</p>
+                                        </div>
+                                    </div>
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#">
+                                    <div class="d-flex">
+                                        <img src="{{ asset('images/member2.jpg') }}" alt="Membro" class="rounded-circle me-2" width="40">
+                                        <div>
+                                            <p class="mb-0 fw-bold">José Santos</p>
+                                            <p class="mb-0 small text-muted">Sobre o evento de...</p>
+                                            <p class="mb-0 small text-muted">Há 30 minutos</p>
+                                        </div>
+                                    </div>
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-center" href="#">Ver todas as mensagens</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dropdown me-3 position-relative">
+                            <a href="#" class="text-dark position-relative" id="notificationDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-bell fa-lg"></i>
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    3
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationDropdown">
+                                <li><h6 class="dropdown-header">Notificações</h6></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#">
+                                    <div class="d-flex">
+                                        <div class="bg-success text-white rounded-circle p-2 me-2">
+                                            <i class="fas fa-calendar-check"></i>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0">Novo evento adicionado</p>
+                                            <p class="mb-0 small text-muted">Há 10 minutos</p>
+                                        </div>
+                                    </div>
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#">
+                                    <div class="d-flex">
+                                        <div class="bg-primary text-white rounded-circle p-2 me-2">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div>
+                                            <p class="mb-0">5 novos membros registrados</p>
+                                            <p class="mb-0 small text-muted">Há 3 horas</p>
+                                        </div>
+                                    </div>
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-center" href="#">Ver todas as notificações</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="dropdown">
+                            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="" alt="Admin" class="rounded-circle me-2" width="40">
+                                <span>Pastor João</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu Perfil</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i> Sair</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="container-fluid p-4">
+                @yield('content')
+            </div>
+    </div>
+
+    <!-- Additional Scripts -->
+    @stack('scripts')
+</body>
+</html>
