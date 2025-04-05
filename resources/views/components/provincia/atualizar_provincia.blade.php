@@ -1,0 +1,25 @@
+<div class="modal fade" id="modalCurso" tabindex="-1" aria-labelledby="modalCursoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-light">
+        <h5 class="modal-title text-success fw-bold" id="modalCursoLabel">Novo Registro</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <form id="formCurso" method="" action="">
+        <div class="modal-body">
+          <!-- Conteúdo do formulário -->
+          <div class="mb-3">
+            <label for="nomeCurso" class="form-label">Nome</label>
+            <input type="text" class="form-control" id="nomeCurso" name="nome" required>
+          </div>
+           
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-success">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+

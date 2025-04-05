@@ -9,8 +9,7 @@
 
     <!-- Vite Assets -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
-    
-    <!-- Additional Styles -->
+
     @stack('styles')
 </head>
 <body>
@@ -22,74 +21,94 @@
                 <div class="logo-small">IG</div>
             </div>
 
-           
-
             <ul class="list-unstyled components">
                 <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
-                    <a href=""><i class="fas fa-home"></i> <span>Dashboard</span></a>
+                    <a href=""><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
                 </li>
+
                 <li>
                     <a href="#cultoSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                         <i class="fas fa-church"></i> <span>Acadêmico</span>
                     </a>
                     <ul class="collapse list-unstyled" id="cultoSubmenu">
                         <li>
-                            <a href="#"><i class="fas fa-calendar-check"></i> Cursos</a>
+                            <a href="#"><i class="fas fa-book"></i> Cursos</a>
                         </li>
                         <li>
-                            <a href="#"><i class="fas fa-microphone"></i> Disciplinas</a>
+                            <a href="#"><i class="fas fa-chalkboard-teacher"></i> Disciplinas</a>
                         </li>
                         <li>
-                            <a href="#"><i class="fas fa-book-open"></i> Turmas</a>
+                            <a href="#"><i class="fas fa-users"></i> Turmas</a>
                         </li>
                         <li>
-                            <a href="#"><i class="fas fa-book-open"></i> Matrículas</a>
+                            <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
                         </li>
                     </ul>
                 </li>
 
                 <li>
-                    <a href="#membrosSubmenu" >
-                        <i class="fas fa-users"></i> <span>Avaliações</span>
+                    <a href="#avaliacoesSubmenu">
+                        <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
+                    </a>
+            
+                </li>
+
+                <li>
+                    <a href="#atividadesSubmenu" >
+                        <i class="fas fa-clipboard"></i> <span>Atividades</span>
+                    </a>
+                   
+                </li>
+
+                <li>
+                    <a href="#documentosSubmenu">
+                        <i class="fas fa-file-alt"></i> <span>Documentos</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="#membrosSubmenu" >
-                        <i class="fas fa-users"></i> <span>Atividades</span>
+                    <a href="#frequenciaSubmenu">
+                        <i class="fas fa-calendar-check"></i> <span>Frequência</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="#membrosSubmenu" >
-                        <i class="fas fa-users"></i> <span>Documentos</span>
+                    <a href="#provinciaSubmenu" >
+                        <i class="fas fa-map-marker-alt"></i> <span>Províncias</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="#membrosSubmenu" >
-                        <i class="fas fa-users"></i> <span>Frequência</span>
+                    <a href="#municipiosSubmenu">
+                        <i class="fas fa-map-pin"></i> <span>Municípios</span>
                     </a>
+
                 </li>
+
+                <li>
+                    <a href="#municipiosSubmenu">
+                        <i class="fas fa-map-pin"></i> <span>Sede</span>
+                    </a>
+
+                </li>
+
 
                 <li>
                     <a href="#ministeriosSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
-                        <i class="fas fa-hands-helping"></i> <span>Usuários</span>
+                        <i class="fas fa-users-cog"></i> <span>Usuários</span>
                     </a>
                     <ul class="collapse list-unstyled" id="ministeriosSubmenu">
                         <li>
-                            <a href="#"><i class="fas fa-music"></i>Sub-admin</a>
+                            <a href="#"><i class="fas fa-user-shield"></i> Sub-admin</a>
                         </li>
                         <li>
-                            <a href="#"><i class="fas fa-music"></i> Professores</a>
+                            <a href="#"><i class="fas fa-user-tie"></i> Professores</a>
                         </li>
                         <li>
                             <a href="#"><i class="fas fa-child"></i> Alunos</a>
                         </li>
-                       
                     </ul>
                 </li>
-
             </ul>
         </nav>
 
@@ -98,7 +117,6 @@
             <!-- Navbar -->
             <nav class="navbar navbar-expand-lg navbar-light">
                 <div class="container-fluid">
-                    
                     <button type="button" id="sidebarCollapse" class="btn btn-success">
                         <i class="fas fa-bars"></i>
                     </button>
@@ -197,6 +215,7 @@
             <div class="container-fluid p-4">
                 @yield('content')
             </div>
+        </div>
     </div>
 
     <!-- Additional Scripts -->
