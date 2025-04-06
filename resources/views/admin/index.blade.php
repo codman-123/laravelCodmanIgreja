@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Dashboard - Painel Administrativo')
+@section('title', 'Dashboard - Painel - Administrativo')
 
 @section('content')
 <div class="row mb-4">

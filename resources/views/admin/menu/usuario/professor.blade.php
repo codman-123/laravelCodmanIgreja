@@ -5,6 +5,7 @@
 @section('content')
 
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
+    @include('components.usuario.professor.excluir.excluir')
     @include('components.usuario.professor.modal_professor')
 </div>
 
@@ -93,31 +94,9 @@
                                         </a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#deleteModal1">
-                                            <i class="fas fa-trash-alt me-2 text-danger"></i> Excluir
-                                        </a>
+                                        @include('components.usuario.professor.excluir.botao_excluir')
                                     </li>
                                 </ul>
-                            </div>
-
-                            <!-- Modal de Confirmação de Exclusão -->
-                            <div class="modal fade" id="deleteModal1" tabindex="-1" aria-labelledby="deleteModalLabel1" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="deleteModalLabel1">Confirmar Exclusão</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <p>Tem certeza que deseja excluir o item <strong>João</strong>?</p>
-                                            <p class="text-danger"><small>Esta ação não pode ser desfeita.</small></p>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                                            <button type="button" class="btn btn-danger">Excluir</button>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </td>
                     </tr>
@@ -148,31 +127,9 @@
                                         </a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#deleteModal2">
-                                            <i class="fas fa-trash-alt me-2 text-danger"></i> Excluir
-                                        </a>
+                                        @include('components.usuario.professor.excluir.botao_excluir')
                                     </li>
                                 </ul>
-                            </div>
-
-                            <!-- Modal de Confirmação de Exclusão -->
-                            <div class="modal fade" id="deleteModal2" tabindex="-1" aria-labelledby="deleteModalLabel2" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="deleteModalLabel2">Confirmar Exclusão</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <p>Tem certeza que deseja excluir o item <strong>Ana</strong>?</p>
-                                            <p class="text-danger"><small>Esta ação não pode ser desfeita.</small></p>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                                            <button type="button" class="btn btn-danger">Excluir</button>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </td>
                     </tr>

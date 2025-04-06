@@ -4,7 +4,8 @@
 
 @section('content')
 
-<div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
+<div class="container-fluid mt-4 mb-4">
+    @include('components.academico.disciplina.excluir.excluir')
     @include('components.academico.disciplina.modal_disciplina')
 </div>
 
@@ -20,8 +21,7 @@
     </div>
 </div>
 
-
-<div class="card">
+<div class="card w-100">
     <div class="card-header d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center">
             <!-- Campo de pesquisa -->
@@ -41,11 +41,11 @@
         </div>
         
         @include('components.academico.disciplina.botao_disciplina')
-        
     </div>
+
     <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-hover">
+        <div class="table-responsive w-100">
+            <table class="table table-hover w-100">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
@@ -58,53 +58,26 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Dados fixos -->
                     <tr>
                         <td>1</td>
                         <td>João</td>
                         <td>Curso de Matemática Avançada</td>
                         <td>08:00</td>
                         <td>Keith</td>
-                        <td>
-                            <span class="badge bg-success">Ativo</span>
-                        </td>
+                        <td><span class="badge bg-success">Ativo</span></td>
                         <td class="d-flex justify-content-center align-items-center">
                             <div class="dropdown action-dropdown">
-                                <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                <button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="fas fa-ellipsis-v"></i>
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
+                                <ul class="dropdown-menu dropdown-menu-end">
                                     <li>
-                                        <a class="dropdown-item" href="#">
-                                            <i class="fas fa-edit me-2 text-primary"></i> Editar
-                                        </a>
+                                        <a class="dropdown-item" href="#"><i class="fas fa-edit me-2 text-primary"></i> Editar</a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#deleteModal1">
-                                            <i class="fas fa-trash-alt me-2 text-danger"></i> Excluir
-                                        </a>
+                                        @include('components.academico.disciplina.excluir.botao_excluir')
                                     </li>
                                 </ul>
-                            </div>
-
-                            <!-- Modal de Confirmação de Exclusão -->
-                            <div class="modal fade" id="deleteModal1" tabindex="-1" aria-labelledby="deleteModalLabel1" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="deleteModalLabel1">Confirmar Exclusão</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <p>Tem certeza que deseja excluir o item <strong>João</strong>?</p>
-                                            <p class="text-danger"><small>Esta ação não pode ser desfeita.</small></p>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                                            <button type="button" class="btn btn-danger">Excluir</button>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </td>
                     </tr>
@@ -114,50 +87,24 @@
                         <td>Curso de Física Geral</td>
                         <td>10:00</td>
                         <td>Esmael</td>
-                        <td>
-                            <span class="badge bg-success">Ativo</span>
-                        </td>
+                        <td><span class="badge bg-success">Ativo</span></td>
                         <td class="d-flex justify-content-center align-items-center">
                             <div class="dropdown action-dropdown">
-                                <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                                <button class="btn btn-sm btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="fas fa-ellipsis-v"></i>
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
+                                <ul class="dropdown-menu dropdown-menu-end">
                                     <li>
-                                        <a class="dropdown-item" href="#">
-                                            <i class="fas fa-edit me-2 text-primary"></i> Editar
-                                        </a>
+                                        <a class="dropdown-item" href="#"><i class="fas fa-edit me-2 text-primary"></i> Editar</a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#deleteModal2">
-                                            <i class="fas fa-trash-alt me-2 text-danger"></i> Excluir
-                                        </a>
+                                        @include('components.academico.disciplina.excluir.botao_excluir')
                                     </li>
                                 </ul>
                             </div>
-
-                            <!-- Modal de Confirmação de Exclusão -->
-                            <div class="modal fade" id="deleteModal2" tabindex="-1" aria-labelledby="deleteModalLabel2" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="deleteModalLabel2">Confirmar Exclusão</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <p>Tem certeza que deseja excluir o item <strong>Ana</strong>?</p>
-                                            <p class="text-danger"><small>Esta ação não pode ser desfeita.</small></p>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                                            <button type="button" class="btn btn-danger">Excluir</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                         </td>
                     </tr>
-                    <!-- Adicione mais dados fixos conforme necessário -->
+                    <!-- Adicione mais linhas conforme necessário -->
                 </tbody>
             </table>
         </div>
@@ -170,7 +117,7 @@
     .action-dropdown .dropdown-menu {
         min-width: 120px;
     }
-    
+
     .action-dropdown .btn-icon {
         width: 32px;
         height: 32px;
@@ -183,21 +130,21 @@
         border: 1px solid #dee2e6;
         transition: all 0.3s ease;
     }
-    
+
     .action-dropdown .btn-icon:hover {
         background-color: #e9ecef;
     }
-    
+
     .action-dropdown .dropdown-item {
         padding: 0.5rem 1rem;
         font-size: 0.875rem;
     }
-    
+
     .table th {
         font-weight: 600;
         color: #495057;
     }
-    
+
     .badge {
         font-weight: 500;
         padding: 0.35em 0.65em;

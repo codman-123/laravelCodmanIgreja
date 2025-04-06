@@ -1,3 +1,8 @@
+<button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalCurso">
+  <i class="fas fa-plus-circle me-1"></i> Novo Registro
+</button>
+
+
 <div class="modal fade" id="modalCurso" tabindex="-1" aria-labelledby="modalCursoLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
