@@ -61,6 +61,11 @@ Route::get('/admin/menu/usuario/aluno', function () {
 
 
 
-Route::get('/', function () {
+Route::get('/admin', function () {
     return view('admin.index');
 });
+
+Route::get('/', function () {
+    return view('admin.registo');
+});
+
