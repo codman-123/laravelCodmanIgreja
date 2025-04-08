@@ -13,12 +13,19 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('nome');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
+            $table->string('bi')->unique();
+            $table->string('telefone')->unique();
+            $table->string('status');
             $table->string('password');
+            $table->string('data_nascimento');
+            $table->string('tipo');
+            $table->foreignId('sede_id')->references('id')->on("sedes");
+            $table->foreignId('nivel_acesso_id')->references('id')->on("niveis_acesso");
             $table->rememberToken();
             $table->timestamps();
+        
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
@@ -38,8 +45,8 @@ return new class extends Migration
     }
 
     /**
-     * Reverse the migrations.
-     */
+ * Reverse the migrations.
+ */
     public function down(): void
     {
         Schema::dropIfExists('users');
@@ -47,3 +54,7 @@ return new class extends Migration
         Schema::dropIfExists('sessions');
     }
 };
+
+
+
+
