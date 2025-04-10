@@ -15,18 +15,44 @@ class User extends Authenticatable
     /**
      * The attributes that are mass assignable.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'nome',
         'email',
+        'telefone',
+        'bi',
+        'status',
+        'tipo',
+        'data_nascimento',
+        'sede_id',
+        'nivel_acesso_id',
         'password',
     ];
 
+    
+    public function avaliacoes(){
+        return $this->hasMany(Avaliacao::class);
+    }
+    
+    public function nivelAcesso(){
+        return $this->belongsTo(NivelAcesso::class);
+    }
+    public function sede(){
+        return $this->belongsTo(Sede::class);
+    }
+
+    public function turmas(){
+        return $this->hasMany(Turma::class);
+    }
+
+    public function disciplinas(){
+        return $this->hasMany(Disciplina::class);
+    }
     /**
      * The attributes that should be hidden for serialization.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     protected $hidden = [
         'password',

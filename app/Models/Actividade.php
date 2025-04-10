@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Actividade extends Model
+{
+    protected $fillable = [
+        "nome",
+        "descricao",
+        "data_inicio",
+        "data_fim",
+        "local",
+        "sede_id",
+    ];
+
+    public function sede(){
+        return $this->belongsTo(Sede::class);
+    }
+}
