@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('provincias', function (Blueprint $table) {
             $table->id();
             $table->string("nome")->unique();
+            $table->string("sigla", 3)->unique();
             $table->timestamps();
         });
     }

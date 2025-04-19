@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('municipios', function (Blueprint $table) {
             $table->id();
-            $table->string("nome");
-            $table->foreignId("provincia_id")->references("id")->on("provincias");
+            $table->foreignId('provincia_id')->constrained('provincias')->onDelete('restrict');
+            $table->string('nome', 100);
             $table->timestamps();
-        });
+            $table->unique(['provincia_id', 'nome']);});
     }
 
     /**
