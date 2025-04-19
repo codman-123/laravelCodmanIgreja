@@ -68,4 +68,3 @@ Route::get('/admin', function () {
 Route::get('/', function () {
     return view('admin.registo');
 });
-
