@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\auth\NivelAcessoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/users', function () {
@@ -59,9 +60,15 @@ Route::get('/admin/menu/academico/curso', function () {
     return view('admin.menu.academico.curso');
 });
 
+Route::get('/admin/menu/academico/curso', function () {
+    return view('admin.menu.academico.curso');
+});
 
-Route::get('/admin/menu/academico/disciplina', function () {
-    return view('admin.menu.academico.disciplina');
+Route::prefix('admin/menu/acesso')->name('admin.acesso.')->group(function () {
+    Route::get('/index', [NivelAcessoController::class, 'index'])->name('index');
+    Route::post('/index', [NivelAcessoController::class, 'store'])->name('store');
+    Route::delete('/delete/{id}', [NivelAcessoController::class, 'delete'])->name('delete');
+    Route::put('/update/{id}', [NivelAcessoController::class, 'update'])->name('update');
 });
 
 Route::get('/admin/menu/academico/matricula', function () {
@@ -121,4 +128,5 @@ Route::get('/admin', function () {
 Route::get('/', function () {
     return view('admin.registo');
 });
+
 

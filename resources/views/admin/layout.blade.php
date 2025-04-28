@@ -107,6 +107,9 @@
                         <li>
                             <a href="#"><i class="fas fa-child"></i> Alunos</a>
                         </li>
+                        <li>
+                            <a href="#"><i class="fas fa-child"></i> Nível De Acesso</a>
+                        </li>
                     </ul>
                 </li>
             </ul>
