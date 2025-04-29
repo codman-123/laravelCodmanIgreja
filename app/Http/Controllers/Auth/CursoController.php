@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CursoRequest;
+use App\Http\Requests\CursoRequestUpdate;
 use App\Models\Curso;
+use App\Models\Sede;
+use App\Models\Status;
 use Illuminate\Http\Request;
 
 class CursoController extends Controller
@@ -15,9 +18,9 @@ class CursoController extends Controller
     public function index()
     {
         $cursos = Curso::all();
-        return response()->json([
-            "cursos" => $cursos,
-        ],200);
+        $sedes = Sede::all();
+        $status = Status::all();
+        return view('admin.menu.academico.curso',compact('cursos','sedes','status'));
     }
 
     /**
@@ -33,11 +36,9 @@ class CursoController extends Controller
      */
     public function store(CursoRequest $request)
     {
-        
-        $curso = Curso::create($request->all());
-        return response()->json([
-            "curso" => $curso,
-        ],200);
+        Curso::create($request->all());
+        session()->flash("curso.store","value");
+        return to_route('curso.index');
     }
 
     /**
@@ -46,9 +47,7 @@ class CursoController extends Controller
     public function show(string $id)
     {
         $curso = Curso::find($id);
-        return response()->json([
-            "curso" => $curso,
-        ],200);
+        
     }
 
     /**
@@ -56,19 +55,21 @@ class CursoController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $curso = Curso::find($id);
+        return response()->json([
+            "curso" => $curso,
+        ],200);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(CursoRequest $request, string $id)
+    public function update(CursoRequestUpdate $request, string $id)
     {
         $curso = Curso::find($id);
         $curso->update($request->all());
-        return response()->json([
-            "curso" => $curso,
-        ],200);
+        session()->flash("curso.update","value");
+        return to_route('curso.index');
     }
 
     /**
@@ -76,9 +77,8 @@ class CursoController extends Controller
      */
     public function destroy(string $id)
     {
-        $curso = Curso::destroy($id);
-        return response()->json([
-            "curso" => $curso,
-        ],200);
+        Curso::destroy($id);
+        session()->flash("curso.destroy","value");
+        return to_route('curso.index');
     }
 }

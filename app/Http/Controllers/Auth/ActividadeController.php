@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ActividadeRequest;
 use App\Models\Actividade;
+use App\Models\Sede;
 use Illuminate\Http\Request;
 
 class ActividadeController extends Controller
@@ -14,10 +15,9 @@ class ActividadeController extends Controller
      */
     public function index()
     {
-        $actvidades = Actividade::all();
-        return response()->json([
-            "actividades" => $actvidades,
-        ],200);
+        $actividades = Actividade::all();
+        $sedes = Sede::all();
+        return view('admin.menu.actividades.actividades',compact('sedes','actividades'));
     }
 
     /**
@@ -34,10 +34,9 @@ class ActividadeController extends Controller
     public function store(ActividadeRequest $request)
     {
         
-        $actvidade = Actividade::create($request->all());
-        return response()->json([
-            "actividade" => $actvidade,
-        ],200);
+        Actividade::create($request->all());
+        session()->flash("actividade.store","value");
+        return to_route('actividade.index');
     }
 
     /**
@@ -57,7 +56,14 @@ class ActividadeController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        
+        $actvidade = Actividade::find($id);
+        return response()->json(
+            [
+                "actividade" => $actvidade,
+            ],200
+        );
+        
     }
 
     /**
@@ -68,9 +74,8 @@ class ActividadeController extends Controller
         
         $actvidade = Actividade::find($id);
         $actvidade->update($request->all());
-        return response()->json([
-            "actividade" => $actvidade,
-        ],200);
+        session()->flash("actividade.update","value");
+        return to_route('actividade.index');   
     }
 
     /**
@@ -78,10 +83,8 @@ class ActividadeController extends Controller
      */
     public function destroy(string $id)
     {
-        
-        $actvidade = Actividade::destroy($id);
-        return response()->json([
-            "actividade" => $actvidade,
-        ],200);
+        Actividade::destroy($id);
+        session()->flash("actividade.destroy","value");
+        return to_route('actividade.index');
     }
 }

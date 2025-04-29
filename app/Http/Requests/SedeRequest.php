@@ -26,10 +26,10 @@ class SedeRequest extends FormRequest
             "telefone"=> "bail|required|unique:sedes,telefone,$this->telefone",
             "email" => "bail|required|email|unique:sedes,email,$this->email",
             "data_fundacao"=> "bail|required|date",
-            "capacadade_de_alunos" => "bail|required",
+            "capacidade_de_alunos" => "bail|required",
             "provincia_id" => "bail|required",
             "tipo" => "bail|required",
-            "status" => "bail|required",
+            "status_id" => "bail|required",
         ];
     }
 
@@ -39,12 +39,13 @@ class SedeRequest extends FormRequest
         return [
             "data_fundacao" => "data de fundação",
             "provincia_id" => "província",
+            "status_id" => "status",
         ];
     }
 
     public function messages()
     {
-        [
+        return [
             "required" => "O campo :attribute é obrigatório",
             "email.unique" => "Este :attribute Já Existe",
             "telefone.unique" => "Este :attribute Já Existe",

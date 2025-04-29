@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SedeRequest;
+use App\Http\Requests\SedeUpdateRequest;
+use App\Models\Provincia;
 use App\Models\Sede;
+use App\Models\Status;
 use Illuminate\Http\Request;
 
 class SedeController extends Controller
@@ -15,9 +18,9 @@ class SedeController extends Controller
     public function index()
     {
         $sedes = Sede::all();
-        return response()->json([
-            "sedes" => $sedes,
-        ],200);
+        $provincias = Provincia::all();
+        $status = Status::all();
+        return view('admin.menu.sede.sede',compact('sedes','provincias','status'));
     }
 
     /**
@@ -35,9 +38,8 @@ class SedeController extends Controller
     {
         
         $sede = Sede::create($request->all());
-        return response()->json([
-            "sede" => $sede,
-        ],200);
+        session()->flash('sede.store',"value");
+        return to_route('sede.index');
     }
 
     /**
@@ -56,20 +58,23 @@ class SedeController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $sede = Sede::find($id);
+        return response()->json(
+            [
+                "sede" => $sede,
+            ],200);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(SedeRequest $request, string $id)
+    public function update(SedeUpdateRequest $request, string $id)
     {
-        
         $sede = Sede::find($id);
         $sede->update($request->all());
-        return response()->json([
-            "sede" => $sede,
-        ],200);
+        
+        session()->flash('sede.update',"value");
+        return to_route('sede.index');
     }
 
     /**
@@ -78,8 +83,8 @@ class SedeController extends Controller
     public function destroy(string $id)
     {
         $sede = Sede::destroy($id);
-        return response()->json([
-            "sede" => $sede,
-        ],200);
+        
+        session()->flash('sede.destroy',"value");
+        return to_route('sede.index');
     }
 }

@@ -15,11 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string("nome")->unique();
             $table->text("descricao");
-            $table->date("horario_inicio");
-            $table->date("horario_fim");
-            $table->string("status");
+            $table->time("horario_inicio");
+            $table->time("horario_fim");
             $table->string("duracao");
             $table->foreignId("sede_id")->references("id")->on("sedes");
+            $table->foreignId("status_id")->references("id")->on("status");
             $table->timestamps();
         });
     }

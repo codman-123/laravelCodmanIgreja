@@ -22,11 +22,11 @@ class CursoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "nome" => "bail|required|unique:cursos,nome,$this->nome,",
+            "nome" => "bail|required|unique:cursos,nome,$this->nome",
             "descricao" => "bail|required",
-            "horario_inicio" => "bail|required|date", 
-            "horario_fim" => "bail|required|date", 
-            "status" => "bail|required",
+            "horario_inicio" => "bail|required", 
+            "horario_fim" => "bail|required", 
+            "status_id" => "bail|required",
             "duracao" => "bail|required",
             "sede_id" => "bail|required",
         ];
@@ -38,6 +38,7 @@ class CursoRequest extends FormRequest
             "horario_inicio" => "horário de início", 
             "horario_fim" => "horário de fim", 
             "sede_id" => "sede",
+            "status_id" => "status",
             "duracao" => "duração",
         ];
     }
