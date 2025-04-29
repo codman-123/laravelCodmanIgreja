@@ -8,13 +8,14 @@ class Provincia extends Model
 {
     protected $fillable = [
         "nome",
+        "sigla",
     ];
 
     public function municipios(){
         return $this->hasMany(Municipio::class);
     }
 
-    
+
     public function sede(){
         return $this->hasMany(Sede::class);
     }
