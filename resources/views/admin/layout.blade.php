@@ -47,17 +47,16 @@
                 </li>
 
                 <li>
-                    <a href="#avaliacoesSubmenu">
+                    <a href="{{route('admin.menu.avaliacao.index')}}">
                         <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
                     </a>
-            
                 </li>
 
                 <li>
                     <a href="#atividadesSubmenu" >
                         <i class="fas fa-clipboard"></i> <span>Atividades</span>
                     </a>
-                   
+
                 </li>
 
                 <li>
@@ -73,13 +72,13 @@
                 </li>
 
                 <li>
-                    <a href="#provinciaSubmenu" >
+                    <a href="{{route('admin.menu.provincia.index')}}" >
                         <i class="fas fa-map-marker-alt"></i> <span>Províncias</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="#municipiosSubmenu">
+                    <a href="{{route('admin.menu.municipio.index')}}">
                         <i class="fas fa-map-pin"></i> <span>Municípios</span>
                     </a>
 
@@ -120,7 +119,7 @@
                     <button type="button" id="sidebarCollapse" class="btn btn-success">
                         <i class="fas fa-bars"></i>
                     </button>
-                    
+
                     <div class="ms-auto d-flex align-items-center">
                         <div class="dropdown me-3 position-relative">
                             <a href="#" class="text-dark position-relative" id="messageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -157,7 +156,7 @@
                                 <li><a class="dropdown-item text-center" href="#">Ver todas as mensagens</a></li>
                             </ul>
                         </div>
-                        
+
                         <div class="dropdown me-3 position-relative">
                             <a href="#" class="text-dark position-relative" id="notificationDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-bell fa-lg"></i>
@@ -195,7 +194,7 @@
                                 <li><a class="dropdown-item text-center" href="#">Ver todas as notificações</a></li>
                             </ul>
                         </div>
-                        
+
                         <div class="dropdown">
                             <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <img src="" alt="Admin" class="rounded-circle me-2" width="40">
