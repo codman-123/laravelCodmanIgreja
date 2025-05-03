@@ -14,8 +14,11 @@ class AvaliacaoController extends Controller
      */
     public function index()
     {
-        $avaliacoes = Avaliacao::with(['disciplina', 'aluno', 'professor'])->get();
-        return view('admin.menu.avaliacoes.index', compact('avaliacoes'));
+        $avaliacoes = Avaliacao::all();
+        $disciplinas = \App\Models\Disciplina::all();
+        $alunos = \App\Models\Aluno::all();
+        $professores = \App\Models\User::all();
+        return view('admin.menu.avaliacoes.index', compact('avaliacoes', 'disciplinas', 'alunos', 'professores'));
     }
 
     /**
@@ -27,7 +30,7 @@ class AvaliacaoController extends Controller
         $alunos = \App\Models\Aluno::all();
         $professores = \App\Models\User::all();
 
-        return view('admin.menu.avaliacao.create', compact('disciplinas', 'alunos', 'professores'));
+        return view('admin.menu.avaliacoes.create.index', compact('disciplinas', 'alunos', 'professores'));
     }
 
     /**
@@ -50,7 +53,7 @@ class AvaliacaoController extends Controller
         }
 
         Avaliacao::create($request->all());
-        return redirect()->route('admin.menu.avaliacao.index')->with('success', 'Avaliação criada com sucesso.');
+        return redirect()->route('admin.menu.avaliacoes.index')->with('success', 'Avaliação criada com sucesso.');
     }
 
     /**
@@ -61,10 +64,10 @@ class AvaliacaoController extends Controller
         $avaliacao = Avaliacao::with(['disciplina', 'aluno', 'professor'])->find($id);
 
         if (!$avaliacao) {
-            return redirect()->route('admin.menu.avaliacao.index')->with('error', 'Avaliação não encontrada.');
+            return redirect()->route('admin.menu.avaliacoes.index')->with('error', 'Avaliação não encontrada.');
         }
 
-        return view('admin.menu.avaliacao.show', compact('avaliacao'));
+        return view('admin.menu.avaliacoes.show', compact('avaliacao'));
     }
 
     /**
@@ -78,7 +81,7 @@ class AvaliacaoController extends Controller
             return redirect()->route('admin.menu.avaliacao.index')->with('error', 'Avaliação não encontrada.');
         }
 
-        return view('admin.menu.avaliacao.edit', compact('avaliacao'));
+        return view('admin.menu.avaliacoes.edit.index', compact('avaliacao'));
     }
 
     /**
@@ -106,7 +109,7 @@ class AvaliacaoController extends Controller
         }
 
         $avaliacao->update($request->all());
-        return redirect()->route('admin.menu.avaliacao.index')->with('success', 'Avaliação atualizada com sucesso.');
+        return redirect()->route('admin.menu.avaliacoes.index')->with('success', 'Avaliação atualizada com sucesso.');
     }
 
     /**
@@ -117,10 +120,10 @@ class AvaliacaoController extends Controller
         $avaliacao = Avaliacao::find($id);
 
         if (!$avaliacao) {
-            return redirect()->route('admin.menu.avaliacao.index')->with('error', 'Avaliação não encontrada.');
+            return redirect()->route('admin.menu.avaliacoes.index')->with('error', 'Avaliação não encontrada.');
         }
 
         $avaliacao->delete();
-        return redirect()->route('admin.menu.avaliacao.index')->with('success', 'Avaliação deletada com sucesso.');
+        return redirect()->route('admin.menu.avaliacoes.index')->with('success', 'Avaliação deletada com sucesso.');
     }
 }

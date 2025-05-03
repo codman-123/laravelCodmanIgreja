@@ -6,7 +6,10 @@
 
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
     @include('components.avaliacoes.excluir.excluir')
-    @include('components.avaliacoes.modal_avaliacoes')
+    @include('admin.menu.avaliacoes.create.index')
+    @foreach ($avaliacoes as $avaliacao)
+        @include('admin.menu.avaliacoes.edit.index', ['avaliacao' => $avaliacao])
+    @endforeach
 </div>
 
 <div class="row mb-4">
@@ -15,7 +18,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="#">Avaliações</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Avaliações</li>
+                <li class="breadcrumb-item active aria-current="page">Avaliações</li>
             </ol>
         </nav>
     </div>
@@ -39,7 +42,10 @@
             </button>
         </div>
 
-        @include('components.avaliacoes.botao_avaliacoes')
+        <button class="btn btn-success btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#modalCreateAvaliacao">
+            <i class="fas fa-plus me-1"></i> Adicionar +
+        </button>
+
     </div>
     <div class="card-body">
         <div class="table-responsive">
@@ -75,7 +81,7 @@
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton{{ $avaliacao->id }}">
                                         <li>
-                                            <a class="dropdown-item" href="{{ route('admin.menu.avaliacao.edit', $avaliacao->id) }}">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalEditAvaliacao-{{ $avaliacao->id }}">
                                                 <i class="fas fa-edit me-2 text-primary"></i> Editar
                                             </a>
                                         </li>
