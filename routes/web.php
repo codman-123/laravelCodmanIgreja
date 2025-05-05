@@ -1,6 +1,60 @@
 <?php
 
+use App\Http\Controllers\auth\NivelAcessoController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/users', function () {
+    return view('users.paginaPricipal.inicio');
+});
+
+Route::get('/users/cursos', function () {
+    return view('users.paginaPricipal.cursos');
+});
+
+Route::get('/users/Detalhescursos', function () {
+    return view('users.paginaPricipal.detalhesCursos');
+});
+
+Route::get('/users/actividades', function () {
+    return view('users.paginaPricipal.actividades');
+});
+
+Route::get('/users/detalhesactivides', function () {
+    return view('users.paginaPricipal.detalhesactividdes');
+});
+
+
+Route::get('/users/perfil', function () {
+    return view('users.perfil.index');
+});
+
+Route::get('/users/sobre', function () {
+    return view('users.paginaPricipal.sobreAcerca');
+});
+
+Route::get('/users/perfil/edit', function () {
+    return view('users.perfil.etitarPerfil');
+});
+
+Route::get('/users/perfil/actividades', function () {
+    return view('users.perfil.actividades');
+});
+
+Route::get('/users/perfil/actividadesVerperfil', function () {
+    return view('users.perfil.detalhesActidades');
+});
+
+Route::get('/users/perfil/certificados', function () {
+    return view('users.perfil.certificados');
+});
+
+Route::get('/users/perfil/datalhes', function () {
+    return view('users.perfil.datalhes');
+});
+
+Route::get('/users/perfil/curso', function () {
+    return view('users.perfil.curso');
+});
 
 Route::get('/admin/menu/academico/curso', function () {
     return view('admin.menu.academico.curso');
