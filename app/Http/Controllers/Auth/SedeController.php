@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\SedeRequest;
+use App\Http\Requests\SedeUpdateRequest;
+use App\Models\Provincia;
+use App\Models\Sede;
+use App\Models\Status;
+use Illuminate\Http\Request;
+
+class SedeController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $sedes = Sede::all();
+        $provincias = Provincia::all();
+        $status = Status::all();
+        return view('admin.menu.sede.sede',compact('sedes','provincias','status'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(SedeRequest $request)
+    {
+        
+        $sede = Sede::create($request->all());
+        session()->flash('sede.store',"value");
+        return to_route('sede.index');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $sede = Sede::find($id);
+        return response()->json([
+            "sede" => $sede,
+        ],200);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $sede = Sede::find($id);
+        return response()->json(
+            [
+                "sede" => $sede,
+            ],200);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(SedeUpdateRequest $request, string $id)
+    {
+        $sede = Sede::find($id);
+        $sede->update($request->all());
+        
+        session()->flash('sede.update',"value");
+        return to_route('sede.index');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $sede = Sede::destroy($id);
+        
+        session()->flash('sede.destroy',"value");
+        return to_route('sede.index');
+    }
+}

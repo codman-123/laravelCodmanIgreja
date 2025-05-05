@@ -1,33 +1,72 @@
-<div class="modal fade" id="modalCurso" tabindex="-1" aria-labelledby="modalCursoLabel" aria-hidden="true">
+<div class="modal fade" id="modalActividade" tabindex="-1" aria-labelledby="modalCursoLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header bg-light">
           <h5 class="modal-title text-success fw-bold" id="modalCursoLabel">Novo Registro</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </div>
-        <form id="formCurso" method="" action="">
+        <form id="formActividade" method="Post" action="{{ route('actividade.store')}}">
+          @csrf
           <div class="modal-body">
             <!-- Conteúdo do formulário -->
             <div class="mb-3">
+              @error("nome")
+                <p class="erro">{{$message}}</p>
+              @enderror
               <label for="nomeCurso" class="form-label">Nome</label>
-              <input type="text" class="form-control" id="nomeCurso" name="nome" required>
+              <input type="text" class="form-control" id="nome" name="nome" required>
             </div>
             <div class="mb-3">
+              @error("descricao")
+                <p class="erro">{{$message}}</p>
+              @enderror
               <label for="descricaoCurso" class="form-label">Descrição</label>
-              <input type="text" class="form-control" id="descricaoCurso" name="descricao"/>
+              <input type="text" class="form-control" id="descricao" name="descricao"/>
             </div>
             <div class="mb-3">
-              <label for="descricaoCurso" class="form-label">Data_Início</label>
-              <input type="text" class="form-control" id="descricaoCurso" name="descricao"/>
+
+              @error("data_inicio")
+                <p class="erro">{{$message}}</p>
+              @enderror
+              <label for="descricaoCurso" class="form-label">Data inicio</label>
+              <input type="date" max="{{ date('Y-m-d')}}" class="form-control" id="data_inicio" name="data_inicio"/>
+
+            </div>
+            <div class="mb-3">
+
+              @error("data_fim")
+                <p class="erro">{{$message}}</p>
+              @enderror
+              <label for="descricaoCurso" class="form-label">Data fim</label>
+              <input type="date" max="{{ date('Y-m-d')}}" class="form-control" id="data_fim" name="data_fim"/>
 
             </div>
             <div class="row">
+
+
               <div class="col-md-6 mb-3">
+                @error("local")
+                <p class="erro">{{$message}}</p>
+              @enderror
                 <label for="horarioCurso" class="form-label">Local</label>
-                <input type="text" class="form-control" id="horarioCurso" name="horario" required>
+                <input type="text" class="form-control" id="local" name="local" required>
               </div>
+              <div class="col-md-6 mb-3">
+                @error('sede_id')
+                <p class="erro">{{ $message}}</p>
+                @enderror
+                <label for="statusCurso" class="form-label">Sede</label>
+                <select class="form-select"  id="statusCurso" name="sede_id" required>
+
+                    <option disabled selected>Sede</option>
+                  @foreach ($sedes as $sede )
+                     <option class="sedeOptions" value="{{ $sede->id}}" >{{ $sede->nome}}</option>
+                  @endforeach
+                </select>
+              </div>
+
             </div>
-            
+
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -37,5 +76,5 @@
       </div>
     </div>
   </div>
-  
+
   

@@ -22,7 +22,6 @@ class Aluno extends Authenticatable
         'tipo',
         'data_nascimento',
         'sede_id',
-        'nivel_acesso_id',
         'password',
     ];
 

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string("capacidade_de_alunos");
             $table->foreignId("provincia_id")->references("id")->on("provincias");
             $table->boolean('status')->default(false);;
+            $table->foreignId("status_id")->references("id")->on("status");
             $table->string("tipo");
             $table->timestamps();
         });

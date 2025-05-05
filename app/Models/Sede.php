@@ -12,10 +12,10 @@ class Sede extends Model
         "telefone",
         "email",
         "data_fundacao",
-        "capacadade_de_alunos",
+        "capacidade_de_alunos",
         "provincia_id",
         "tipo",
-        "status",
+        "status_id",
     ];
 
     public function provincia(){
@@ -29,7 +29,10 @@ class Sede extends Model
     public function users(){
         return $this->hasMany(User::class);
     }
-
+    
+    public function status(){
+        return $this->belongsTo(Status::class);
+    }
     
     public function alunos(){
         return $this->hasMany(Aluno::class);
