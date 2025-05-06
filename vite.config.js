@@ -18,8 +18,4 @@ export default defineConfig({
             '~@fortawesome': path.resolve(__dirname, 'node_modules/@fortawesome'),
         }
     },
-<<<<<<< HEAD
 });
-=======
-});
->>>>>>> 139d06c65a934db636b33ce4809b34e32a2d1172

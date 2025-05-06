@@ -15,27 +15,31 @@ class AlunoSeeder extends Seeder
     public function run(): void
     {
         Aluno::create([
-            'nome' => 'João da Silva',
+            'name' => 'João',
+            's_nome' => 'da',
+            'sobrenome' => 'Silva',
             'email' => 'joao.silva@example.com',
-            'telefone' => '912345678',
             'bi' => '123456789LA045',
-            'status' => 'ativo',
+            'telefone' => 912345678,
+            'status' => false,
             'tipo' => 'regular',
             'data_nascimento' => '2000-05-10',
             'sede_id' => 1,
-            'password' => Hash::make('12345678'), 
+            'password' => Hash::make('12345678'),
         ]);
-        
+
         Aluno::create([
-            'nome' => 'João da Silva',
-            'email' => 'eddf.silva@example.com',
-            'telefone' => '902345678',
-            'bi' => '123406789LA045',
-            'status' => 'ativo',
+            'name' => 'Maria',
+            's_nome' => 'de',
+            'sobrenome' => 'Souza',
+            'email' => 'maria.souza@example.com',
+            'bi' => '987654321LA045',
+            'telefone' => 902345678,
+            'status' => true,
             'tipo' => 'regular',
-            'data_nascimento' => '2000-05-10',
+            'data_nascimento' => '1998-03-15',
             'sede_id' => 1,
-            'password' => Hash::make('12345678'), 
+            'password' => Hash::make('12345678'),
         ]);
     }
 }

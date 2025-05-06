@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string("path");
             $table->foreignId("curso_id")->references('id')->on("cursos");
             $table->foreignId("disciplina_id")->references('id')->on("disciplinas");
+            $table->foreignId('sede_id')->references('id')->on("sedes");
+            $table->boolean('status')->default(false);
             $table->timestamps();
         });
     }

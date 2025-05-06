@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Turma extends Model
 {
-    
+
     protected $fillable =[
         "capacidade",
         "status",
@@ -15,7 +15,7 @@ class Turma extends Model
         "curso_id",
         "professor_id",
     ];
-    
+
     public function sede(){
         return $this->belongsTo(Sede::class);
     }
@@ -23,7 +23,7 @@ class Turma extends Model
     public function curso(){
         return $this->belongsTo(Curso::class);
     }
-    
+
     public function user(){
         return $this->belongsTo(User::class);
     }
@@ -32,4 +32,3 @@ class Turma extends Model
         return $this->hasMany(Matricula::class);
     }
 }
-

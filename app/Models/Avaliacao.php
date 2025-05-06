@@ -15,8 +15,10 @@ class Avaliacao extends Model
         "disciplina_id",
         "aluno_id",
         "professor_id",
+        "sede_id",
+        "status",
     ];
-    
+
     public function aluno(){
         return $this->belongsTo(Aluno::class);
     }
@@ -28,5 +30,5 @@ class Avaliacao extends Model
     public function disciplina(){
         return $this->belongsTo(Disciplina::class);
     }
-    
+
 }

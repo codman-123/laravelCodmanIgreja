@@ -9,9 +9,9 @@ class Curso extends Model
     protected $fillable = [
         "nome",
         "descricao",
-        "horario_inicio", 
-        "horario_fim", 
-        "status_id",
+        "horario_inicio",
+        "horario_fim",
+        "status",
         "duracao",
         "sede_id",
     ];

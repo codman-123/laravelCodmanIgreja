@@ -66,7 +66,7 @@
                                 <span class="badge bg-success">{{$sede->tipo}}</span>
                             </td>
                             <td>
-                                {{$sede->status->nome}}
+                            
                             </td>
                             <td class="d-flex justify-content-center align-items-center">
                                 <div class="dropdown action-dropdown">
@@ -75,12 +75,12 @@
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
                                         <li>
-                                            <button onclick="onUpdate(this)" value="{{ route('sede.edit',[$sede->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalSede">
+                                            <button onclick="onUpdate(this)" value="{{ route('admin.menu.sede.edit',[$sede->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalSede">
                                                 <i class="fas fa-edit me-2 text-primary"></i> Editar
                                             </button>
                                         </li>
                                         <li>
-                                            @include('components.sede.excluir.botao_excluir',['url' => route('sede.destroy',[$sede->id]) , "item" => $sede->nome ])
+                                            @include('components.sede.excluir.botao_excluir',['url' => route('admin.menu.sede.destroy',[$sede->id]) , "item" => $sede->nome ])
                                         </li>
                                     </ul>
                                 </div>

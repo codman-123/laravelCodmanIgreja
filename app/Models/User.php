@@ -18,7 +18,9 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'nome',
+        'name',
+        's_nome',
+        'sobrenome',
         'email',
         'telefone',
         'bi',
@@ -30,11 +32,11 @@ class User extends Authenticatable
         'password',
     ];
 
-    
+
     public function avaliacoes(){
         return $this->hasMany(Avaliacao::class);
     }
-    
+
     public function nivelAcesso(){
         return $this->belongsTo(NivelAcesso::class);
     }

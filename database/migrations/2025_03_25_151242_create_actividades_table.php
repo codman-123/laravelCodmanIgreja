@@ -15,10 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string("nome");
             $table->text("descricao");
-            $table->date("data_inicio");  
-            $table->date("data_fim");  
+            $table->date("data_inicio");
+            $table->date("data_fim");
             $table->string("local");
             $table->string("sede_id")->references("id")->on("sedes");
+            $table->boolean('status')->default(false);
             $table->timestamps();
         });
     }

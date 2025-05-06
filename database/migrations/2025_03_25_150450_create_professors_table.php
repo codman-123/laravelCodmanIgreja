@@ -14,18 +14,19 @@ return new class extends Migration
         Schema::create('professors', function (Blueprint $table) {
             $table->id();
             $table->string('nome');
+            $table->string('sobrenome');
             $table->string('email')->unique();
             $table->string('bi')->unique();
-            $table->string('telefone')->unique();
-            $table->string('status');
+            $table->bigInteger('telefone')->unique();
             $table->string('password');
             $table->string('data_nascimento');
             $table->string('tipo');
             $table->foreignId('sede_id')->references('id')->on("sedes");
             $table->foreignId('nivel_acesso_id')->references('id')->on("niveis_acesso");
+            $table->boolean('status')->default(false);
             $table->rememberToken();
             $table->timestamps();
-        
+
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
@@ -54,7 +55,3 @@ return new class extends Migration
         Schema::dropIfExists('sessions');
     }
 };
-
-
-
-

@@ -33,7 +33,7 @@
                     </a>
                     <ul class="collapse list-unstyled" id="cultoSubmenu">
                         <li>
-                            <a href="#"><i class="fas fa-book"></i> Cursos</a>
+                            <a href="{{route('admin.menu.curso.index')}}"><i class="fas fa-book"></i> Cursos</a>
                         </li>
                         <li>
                             <a href="#"><i class="fas fa-chalkboard-teacher"></i> Disciplinas</a>
@@ -54,7 +54,7 @@
                 </li>
 
                 <li>
-                    <a href="#atividadesSubmenu" >
+                    <a href="{{route('admin.menu.actividade.index')}}" >
                         <i class="fas fa-clipboard"></i> <span>Atividades</span>
                     </a>
 
@@ -86,7 +86,7 @@
                 </li>
 
                 <li>
-                    <a href="#municipiosSubmenu">
+                    <a href="{{route('admin.menu.sede.index')}}">
                         <i class="fas fa-map-pin"></i> <span>Sede</span>
                     </a>
 

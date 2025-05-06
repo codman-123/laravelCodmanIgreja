@@ -13,12 +13,13 @@ return new class extends Migration
     {
         Schema::create('turmas', function (Blueprint $table) {
             $table->id();
-            $table->string("capacidade");
-            $table->string("status");
-            $table->date("horario");
+            $table->integer("capacidade");
+            $table->time("horario_inicio");
+            $table->time("horario_fim");
             $table->foreignId("sede_id")->references("id")->on("sedes");
             $table->foreignId("curso_id")->references("id")->on("cursos");
             $table->foreignId("professor_id")->references("id")->on("users");
+            $table->boolean('status')->default(false);
             $table->timestamps();
         });
     }

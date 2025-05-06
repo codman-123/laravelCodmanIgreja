@@ -13,13 +13,15 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('nome_completo');
+            $table->string('name');
+            $table->string('s_nome');
+            $table->string('sobrenome');
             $table->string('bi');
             $table->date('nascimento');
             $table->string('endereco');
-            $table->string('telefone');
+            $table->bigInteger('telefone');
             $table->string('tipo');
-            $table->string('status');
+            $table->boolean('status')->default(false);
             $table->foreignId('sede_id')->references('id')->on("sedes");
             $table->foreignId('nivel_acesso_id')->references('id')->on("niveis_acesso");
             $table->string('email')->unique();

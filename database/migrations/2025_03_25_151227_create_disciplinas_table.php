@@ -15,8 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string("nome");
             $table->text("descricao");
-            $table->string("status");
             $table->foreignId("professor_id")->references('id')->on("users");
+            $table->foreignId('sede_id')->references('id')->on("sedes");
+            $table->boolean('status')->default(false);
             $table->timestamps();
         });
     }

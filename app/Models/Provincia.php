@@ -9,6 +9,7 @@ class Provincia extends Model
     protected $fillable = [
         "nome",
         "sigla",
+        
     ];
 
     public function municipios(){

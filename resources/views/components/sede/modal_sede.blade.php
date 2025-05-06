@@ -6,7 +6,7 @@
         <h5 class="modal-title text-success fw-bold" id="modalCursoLabel">Novo Registro</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
       </div>
-      <form id="formSede" method="post" action="{{ route('sede.store')}}">
+      <form id="formSede" method="post" action="{{ route('admin.menu.sede.store')}}">
           @csrf
         <div class="modal-body">
           <!-- Conteúdo do formulário -->
@@ -91,5 +91,3 @@
     </div>
   </div>
 </div>
-
-  

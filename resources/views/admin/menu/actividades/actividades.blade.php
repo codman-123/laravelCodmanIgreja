@@ -61,7 +61,7 @@
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
                                     <li>
-                                        <button onclick="onUpdateActividade(this)" value="{{ route('actividade.edit',[$actividade->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalActividade">
+                                        <button onclick="onUpdateActividade(this)" value="{{ route('admin.menu.actividade.edit',[$actividade->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalActividade">
                                             <i class="fas fa-edit me-2 text-primary"></i> Editar
                                         </button>
                                     </li>

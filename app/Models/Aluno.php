@@ -12,9 +12,11 @@ class Aluno extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    
+
     protected $fillable = [
-        'nome',
+        'name',
+        's_nome',
+        'sobrenome',
         'email',
         'telefone',
         'bi',
@@ -25,16 +27,16 @@ class Aluno extends Authenticatable
         'password',
     ];
 
-    
+
     public function sede(){
         return $this->belongsTo(Sede::class);
     }
-    
-    
+
+
     public function avaliacoes(){
         return $this->hasMany(Avaliacao::class);
     }
-    
+
     public function matricula(){
         return $this->hasOne(Matricula::class);
     }

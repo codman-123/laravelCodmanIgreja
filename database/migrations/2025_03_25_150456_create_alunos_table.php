@@ -13,20 +13,22 @@ return new class extends Migration
     {
         Schema::create('alunos', function (Blueprint $table) {
             $table->id();
-            $table->string('nome');
+            $table->string('name');
+            $table->string('s_nome');
+            $table->string('sobrenome');
             $table->string('email')->unique();
             $table->string('bi')->unique();
-            $table->string('telefone')->unique();
-            $table->string('status');
+            $table->bigInteger('telefone')->unique();
             $table->string('password');
             $table->string('data_nascimento');
             $table->string('tipo');
             $table->foreignId('sede_id')->references('id')->on("sedes");
+            $table->boolean('status')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });
 
-      
+
     }
 
     /**

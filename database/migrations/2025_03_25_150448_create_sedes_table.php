@@ -19,10 +19,11 @@ return new class extends Migration
             $table->date("data_fundacao");
             $table->string("capacidade_de_alunos");
             $table->foreignId("provincia_id")->references("id")->on("provincias");
-            $table->boolean('status')->default(false);;
-            $table->foreignId("status_id")->references("id")->on("status");
+            $table->boolean('status')->default(false);
             $table->string("tipo");
             $table->timestamps();
+            $table->softDeletes();
+            $table->unique(['provincia_id', 'nome']);
         });
     }
 

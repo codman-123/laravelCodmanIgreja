@@ -11,6 +11,7 @@ class Matricula extends Model
         "turma_id",
         "valor",
         "aluno_id",
+        "sede_id",
     ];
 
     public function frequencia(){
@@ -20,7 +21,7 @@ class Matricula extends Model
     public function aluno(){
         return $this->belongsTo(Aluno::class);
     }
-    
+
     public function turma(){
         return $this->belongsTo(Aluno::class);
     }
