@@ -48,20 +48,21 @@
                 <input type="number" class="form-control" id="duracao" name="duracao" required>
               </div>
             </div>
-            <div class="mb-3">
-              <label for="statusCurso" class="form-label">Status</label>
-              @error('status_id')
+            <div class="mb-3 col-md-4">
+              @error('status')
+                <p class="erro">{{ $message}}</p>
+              @enderror
+              @error('status')
               <p class="erro">{{ $message}}</p>
            @enderror
           <label for="statusCurso" class="form-label">Status</label>
-            <select class="form-select" id="statusCurso" name="status_id" required>
-              <option value="" id=""  disabled selected>Status</option>
-              @foreach ($status as $state )
-                <option value="{{ $state->id}}" class="statusOptions">{{ $state->nome}}</option>
-              @endforeach
-            </select>
-            </div>
-          </div>
+          <select class="form-select" id="statusCurso" name="status" required>
+            <option value="" id=""  disabled selected>Status</option>
+              <option value="{{ 1 }}" class="statusOptions">Activa</option>
+              <option value="{{ 0 }}" class="statusOptions">Inactiva</option>
+           
+          </select>
+           </div>
           <div class="row">
 
           <div class="mb-3">

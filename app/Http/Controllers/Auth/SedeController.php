@@ -39,7 +39,8 @@ class SedeController extends Controller
         
         $sede = Sede::create($request->all());
         session()->flash('sede.store',"value");
-        return to_route('sede.index');
+        
+        return to_route('admin.menu.sede.index');
     }
 
     /**
@@ -74,7 +75,7 @@ class SedeController extends Controller
         $sede->update($request->all());
         
         session()->flash('sede.update',"value");
-        return to_route('sede.index');
+        return to_route('admin.menu.sede.index');
     }
 
     /**
@@ -85,6 +86,7 @@ class SedeController extends Controller
         $sede = Sede::destroy($id);
         
         session()->flash('sede.destroy',"value");
-        return to_route('sede.index');
+        
+        return to_route('admin.menu.sede.index');
     }
 }

@@ -56,7 +56,7 @@
                         <td>{{ $curso->horario_fim}}</td>
 
                         <td>
-                            <span class="badge bg-success">{{ $curso->status->nome}}</span>
+                            <span class="badge bg-success">{{ $curso->status ? "Activo" : "Inactivo"}}</span>
                         </td>
                         <td>{{ $curso->duracao}}</td>
                         <td>{{ $curso->sede->nome}}</td>
@@ -73,7 +73,7 @@
                                         </button>
                                     </li>
                                     <li>
-                                        @include('components.academico.curso.excluir.botao_excluir',[ "url" => route('curso.destroy',[$curso->id]), "item" => $curso->nome])
+                                        @include('components.academico.curso.excluir.botao_excluir',[ "url" => route('admin.menu.curso.destroy',[$curso->id]), "item" => $curso->nome])
 
                                     </li>
                                 </ul>
@@ -88,6 +88,7 @@
 </div>
 <script src="{{ asset("js/cruds_sac.js")}}"></script>
 <script src="{{ asset('js/dataTables/datatables.js')}}"></script>
+<script src="{{ asset('js/sweetalert2.js')}}"></script>
 <script>
     $(document).ready(function(){
         $('#myCursoTable').DataTable({

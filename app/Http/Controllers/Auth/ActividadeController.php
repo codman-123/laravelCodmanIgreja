@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ActividadeRequest;
+use App\Http\Requests\ActividadeUpdateRequest;
 use App\Models\Actividade;
 use App\Models\Sede;
 use Illuminate\Http\Request;
@@ -36,7 +37,7 @@ class ActividadeController extends Controller
         
         Actividade::create($request->all());
         session()->flash("actividade.store","value");
-        return to_route('actividade.index');
+        return to_route('admin.menu.actividade.index');
     }
 
     /**
@@ -69,13 +70,14 @@ class ActividadeController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(ActividadeRequest $request, string $id)
+    public function update(ActividadeUpdateRequest $request, string $id)
     {
         
         $actvidade = Actividade::find($id);
         $actvidade->update($request->all());
         session()->flash("actividade.update","value");
-        return to_route('actividade.index');   
+        
+        return to_route('admin.menu.actividade.index');
     }
 
     /**
@@ -85,6 +87,7 @@ class ActividadeController extends Controller
     {
         Actividade::destroy($id);
         session()->flash("actividade.destroy","value");
-        return to_route('actividade.index');
+        
+        return to_route('admin.menu.actividade.index');
     }
 }

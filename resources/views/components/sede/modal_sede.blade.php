@@ -27,7 +27,7 @@
           <div class="mb-3">
               @error('email')
               <p class="erro">{{ $message}}</p>
-          @enderror
+             @enderror
             <label for="fotoCurso" class="form-label">email</label>
             <input type="email" id="email" class="form-control" id="fotoCurso" name="email" accept="image/*">
           </div>
@@ -69,15 +69,15 @@
             </div>
 
             <div class="col-md-6 mb-3">
-              @error('status_id')
+              @error('status')
                   <p class="erro">{{ $message}}</p>
                @enderror
               <label for="statusCurso" class="form-label">Status</label>
-              <select class="form-select" id="statusCurso" name="status_id" required>
+              <select class="form-select" id="statusCurso" name="status" required>
                 <option value="" id=""  disabled selected>Status</option>
-                @foreach ($status as $state )
-                  <option value="{{ $state->id}}" class="statusOptions">{{ $state->nome}}</option>
-                @endforeach
+                  <option value="{{ 1 }}" class="statusOptions">Activa</option>
+                  <option value="{{ 0 }}" class="statusOptions">Inactiva</option>
+               
               </select>
             </div>
           </div>

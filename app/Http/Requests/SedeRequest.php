@@ -22,14 +22,19 @@ class SedeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "nome" => "bail|required" ,
+            "nome" => [
+                "bail",
+                "required",
+                "unique:sedes,nome,$this->nome"
+
+            ] ,
             "telefone"=> "bail|required|unique:sedes,telefone,$this->telefone",
             "email" => "bail|required|email|unique:sedes,email,$this->email",
             "data_fundacao"=> "bail|required|date",
             "capacidade_de_alunos" => "bail|required",
             "provincia_id" => "bail|required",
             "tipo" => "bail|required",
-            "status_id" => "bail|required",
+            "status" => "bail|required",
         ];
     }
 
@@ -39,7 +44,7 @@ class SedeRequest extends FormRequest
         return [
             "data_fundacao" => "data de fundação",
             "provincia_id" => "província",
-            "status_id" => "status",
+       
         ];
     }
 
@@ -48,6 +53,7 @@ class SedeRequest extends FormRequest
         return [
             "required" => "O campo :attribute é obrigatório",
             "email.unique" => "Este :attribute Já Existe",
+            "nome.unique" => "Esta nome de sede Já Existe",
             "telefone.unique" => "Este :attribute Já Existe",
         ];
     }

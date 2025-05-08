@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CursoRequestUpdate extends FormRequest
 {
@@ -23,11 +24,11 @@ class CursoRequestUpdate extends FormRequest
     public function rules(): array
     {
         return [
-            "nome" => "bail|required|unique:cursos,nome,$this->nome,nome",
+            "nome" => [ "bail","required",Rule::unique('cursos','nome')->ignore($this->route('curso'))],
             "descricao" => "bail|required",
             "horario_inicio" => "bail|required", 
             "horario_fim" => "bail|required", 
-            "status_id" => "bail|required",
+            "status" => "bail|required",
             "duracao" => "bail|required",
             "sede_id" => "bail|required",
         ];
@@ -39,7 +40,6 @@ class CursoRequestUpdate extends FormRequest
             "horario_inicio" => "horário de início", 
             "horario_fim" => "horário de fim", 
             "sede_id" => "sede",
-            "status_id" => "status",
             "duracao" => "duração",
         ];
     }
@@ -48,7 +48,8 @@ class CursoRequestUpdate extends FormRequest
     {
         return [
             "required" => "O campo :attribute é obrigatório", 
-            "nome.unique" => "Este :attribute já existe", 
+        
+            "nome.unique" => "Já Existe um Curso com Este Nome", 
         ];
     }
 }

@@ -26,9 +26,9 @@ class CursoRequest extends FormRequest
             "descricao" => "bail|required",
             "horario_inicio" => "bail|required", 
             "horario_fim" => "bail|required", 
-            "status_id" => "bail|required",
             "duracao" => "bail|required",
             "sede_id" => "bail|required",
+            "status" => "bail|required",
         ];
     }
 
@@ -38,7 +38,6 @@ class CursoRequest extends FormRequest
             "horario_inicio" => "horário de início", 
             "horario_fim" => "horário de fim", 
             "sede_id" => "sede",
-            "status_id" => "status",
             "duracao" => "duração",
         ];
     }
@@ -47,7 +46,7 @@ class CursoRequest extends FormRequest
     {
         return [
             "required" => "O campo :attribute é obrigatório", 
-            "nome.unique" => "Este :attribute já existe", 
+            "nome.unique" => "Já Existe um Curso com Este Nome", 
         ];
     }
 }

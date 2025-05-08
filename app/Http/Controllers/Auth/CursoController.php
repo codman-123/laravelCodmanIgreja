@@ -38,7 +38,7 @@ class CursoController extends Controller
     {
         Curso::create($request->all());
         session()->flash("curso.store","value");
-        return to_route('curso.index');
+        return to_route('admin.menu.curso.index');
     }
 
     /**
@@ -69,7 +69,8 @@ class CursoController extends Controller
         $curso = Curso::find($id);
         $curso->update($request->all());
         session()->flash("curso.update","value");
-        return to_route('curso.index');
+       
+        return to_route('admin.menu.curso.index');
     }
 
     /**
@@ -79,6 +80,7 @@ class CursoController extends Controller
     {
         Curso::destroy($id);
         session()->flash("curso.destroy","value");
-        return to_route('curso.index');
+       
+        return to_route('admin.menu.curso.index');
     }
 }

@@ -40,6 +40,7 @@
                         <th scope="col">Data Término</th>
                         <th scope="col">Local</th>
                         <th scope="col">Sede</th>
+                        <th scope="col">Status</th>
                         <th scope="col" class="text-center">Ações</th>
                     </tr>
                 </thead>
@@ -54,6 +55,7 @@
                         <td>{{ $actividade->data_fim}}</td>
                         <td>{{ $actividade->local}}</td>
                         <td>{{ $actividade->sede->nome}}</td>
+                        <td>{{ $actividade->status ? "Activa" : "Inactiva"}}</td>
                         <td class="d-flex justify-content-center align-items-center">
                             <div class="dropdown action-dropdown">
                                 <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
@@ -66,7 +68,7 @@
                                         </button>
                                     </li>
                                     <li>
-                                        @include('components.actividades.excluir.botao_excluir',[ "url" => route('actividade.destroy',[$actividade->id]), "item" => $actividade->nome ])
+                                        @include('components.actividades.excluir.botao_excluir',[ "url" => route('admin.menu.actividade.destroy',[$actividade->id]), "item" => $actividade->nome ])
                                     </li>
                                 </ul>
                             </div>
@@ -80,6 +82,7 @@
     </div>
 </div>
 <script src="{{ asset('js/cruds_sac.js')}}"></script>
+<script src="{{ asset('js/sweetalert2.js')}}"></script>
 <script src="{{ asset('js/dataTables/datatables.js')}}"></script>
 <script>
     $(document).ready(function(){

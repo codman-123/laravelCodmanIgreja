@@ -29,7 +29,7 @@
                 <p class="erro">{{$message}}</p>
               @enderror
               <label for="descricaoCurso" class="form-label">Data inicio</label>
-              <input type="date" max="{{ date('Y-m-d')}}" class="form-control" id="data_inicio" name="data_inicio"/>
+              <input type="date" min="{{ date('Y-m-d')}}" class="form-control" id="data_inicio" name="data_inicio"/>
 
             </div>
             <div class="mb-3">
@@ -38,9 +38,22 @@
                 <p class="erro">{{$message}}</p>
               @enderror
               <label for="descricaoCurso" class="form-label">Data fim</label>
-              <input type="date" max="{{ date('Y-m-d')}}" class="form-control" id="data_fim" name="data_fim"/>
+              <input type="date" min="{{ date('Y-m-d')}}" class="form-control" id="data_fim" name="data_fim"/>
 
             </div>
+            <div class="mb-3">
+              @error('status')
+                  <p class="erro">{{ $message}}</p>
+               @enderror
+              <label for="statusCurso" class="form-label">Status</label>
+              <select class="form-select" id="statusCurso" name="status" required>
+                <option value="" id=""  disabled selected>Status</option>
+                  <option value="{{ 1 }}" class="statusOptions">Activa</option>
+                  <option value="{{ 0 }}" class="statusOptions">Inactiva</option>
+               
+              </select>
+            </div>
+          
             <div class="row">
 
 
