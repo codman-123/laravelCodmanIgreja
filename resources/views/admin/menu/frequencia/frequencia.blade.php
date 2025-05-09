@@ -113,7 +113,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            @include('components.fequencia.excluir.botao_excluir', ['frequencia' => $frequencias])
+                                            @include('components.fequencia.excluir.botao_excluir', ['frequencia' => $frequencia])
                                         </li>
                                     </ul>
                                 </div>

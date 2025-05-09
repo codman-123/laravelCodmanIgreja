@@ -39,7 +39,7 @@
                             <a href="#"><i class="fas fa-chalkboard-teacher"></i> Disciplinas</a>
                         </li>
                         <li>
-                            <a href="#"><i class="fas fa-users"></i> Turmas</a>
+                            <a href="{{ route('admin.menu.turma.index') }}"><i class="fas fa-users"></i> Turmas</a>
                         </li>
                         <li>
                             <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
@@ -67,8 +67,8 @@
                 </li>
 
                 <li>
-                    <a href="#frequenciaSubmenu">
-                        <i class="fas fa-calendar-check"></i> <span>Frequência</span>
+                   <a href="{{route('admin.menu.frequencia.index')}}" >
+                        <i class="fas fa-clipboard"></i> <span>Frequência</span>
                     </a>
                 </li>
 

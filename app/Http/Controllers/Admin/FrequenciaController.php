@@ -96,8 +96,8 @@ class FrequenciaController extends Controller
       }
 
       public function destroy(Frequencia $frequencia)
-      {
-          $frequencia->delete();
-          return Redirect::route('admin.menu.frequencia.index')->with('success', 'Frequencia excluída com sucesso!');
-      }
+        {
+            $frequencia->delete();
+            return Redirect::route('admin.menu.frequencia.index')->with('success', 'Frequencia excluída com sucesso!');
+        }
 }

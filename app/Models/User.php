@@ -46,10 +46,11 @@ class User extends Authenticatable
         return $this->belongsTo(Sede::class);
     }
 
-    public function turmas(){
-        return $this->hasMany(Turma::class);
+    public function turmas()
+    {
+        return $this->hasMany(Turma::class, 'professor_id');
     }
-
+    
     public function disciplinas(){
         return $this->hasMany(Disciplina::class);
     }

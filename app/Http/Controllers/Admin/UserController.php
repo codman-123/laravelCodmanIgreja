@@ -123,7 +123,8 @@ class UserController extends Controller
     public function destroy(User $usuario)
     {
         try {
-            $usuario->delete();
+            
+            $usuario->turmas()->delete();
             return Redirect::route('admin.menu.usuario.index')->with('success', 'Usuário excluído com sucesso!');
         } catch (\Exception $e) {
             return Redirect::back()->withErrors(['error' => 'Erro ao excluir o usuário: ' . $e->getMessage()]);

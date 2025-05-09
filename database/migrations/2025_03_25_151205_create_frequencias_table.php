@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('frequencias', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("turma_id")->references('id')->on("turmas");
+            $table->foreignId("turma_id")->references('id')->on("turmas")->onDelete('cascade');;
             $table->foreignId('aluno_id')->references('id')->on("alunos");
             $table->foreignId('sede_id')->references('id')->on("sedes");
             $table->date('data')->nullable();

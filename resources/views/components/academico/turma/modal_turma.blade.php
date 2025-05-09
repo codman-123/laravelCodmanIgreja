@@ -69,7 +69,7 @@
                             <label for="status" class="form-label">Status</label>
                             <select class="form-select" id="status" name="status" required>
                                 <option value="Iniciando" selected>Iniciando</option>
-                                <option value="Em Andamento">Em Andamento</option>
+                                <option value="Em andamento">Em Andamento</option>
                                 <option value="concluido">Concluída</option>
                             </select>
                             @error('status')
@@ -102,4 +102,3 @@
         </div>
     </div>
 </div>
-
