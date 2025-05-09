@@ -113,12 +113,33 @@ class ProfessorController extends Controller
 
     public function destroy($id)
     {
+        Log::info('Attempting to delete professor with ID: ' . $id);
         try {
             $professor = Professor::findOrFail($id);
+            Log::info('Professor found: ' . $professor->nome);
             $professor->delete();
-            return redirect()->route('admin.menu.professor.index')->with('success', 'Professor excluído com sucesso!');
+            Log::info('Professor deleted: ' . $id);
+
+            if (request()->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Professor excluído com sucesso!',
+                    'id' => $id,
+                ]);
+            }
+
+            return redirect()->route('admin.menu.professor.index')
+                ->with('success', 'Professor excluído com sucesso!');
         } catch (\Exception $e) {
-            return back()->with('error', 'Erro ao excluir professor: ' . $e->getMessage());
+            Log::error('Error deleting professor ID: ' . $id, ['error' => $e->getMessage()]);
+            if (request()->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Erro ao excluir professor: ' . $e->getMessage(),
+                ], 500);
+            }
+            return back()->withInput()->with('error', 'Erro ao excluir professor: ' . $e->getMessage());
         }
     }
+
 }
