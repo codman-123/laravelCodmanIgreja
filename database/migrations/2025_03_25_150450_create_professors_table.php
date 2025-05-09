@@ -19,10 +19,10 @@ return new class extends Migration
             $table->string('bi')->unique();
             $table->bigInteger('telefone')->unique();
             $table->string('password');
-            $table->string('data_nascimento');
+            $table->date('data_nascimento');
             $table->string('tipo');
             $table->foreignId('sede_id')->references('id')->on("sedes");
-            $table->foreignId('nivel_acesso_id')->references('id')->on("niveis_acesso");
+            $table->foreignId('nivel_acesso_id')->references('id')->on("nivel_acessos");
             $table->boolean('status')->default(false);
             $table->rememberToken();
             $table->timestamps();

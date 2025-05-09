@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class NivelAcesso extends Model
 {
-    protected $table ="niveis_acesso";
+    protected $table ="nivel_acessos";
     protected $fillable = ['nome'];
 
     public function user(){

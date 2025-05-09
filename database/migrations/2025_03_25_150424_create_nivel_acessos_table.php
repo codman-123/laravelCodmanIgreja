@@ -10,19 +10,16 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('niveis_acesso', function (Blueprint $table) {
-            $table->id();
-            $table->string("nome")->unique();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('nivel_acessos', function (Blueprint $table) {  // Alterado para nivel_acessos
+        $table->id();
+        $table->string("nome")->unique();
+        $table->timestamps();
+    });
+}
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('nivel_acessos');
-    }
+public function down(): void
+{
+    Schema::dropIfExists('nivel_acessos');  // Agora corresponde ao up()
+}
 };

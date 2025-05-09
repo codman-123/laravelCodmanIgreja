@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('tipo');
             $table->boolean('status')->default(false);
             $table->foreignId('sede_id')->references('id')->on("sedes");
-            $table->foreignId('nivel_acesso_id')->references('id')->on("niveis_acesso");
+            $table->foreignId('nivel_acesso_id')->references('id')->on("nivel_acessos");
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');

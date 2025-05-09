@@ -23,10 +23,11 @@ class User extends Authenticatable
         'sobrenome',
         'email',
         'telefone',
+        'endereco',
         'bi',
         'status',
         'tipo',
-        'data_nascimento',
+        'nascimento',
         'sede_id',
         'nivel_acesso_id',
         'password',
@@ -37,8 +38,9 @@ class User extends Authenticatable
         return $this->hasMany(Avaliacao::class);
     }
 
-    public function nivelAcesso(){
-        return $this->belongsTo(NivelAcesso::class);
+    public function nivel_acesso()
+    {
+        return $this->belongsTo(NivelAcesso::class, 'nivel_acesso_id');
     }
     public function sede(){
         return $this->belongsTo(Sede::class);
@@ -71,6 +73,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'nascimento' => 'date',
         ];
     }
 }

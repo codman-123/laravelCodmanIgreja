@@ -8,14 +8,23 @@ class Frequencia extends Model
 {
 
     protected $fillable = [
-        "presencas",
-        "observacoes",
-        "matricula_id",
-        "sede_id",
-        "status",
+        'turma_id',
+        'aluno_id',
+        'sede_id',
+        'data',
+        'hora_entrada',
+        'hora_saida',
+        'observacoes',
+        'status'
     ];
-
-    public function matricula(){
-        return $this->belongsTo(Matricula::class);
+    
+    public function turma(){
+        return $this->belongsTo(Turma::class);
+    }
+    public function aluno(){
+        return $this->belongsTo(Aluno::class);
+    }
+    public function sede(){
+        return $this->belongsTo(Sede::class);
     }
 }

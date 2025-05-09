@@ -78,5 +78,36 @@ Route::prefix('admin')->group(function () {
             Route::put('/{sede}', [App\Http\Controllers\Auth\SedeController::class, 'update'])->name('update');
             Route::delete('/{sede}', [App\Http\Controllers\Auth\SedeController::class, 'destroy'])->name('destroy');
         });
+        // Rotas de Usuarios
+        Route::prefix('usuarios')->name('admin.menu.usuario.')->group(function () {
+            Route::get('/', [App\Http\Controllers\Admin\UserController::class, 'index'])->name('index');
+            Route::get('/create', [App\Http\Controllers\Admin\UserController::class, 'create'])->name('create');
+            Route::post('/', [App\Http\Controllers\Admin\UserController::class, 'store'])->name('store');
+            Route::get('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'show'])->name('show');
+            Route::get('/{usuario}/edit', [App\Http\Controllers\Admin\UserController::class, 'edit'])->name('edit');
+            Route::put('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'update'])->name('update');
+            Route::delete('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('destroy');
+        });
+        // Rotas de Turmas
+        Route::prefix('turmas')->name('admin.menu.turma.')->group(function () {
+            Route::get('/', [App\Http\Controllers\Admin\TurmaController::class, 'index'])->name('index');
+            Route::get('/create', [App\Http\Controllers\Admin\TurmaController::class, 'create'])->name('create');
+            Route::post('/', [App\Http\Controllers\Admin\TurmaController::class, 'store'])->name('store');
+            Route::get('/{turma}', [App\Http\Controllers\Admin\TurmaController::class, 'show'])->name('show');
+            Route::get('/{turma}/edit', [App\Http\Controllers\Admin\TurmaController::class, 'edit'])->name('edit');
+            Route::put('/{turma}', [App\Http\Controllers\Admin\TurmaController::class, 'update'])->name('update');
+            Route::delete('/{turma}', [App\Http\Controllers\Admin\TurmaController::class, 'destroy'])->name('destroy');
+        });
+        // Rotas de Frequencias
+        Route::prefix('frequencias')->name('admin.menu.frequencia.')->group(function () {
+            Route::get('/', [App\Http\Controllers\Admin\FrequenciaController::class, 'index'])->name('index');
+            Route::get('/create', [App\Http\Controllers\Admin\FrequenciaController::class, 'create'])->name('create');
+            Route::post('/', [App\Http\Controllers\Admin\FrequenciaController::class, 'store'])->name('store');
+            Route::get('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'show'])->name('show');
+            Route::get('/{frequencia}/edit', [App\Http\Controllers\Admin\FrequenciaController::class, 'edit'])->name('edit');
+            Route::put('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'update'])->name('update');
+            Route::delete('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'destroy'])->name('destroy');
+        });
+
     });
 });

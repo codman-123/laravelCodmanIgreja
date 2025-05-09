@@ -6,7 +6,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <p>Tem certeza que deseja excluir o item <strong>Ana</strong>?</p>
+                <p>Tem certeza que deseja excluir o item <strong id="itemName">?</strong>?</p>
                 <p class="text-danger"><small>Esta ação não pode ser desfeita.</small></p>
             </div>
             <div class="modal-footer">

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('turmas', function (Blueprint $table) {
             $table->id();
+            $table->string("nome");
             $table->integer("capacidade");
             $table->time("horario_inicio");
             $table->time("horario_fim");

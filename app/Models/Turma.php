@@ -8,9 +8,11 @@ class Turma extends Model
 {
 
     protected $fillable =[
+        "nome",
         "capacidade",
         "status",
-        "horario",
+        "horario_inicio",
+        "horario_fim",
         "sede_id",
         "curso_id",
         "professor_id",
@@ -28,7 +30,11 @@ class Turma extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function turma(){
+    public function matricula(){
         return $this->hasMany(Matricula::class);
+    }
+    public function professor()
+    {
+        return $this->belongsTo(Professor::class);
     }
 }
