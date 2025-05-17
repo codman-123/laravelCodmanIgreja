@@ -22,12 +22,13 @@ class ActividadeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "nome" => "bail|required",
+            "nome" => "bail|required|unique:actividades,nome,$this->nome",
             "descricao" => "bail|required",
             "data_inicio" => "bail|required",
             "data_fim" => "bail|required",
             "local" => "bail|required",
             "sede_id" => "bail|required",
+            "status" => "bail|required",
         ];
     }
 
@@ -45,6 +46,7 @@ class ActividadeRequest extends FormRequest
     {
         return [
             "required" => "O campo :attribute é obrigatório",
+            "nome.unique" => "Já Existe uma Actividade Com Este Nome",
         ];
     }
 }

@@ -35,7 +35,6 @@
     </div>
     <div class="card-body">
 
-        @forelse ($sedes as $sede )
             <div class="table-responsive">
                 <table class="table table-hover" id="mySedeTable">
                     <thead>
@@ -45,7 +44,7 @@
                             <th scope="col">Telefone</th>
                             <th scope="col">Email</th>
                             <th scope="col">Data_Fundação</th>
-                            <th scope="col">Capacidade_Alunos</th>
+                            <th scope="col">Capacidade de Alunos</th>
                             <th scope="col">Província</th>
                             <th scope="col">Tipo</th>
                             <th scope="col">Status</th>
@@ -53,6 +52,8 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @forelse ($sedes as $sede )
+       
                         <tr>
                             <td>{{$sede->id}}</td>
                             <td>{{$sede->nome}}</td>
@@ -66,7 +67,7 @@
                                 <span class="badge bg-success">{{$sede->tipo}}</span>
                             </td>
                             <td>
-                            
+                                {{$sede->status ? "Activa" : "Inactiva"}}
                             </td>
                             <td class="d-flex justify-content-center align-items-center">
                                 <div class="dropdown action-dropdown">
@@ -86,17 +87,19 @@
                                 </div>
                             </td>
                         </tr>
+                        @empty
+                            <p> Sem Sedes cadastradas</p>
+                        @endforelse
+
                     </tbody>
                 </table>
             </div>
-        @empty
-            <p> Sem Sedes cadastradas</p>
-        @endforelse
-
+        
     </div>
 </div>
 
 <script src="{{ asset("js/cruds_sac.js")}}"></script>
+<script src="{{ asset('js/sweetalert2.js')}}"></script>
 <script src="{{ asset('js/dataTables/datatables.js')}}"></script>
 <script>
     $(document).ready(function(){

@@ -13,6 +13,7 @@ class Actividade extends Model
         "data_fim",
         "local",
         "sede_id",
+        "status",
     ];
 
     public function sede(){

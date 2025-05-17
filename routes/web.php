@@ -13,16 +13,6 @@ Route::get('/register', [App\Http\Controllers\Auth\AuthController::class, 'regis
 Route::prefix('admin')->group(function () {
     // Rotas do Menu Admin
     Route::prefix('menu')->group(function () {
-        // Rotas de Cursos
-        Route::prefix('academico/cursos')->name('admin.menu.curso.')->group(function () {
-            Route::get('/', [App\Http\Controllers\Auth\CursoController::class, 'index'])->name('index');
-            Route::get('/create', [App\Http\Controllers\Auth\CursoController::class, 'create'])->name('create');
-            Route::post('/', [App\Http\Controllers\Auth\CursoController::class, 'store'])->name('store');
-            Route::get('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'show'])->name('show');
-            Route::get('/{curso}/edit', [App\Http\Controllers\Auth\CursoController::class, 'edit'])->name('edit');
-            Route::put('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'update'])->name('update');
-            Route::delete('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'destroy'])->name('destroy');
-        });
 
         // Rotas de Avaliações
         Route::prefix('avaliacoes')->name('admin.menu.avaliacao.')->group(function () {
@@ -35,16 +25,6 @@ Route::prefix('admin')->group(function () {
             Route::delete('/{avaliacao}', [App\Http\Controllers\Admin\AvaliacaoController::class, 'destroy'])->name('destroy');
         });
 
-        // Rotas de Actividades
-        Route::prefix('actividades')->name('admin.menu.actividade.')->group(function () {
-            Route::get('/', [App\Http\Controllers\Auth\ActividadeController::class, 'index'])->name('index');
-            Route::get('/create', [App\Http\Controllers\Auth\ActividadeController::class, 'create'])->name('create');
-            Route::post('/', [App\Http\Controllers\Auth\ActividadeController::class, 'store'])->name('store');
-            Route::get('/{actividade}', [App\Http\Controllers\Auth\ActividadeController::class, 'show'])->name('show');
-            Route::get('/{actividade}/edit', [App\Http\Controllers\Auth\ActividadeController::class, 'edit'])->name('edit');
-            Route::put('/{actividade}', [App\Http\Controllers\Auth\ActividadeController::class, 'update'])->name('update');
-            Route::delete('/{actividade}', [App\Http\Controllers\Auth\ActividadeController::class, 'destroy'])->name('destroy');
-        });
 
         // Rotas de Província
         Route::prefix('provincia')->name('admin.menu.provincia.')->group(function () {
@@ -119,5 +99,27 @@ Route::prefix('admin')->group(function () {
             Route::put('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'update'])->name('update');
             Route::delete('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'destroy'])->name('destroy');
         });
+
+          // Rotas de Actividades
+          Route::prefix('actividades')->name('admin.menu.actividade.')->group(function () {
+            Route::get('/', [App\Http\Controllers\Auth\ActividadeController::class, 'index'])->name('index');
+            Route::get('/create', [App\Http\Controllers\Auth\ActividadeController::class, 'create'])->name('create');
+            Route::post('/', [App\Http\Controllers\Auth\ActividadeController::class, 'store'])->name('store');
+            Route::get('/{actividade}', [App\Http\Controllers\Auth\ActividadeController::class, 'show'])->name('show');
+            Route::get('/{actividade}/edit', [App\Http\Controllers\Auth\ActividadeController::class, 'edit'])->name('edit');
+            Route::put('/{actividade}', [App\Http\Controllers\Auth\ActividadeController::class, 'update'])->name('update');
+            Route::delete('/{actividade}', [App\Http\Controllers\Auth\ActividadeController::class, 'destroy'])->name('destroy');
+        });
+        // Rotas de Cursos
+        Route::prefix('academico/cursos')->name('admin.menu.curso.')->group(function () {
+            Route::get('/', [App\Http\Controllers\Auth\CursoController::class, 'index'])->name('index');
+            Route::get('/create', [App\Http\Controllers\Auth\CursoController::class, 'create'])->name('create');
+            Route::post('/', [App\Http\Controllers\Auth\CursoController::class, 'store'])->name('store');
+            Route::get('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'show'])->name('show');
+            Route::get('/{curso}/edit', [App\Http\Controllers\Auth\CursoController::class, 'edit'])->name('edit');
+            Route::put('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'update'])->name('update');
+            Route::delete('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'destroy'])->name('destroy');
+        });
+
     });
 });

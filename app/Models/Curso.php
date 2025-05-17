@@ -14,6 +14,7 @@ class Curso extends Model
         "status",
         "duracao",
         "sede_id",
+        "status",
     ];
 
     public function sede(){

@@ -15,7 +15,7 @@ class Sede extends Model
         "capacidade_de_alunos",
         "tipo",
         "status",
-        "municipio_id",
+        "provincia_id",
 
     ];
 
