@@ -109,5 +109,15 @@ Route::prefix('admin')->group(function () {
             Route::delete('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'destroy'])->name('destroy');
         });
 
+
+        Route::prefix('professores')->name('admin.menu.professor.')->group(function () {
+            Route::get('/', [App\Http\Controllers\Admin\ProfessorController::class, 'index'])->name('index');
+            Route::get('/create', [App\Http\Controllers\Admin\ProfessorController::class, 'create'])->name('create');
+            Route::post('/', [App\Http\Controllers\Admin\ProfessorController::class, 'store'])->name('store');
+            Route::get('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'show'])->name('show');
+            // Route::get('/{professor}/edit', [App\Http\Controllers\Admin\ProfessorController::class, 'edit'])->name('edit');
+            Route::put('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'update'])->name('update');
+            Route::delete('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'destroy'])->name('destroy');
+        });
     });
 });

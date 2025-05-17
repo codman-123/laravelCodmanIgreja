@@ -1,4 +1,3 @@
- 
 <form id="deleteForm-{{ $nivel->id }}" action="{{ route('admin.acesso.delete', $nivel->id) }}" method="POST" class="d-inline">
     @csrf
     @method('DELETE')

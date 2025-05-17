@@ -10,29 +10,35 @@ class Professor extends Model
         'nome',
         'sobrenome',
         'email',
-        'telefone',
         'bi',
-        'status',
-        'tipo',
+        'telefone',
+        'password',
         'data_nascimento',
+        'tipo',
         'sede_id',
         'nivel_acesso_id',
-        'password',
+        'status'
     ];
 
-    public function sede(){
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'data_nascimento' => 'date',
+        'status' => 'boolean'
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token'
+    ];
+
+    public function sede()
+    {
         return $this->belongsTo(Sede::class);
     }
 
-    public function turmas(){
-        return $this->hasMany(Turma::class);
+    public function nivelAcesso()
+    {
+        return $this->belongsTo(NivelAcesso::class);
     }
 
-    public function cursos(){
-        return $this->belongsTo(Curso::class);
-    }
-    public function nivel_acesso()
-    {
-        return $this->belongsTo(NivelAcesso::class, 'nivel_acesso_id');
-    }
 }
