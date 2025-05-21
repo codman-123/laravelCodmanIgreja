@@ -121,5 +121,38 @@ Route::prefix('admin')->group(function () {
             Route::delete('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'destroy'])->name('destroy');
         });
 
+        /* registration */
+        Route::group([
+            'prefix' => '/usuario/matricula'
+        ], function () {
+            Route::get('', ['as' => 'admin.menu.academic.registration', 'uses' => 'App\Http\Controllers\Admin\Registration@list']);
+            /* CRUD */
+            Route::post('store', ['as' => 'admin.menu.academic.registration.store', 'uses' => 'App\Http\Controllers\Admin\Registration@store']);
+            Route::get('remove/{id}', ['as' => 'admin.menu.academic.registration.remove', 'uses' => 'App\Http\Controllers\Admin\Registration@remove']);
+            Route::post('update/{id}', ['as' => 'admin.menu.academic.registration.update', 'uses' => 'App\Http\Controllers\Admin\Registration@update']);
+        });
+
+        /* docs */
+        Route::group([
+            'prefix' => '/admin/menu/documentos'
+        ], function () {
+            Route::get('', ['as' => 'admin.menu.docs', 'uses' => 'App\Http\Controllers\Admin\Docs@list']);
+            /* CRUD */
+            Route::post('store', ['as' => 'admin.menu.docs.store', 'uses' => 'App\Http\Controllers\Admin\Docs@store']);
+            Route::post('update/{id}', ['as' => 'admin.menu.docs.update', 'uses' => 'App\Http\Controllers\Admin\Docs@update']);
+            Route::get('remove/{id}', ['as' => 'admin.menu.docs.remove', 'uses' => 'App\Http\Controllers\Admin\Docs@remove']);
+        });
+
+        /* Students */
+        Route::group([
+            'prefix' => '/admin/menu/usuario/aluno'
+        ], function () {
+            Route::get('', ['as' => 'admin.menu.user.student', 'uses' => 'App\Http\Controllers\Admin\Student@list']);
+            /* CRUD */
+            Route::get('remove/{id}', ['as' => 'admin.menu.user.student.remove', 'uses' => 'App\Http\Controllers\Admin\Student@remove']);
+            Route::post('store', ['as' => 'admin.menu.user.student.store', 'uses' => 'App\Http\Controllers\Admin\Student@store']);
+            Route::post('update/{id}', ['as' => 'admin.menu.user.student.update', 'uses' => 'App\Http\Controllers\Admin\Student@update']);
+        });
+
     });
 });

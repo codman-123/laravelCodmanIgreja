@@ -11,7 +11,14 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
+    <script src="{{ asset('swalert/sweetalert2@11.js') }}"></script>
+
     @stack('styles')
+
+    {{-- dataTable --}}
+
+    <link rel="stylesheet" href="{{ asset('dataTable/dataTables.bootstrap5.min.css') }}">
+
 </head>
 <body>
     <div class="wrapper">
@@ -42,7 +49,7 @@
                             <a href="{{ route('admin.menu.turma.index') }}"><i class="fas fa-users"></i> Turmas</a>
                         </li>
                         <li>
-                            <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
+                            <a href="{{ route('admin.menu.academic.registration') }}"><i class="fas fa-clipboard-list"></i> Matrículas</a>
                         </li>
                     </ul>
                 </li>
@@ -61,7 +68,7 @@
                 </li>
 
                 <li>
-                    <a href="#documentosSubmenu">
+                    <a href="{{ route('admin.menu.docs') }}">
                         <i class="fas fa-file-alt"></i> <span>Documentos</span>
                     </a>
                 </li>
@@ -105,7 +112,7 @@
                             <a href="#"><i class="fas fa-user-tie"></i> Professores</a>
                         </li>
                         <li>
-                            <a href="#"><i class="fas fa-child"></i> Alunos</a>
+                            <a href="{{ route('admin.menu.user.student') }}"><i class="fas fa-child"></i> Alunos</a>
                         </li>
                         <li>
                             <a href="#"><i class="fas fa-child"></i> Nível De Acesso</a>
@@ -235,6 +242,46 @@
             });
         });
     </script>
+
+    <!-- jQuery + DataTables JS -->
+    <script src="{{ asset('jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('dataTable/jquery.dataTables.min.js') }}"></script>
+    <script src="{{ asset('dataTable/dataTables.bootstrap5.min.js') }}"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#myTable').DataTable();
+        });
+    </script>
+
+    @if (session('success'))
+        <script>
+            Swal.fire({
+                title: 'Sucesso',
+                text: '{{ session("success") }}!',
+                icon: 'success',
+                width: 400,
+                heightAuto: false,
+                showConfirmButton: false,
+                timer: 5000,
+            });
+        </script>
+    @endif
+
+    @if (session('error'))
+        <script>
+            Swal.fire({
+                title: 'Erro',
+                text: '{{ session("error") }}!',
+                icon: 'error',
+                width: 400,
+                heightAuto: false,
+                showConfirmButton: false,
+                timer: 5000,
+            });
+        </script>
+    @endif
+
 
 </body>
 </html>

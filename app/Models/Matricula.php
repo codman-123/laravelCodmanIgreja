@@ -3,26 +3,26 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Matricula extends Model
 {
-    protected $fillable = [
-        "status",
-        "turma_id",
-        "valor",
-        "aluno_id",
-        "sede_id",
-    ];
+    use SoftDeletes;
 
-    public function frequencia(){
+    protected $guarded = [];
+
+    public function frequencia()
+    {
         return $this->hasOne(Frequencia::class);
     }
 
-    public function aluno(){
+    public function aluno()
+    {
         return $this->belongsTo(Aluno::class);
     }
 
-    public function turma(){
+    public function turma()
+    {
         return $this->belongsTo(Aluno::class);
     }
 }

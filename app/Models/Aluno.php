@@ -4,40 +4,45 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class Aluno extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, SoftDeletes;
 
 
-    protected $fillable = [
-        'name',
-        's_nome',
-        'sobrenome',
-        'email',
-        'telefone',
-        'bi',
-        'status',
-        'tipo',
-        'data_nascimento',
-        'sede_id',
-        'password',
-    ];
+    /*  protected $fillable = [
+         'nome',
+         'email',
+         'telefone',
+         'bi',
+         'status',
+         'tipo',
+         'data_nascimento',
+         'sede_id',
+         'nivel_acesso_id',
+         'password',
+     ]; */
+
+    protected $guarded = [];
 
 
-    public function sede(){
+    public function sede()
+    {
         return $this->belongsTo(Sede::class);
     }
 
 
-    public function avaliacoes(){
+    public function avaliacoes()
+    {
         return $this->hasMany(Avaliacao::class);
     }
 
-    public function matricula(){
+    public function matricula()
+    {
         return $this->hasOne(Matricula::class);
     }
     /**

@@ -4,156 +4,197 @@
 
 @section('content')
 
-<div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
-    @include('components.documento.excluir.excluir')
-    @include('components.documento.modal_documento')
-</div>
-
-<div class="row mb-4">
-    <div class="col-12">
-        <h2 class="text-success fw-bold">Documentos</h2>
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Documentos</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Documentos</li>
-            </ol>
-        </nav>
-    </div>
-</div>
-
-
-<div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center">
-            <!-- Campo de pesquisa -->
-            <input type="text" class="form-control me-2" placeholder="Pesquisar..." id="searchInput">
-            
-            <!-- Seletor de tipo de pesquisa -->
-            <select class="form-select form-select-sm me-2" id="searchType">
-                <option value="id">ID</option>
-                <option value="name">Nome</option>
-            </select>
-
-            <!-- Botão para pesquisa -->
-            <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="button" id="searchButton">
-                <i class="fas fa-search me-1"></i> Pesquisar
-            </button>
-            
-        </div>
-        
-        @include('components.documento.botao_documento')
-        
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-hover">
-                <thead>
-                    <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Descrição</th>
-                        <th scope="col">Curso</th>
-                        <th scope="col">Foto</th>
-                        <th scope="col">Tipo</th>
-                        <th scope="col" class="text-center">Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Dados fixos -->
-                    <tr>
-                        <td>1</td>
-                        <td>Trei</td>
-                        <td>Nao sei</td>
-                        <td>1</td>
-                        <td>Extro</td>
-                        
-                        <td class="d-flex justify-content-center align-items-center">
-                            <div class="dropdown action-dropdown">
-                                <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
-                                    <li>
-                                        <a class="dropdown-item" href="#">
-                                            <i class="fas fa-edit me-2 text-primary"></i> Editar
-                                        </a>
-                                    </li>
-                                    <li>
-                                        @include('components.documento.excluir.botao_excluir')
-                                    </li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Trei</td>
-                        <td>Nao sei</td>
-                        <td>1</td>
-                        <td>Extro</td>
-                        
-                        <td class="d-flex justify-content-center align-items-center">
-                            <div class="dropdown action-dropdown">
-                                <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
-                                    <li>
-                                        <a class="dropdown-item" href="#">
-                                            <i class="fas fa-edit me-2 text-primary"></i> Editar
-                                        </a>
-                                    </li>
-                                    <li>
-                                      @include('components.documento.excluir.botao_excluir')
-                                    </li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <!-- Adicione mais dados fixos conforme necessário -->
-                </tbody>
-            </table>
+    <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
+        {{-- @include('components.documento.excluir.excluir') --}}
+        {{-- @include('components.documento.modal_documento') --}}
+        <div class="modal fade" id="modalCurso" tabindex="-1" aria-labelledby="modalCursoLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-light">
+                        <h5 class="modal-title text-success fw-bold" id="modalCursoLabel">Novo Registro</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                    @include('admin.menu.documento.create.index')
+                </div>
+            </div>
         </div>
     </div>
-</div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="text-success fw-bold">Documentos</h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Documentos</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+
+    <div class="car">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <!-- Campo de pesquisa -->
+                {{-- <input type="text" class="form-control me-2" placeholder="Pesquisar..." id="searchInput">
+
+                <!-- Seletor de tipo de pesquisa -->
+                <select class="form-select form-select-sm me-2" id="searchType">
+                    <option value="id">ID</option>
+                    <option value="name">Nome</option>
+                </select>
+
+                <!-- Botão para pesquisa -->
+                <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="button" id="searchButton">
+                    <i class="fas fa-search me-1"></i> Pesquisar
+                </button> --}}
+
+            </div>
+
+            @include('components.documento.botao_documento')
+
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped" id="myTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Descrição</th>
+                            <th scope="col">Curso</th>
+                            <th scope="col">Disciplina</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">+Info</th>
+                            <th scope="col" class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($docs as $doc)
+
+                            <tr>
+                                <td>{{ $doc->id }}</td>
+                                <td>{{ $doc->descricao }}</td>
+                                <td>{{ $doc->disciplina->nome }}</td>
+                                <td>{{ $doc->curso->nome }}</td>
+                                <td>{{ $doc->tipo }}</td>
+                                <td>
+                                    <a href="/{{ $doc->path }}" target="_blank">
+                                        Ver documento
+                                    </a>
+                                </td>
+
+                                <td class="d-flex justify-content-center align-items-center">
+                                    <div class="dropdown action-dropdown">
+                                        <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1"
+                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
+                                            <li>
+                                                <a class="dropdown-item" data-bs-toggle="modal"
+                                                    data-bs-target="#modalEdit{{ $doc->id }}">
+                                                    <i class="fas fa-edit me-2 text-primary"></i> Editar
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-bs-toggle="modal"
+                                                    data-bs-target="#removeModal{{ $doc->id }}">
+                                                    <i class="fas fa-trash-alt me-2 text-danger"></i> Remover
+                                                </a>
+                                            </li>
+                                            {{-- <li>
+                                                @include('components.documento.excluir.botao_excluir')
+                                            </li> --}}
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <div class="modal fade" id="removeModal{{ $doc->id }}" tabindex="-1"
+                                aria-labelledby="removeModalLabel{{ $doc->id }}" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="removeModalLabel{{ $doc->id }}">Confirmar Exclusão</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <p>Tem certeza que deseja excluir?</p>
+                                            <p class="text-danger"><small>Esta ação não pode ser desfeita.</small></p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary"
+                                                data-bs-dismiss="modal">Cancelar</button>
+                                            <a href="{{ route('admin.menu.docs.remove', ['id' => $doc->id]) }}"><button
+                                                    type="button" class="btn btn-danger">Remover</button></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- modalEdit --}}
+                            <div class="modal fade" id="modalEdit{{ $doc->id }}" tabindex="-1"
+                                aria-labelledby="modalEdit{{ $doc->id }}Label" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-header bg-light">
+                                            <h5 class="modal-title text-success fw-bold" id="modalEdit{{ $doc->id }}Label">
+                                                Editar dados
+                                            </h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Fechar"></button>
+                                        </div>
+                                        @include('admin.menu.documento.edit.index')
+                                    </div>
+                                </div>
+                            </div>
+
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @push('styles')
-<style>
-    .action-dropdown .dropdown-menu {
-        min-width: 120px;
-    }
-    
-    .action-dropdown .btn-icon {
-        width: 32px;
-        height: 32px;
-        padding: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        background-color: #f8f9fa;
-        border: 1px solid #dee2e6;
-        transition: all 0.3s ease;
-    }
-    
-    .action-dropdown .btn-icon:hover {
-        background-color: #e9ecef;
-    }
-    
-    .action-dropdown .dropdown-item {
-        padding: 0.5rem 1rem;
-        font-size: 0.875rem;
-    }
-    
-    .table th {
-        font-weight: 600;
-        color: #495057;
-    }
-    
-    .badge {
-        font-weight: 500;
-        padding: 0.35em 0.65em;
-    }
-    
-</style>
+    <style>
+        .action-dropdown .dropdown-menu {
+            min-width: 120px;
+        }
+
+        .action-dropdown .btn-icon {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .action-dropdown .btn-icon:hover {
+            background-color: #e9ecef;
+        }
+
+        .action-dropdown .dropdown-item {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .table th {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .badge {
+            font-weight: 500;
+            padding: 0.35em 0.65em;
+        }
+    </style>
 @endpush

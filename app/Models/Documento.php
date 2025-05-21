@@ -3,26 +3,23 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Documento extends Model
 {
 
-    protected $fillable =[
-        "descricao",
-        "path",
-        "tipo",
-        "curso_id",
-        "disciplina_id",
-        "sede_id",
-        "status",
-    ];
+    use SoftDeletes;
 
-    public function curso(){
+    protected $guarded = [];
+
+    public function curso()
+    {
         return $this->belongsTo(Curso::class);
     }
 
 
-    public function disciplina(){
+    public function disciplina()
+    {
         return $this->belongsTo(Disciplina::class);
     }
 }
