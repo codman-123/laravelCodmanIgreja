@@ -2,9 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
-class Professor extends Model
+use Illuminate\Foundation\Auth\User as Authenticatable;
+class Professor extends Authenticatable
 {
     protected $fillable = [
         'nome',

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,30 +26,38 @@
             border-right: 1px solid #dee2e6;
             transition: all 0.3s;
         }
+
         .sidebar .profile-img {
             width: 100px;
             height: 100px;
             object-fit: cover;
         }
+
         .sidebar .nav-link {
             color: #495057;
             border-radius: 0.25rem;
         }
-        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
             background-color: #198754;
             color: white;
         }
+
         .main-content {
             background-color: white;
         }
+
         .header {
             background-color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
         }
+
         .profile-info {
             background-color: #f8f9fa;
             border-radius: 0.5rem;
         }
+
         @media (max-width: 767.98px) {
             .sidebar {
                 position: fixed;
@@ -56,15 +65,18 @@
                 margin-left: -250px;
                 width: 250px;
             }
+
             .sidebar.show {
                 margin-left: 0;
             }
+
             .main-content {
                 width: 100%;
             }
         }
     </style>
 </head>
+
 <body>
     <div class="container-fluid">
         <div class="row">
@@ -73,37 +85,41 @@
                 <div class="position-sticky pt-3">
                     <div class="text-center mb-4">
                         <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=256&q=80"
-                             class="rounded-circle profile-img mb-3"
-                             alt="Profile Image">
-                        <h5 class="mb-1">BS</h5>
-                        <p class="text-muted mb-1">usuario@email.com</p>
+                            class="rounded-circle profile-img mb-3" alt="Profile Image">
+                        <h5 class="mb-1"></h5>
+                        <p class="text-muted mb-1"></p>
                         <span class="badge bg-success">Aluno</span>
                     </div>
 
                     <ul class="nav flex-column">
                         <li class="nav-item">
-                            <a class="nav-link active" href="user.html">
-                                <i class="fas fa-home me-2"></i>Perfil
+                            <a class="nav-link active" href="{{ route('homeUser.inicio') }}">
+                                <i class="fas fa-home me-2"></i>Home
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="confPerfil.html">
+                            <a class="nav-link" href="{{ route('painelUser.etitarPerfil') }}">
                                 <i class="fas fa-user-cog me-2"></i>Configurações
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="cursos.html">
+                            <a class="nav-link" href="{{ route('painelUser.DashUserCursos') }}">
                                 <i class="fas fa-book me-2"></i>Cursos
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="certificado.html">
+                            <a class="nav-link" href="{{ route('painelUser.DashUserCertificados') }}">
                                 <i class="fas fa-certificate me-2"></i>Certificados
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="atividades.html">
+                            <a class="nav-link" href="{{ route('painelUser.detalhesActidades') }}">
                                 <i class="fas fa-calendar-check me-2"></i>Atividades
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('auth.logout') }}">
+                                <i class="fas fa-sign-out-alt me-2"></i>Sair
                             </a>
                         </li>
                     </ul>
@@ -120,11 +136,8 @@
                         </button>
                         <h1 class="h4 mb-0 text-success">@yield('title')</h1>
                         <div class="dropdown">
-                            <button class="btn btn-outline-secondary dropdown-toggle"
-                                    type="button"
-                                    id="dropdownMenuButton"
-                                    data-bs-toggle="dropdown"
-                                    aria-expanded="false">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                                id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-user-circle"></i>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
@@ -141,19 +154,19 @@
 
     <!-- Sidebar toggle script -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const sidebar = document.getElementById('sidebarMenu');
             const sidebarToggle = document.getElementById('sidebarToggle');
 
             if (sidebarToggle) {
-                sidebarToggle.addEventListener('click', function () {
+                sidebarToggle.addEventListener('click', function() {
                     sidebar.classList.toggle('show');
                 });
             }
 
             const navLinks = document.querySelectorAll('.sidebar .nav-link');
-            navLinks.forEach(function (link) {
-                link.addEventListener('click', function () {
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
                     if (window.innerWidth < 768) {
                         sidebar.classList.remove('show');
                     }
@@ -164,4 +177,5 @@
 
     @stack('confperfiljs')
 </body>
+
 </html>

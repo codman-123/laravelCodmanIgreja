@@ -40,6 +40,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'aluno' => [
+            'driver' => 'session',
+            'provider' => 'aluno',
+        ],
     ],
 
     /*
@@ -64,6 +68,12 @@ return [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\User::class),
         ],
+        'aluno' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_MODEL', App\Models\Aluno::class),
+        ],
+
+
 
         // 'users' => [
         //     'driver' => 'database',

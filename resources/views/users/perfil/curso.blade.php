@@ -48,7 +48,7 @@
                         <div class="card-footer bg-transparent">
                             <div class="d-grid gap-2">
                                 <a href="#" class="btn btn-outline-success">Continuar Curso</a>
-                                <a href="#" class="btn btn-link text-success">Ver Detalhes</a>
+                                <a href="{{ route('painelUser.DashUserDetalhesCurso') }}" class="btn btn-link text-success">Ver Detalhes</a>
                             </div>
                         </div>
                     </div>
@@ -83,7 +83,7 @@
                         <div class="card-footer bg-transparent">
                             <div class="d-grid gap-2">
                                 <a href="#" class="btn btn-outline-success">Continuar Curso</a>
-                                <a href="#" class="btn btn-link text-success">Ver Detalhes</a>
+                                <a href="{{ route('painelUser.DashUserDetalhesCurso') }}" class="btn btn-link text-success">Ver Detalhes</a>
                             </div>
                         </div>
                     </div>
@@ -118,7 +118,7 @@
                         <div class="card-footer bg-transparent">
                             <div class="d-grid gap-2">
                                 <a href="#" class="btn btn-outline-success">Continuar Curso</a>
-                                <a href="#" class="btn btn-link text-success">Ver Detalhes</a>
+                                <a href="{{ route('painelUser.DashUserDetalhesCurso') }}" class="btn btn-link text-success">Ver Detalhes</a>
                             </div>
                         </div>
                     </div>
@@ -154,7 +154,7 @@
                         <div class="card-footer bg-transparent">
                             <div class="d-grid gap-2">
                                 <a href="#" class="btn btn-success">Emitir Certificado</a>
-                                <a href="#" class="btn btn-link text-success">Ver Detalhes</a>
+                                <a href="{{ route('painelUser.DashUserDetalhesCurso') }}" class="btn btn-link text-success">Ver Detalhes</a>
                             </div>
                         </div>
                     </div>

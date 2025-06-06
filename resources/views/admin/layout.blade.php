@@ -30,9 +30,11 @@
                 </li>
 
                 <li>
-                <li>
-                    <a href="{{ route('admin.menu.usuario.index') }}"><i class="fas fa-users"></i> Utilizador</a>
-                </li>
+                    @cannot('professor', auth()->user())
+                    <li>
+                        <a href="{{ route('admin.menu.usuario.index') }}"><i class="fas fa-users"></i> Utilizador</a>
+                    </li>
+                @endcannot
 
                 </li>
                 <li>
@@ -40,18 +42,20 @@
                         <i class="fas fa-church"></i> <span>Acadêmico</span>
                     </a>
                     <ul class="collapse list-unstyled" id="cultoSubmenu">
-                        <li>
-                            <a href="{{ route('admin.menu.curso.index') }}"><i class="fas fa-book"></i> Cursos</a>
-                        </li>
-                        <li>
-                            <a href="#"><i class="fas fa-chalkboard-teacher"></i> Disciplinas</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('admin.menu.turma.index') }}"><i class="fas fa-users"></i> Turmas</a>
-                        </li>
-                        <li>
-                            <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
-                        </li>
+                        @cannot('professor', auth()->user())
+                            <li>
+                                <a href="{{ route('admin.menu.curso.index') }}"><i class="fas fa-book"></i> Cursos</a>
+                            </li>
+                            <li>
+                                <a href="#"><i class="fas fa-chalkboard-teacher"></i> Disciplinas</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('admin.menu.turma.index') }}"><i class="fas fa-users"></i> Turmas</a>
+                            </li>
+                            <li>
+                                <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
+                            </li>
+                        @endcannot
                     </ul>
                 </li>
 
@@ -61,15 +65,16 @@
                     </a>
                 </li>
 
-                <li>
-                    <a href="{{ route('admin.menu.actividade.index') }}">
-                        <i class="fas fa-clipboard"></i> <span>Atividades</span>
-                    </a>
+                @cannot('professor', auth()->user())
+                    <li>
+                        <a href="{{ route('admin.menu.actividade.index') }}">
+                            <i class="fas fa-clipboard"></i> <span>Atividades</span>
+                        </a>
 
-                </li>
-
+                    </li>
+                @endcannot
                 <li>
-                    <a href="#documentosSubmenu">
+                    <a href="">
                         <i class="fas fa-file-alt"></i> <span>Documentos</span>
                     </a>
                 </li>
@@ -80,47 +85,52 @@
                     </a>
                 </li>
 
-                <li>
-                    <a href="{{ route('admin.menu.provincia.index') }}">
-                        <i class="fas fa-map-marker-alt"></i> <span>Províncias</span>
-                    </a>
-                </li>
 
-                <li>
-                    <a href="{{ route('admin.menu.municipio.index') }}">
-                        <i class="fas fa-map-pin"></i> <span>Municípios</span>
-                    </a>
+                @cannot('professor', auth()->user())
+                    <li>
+                        <a href="{{ route('admin.menu.provincia.index') }}">
+                            <i class="fas fa-map-marker-alt"></i> <span>Províncias</span>
+                        </a>
+                    </li>
 
-                </li>
+                    <li>
+                        <a href="{{ route('admin.menu.municipio.index') }}">
+                            <i class="fas fa-map-pin"></i> <span>Municípios</span>
+                        </a>
 
-                <li>
-                    <a href="{{ route('admin.menu.sede.index') }}">
-                        <i class="fas fa-map-pin"></i> <span>Sede</span>
-                    </a>
+                    </li>
 
-                </li>
+                    <li>
+                        <a href="{{ route('admin.menu.sede.index') }}">
+                            <i class="fas fa-map-pin"></i> <span>Sede</span>
+                        </a>
 
+                    </li>
+                @endcannot
 
                 <li>
                     <a href="#ministeriosSubmenu" data-bs-toggle="collapse" aria-expanded="false"
                         class="dropdown-toggle">
                         <i class="fas fa-users-cog"></i> <span>Usuários</span>
                     </a>
-                    <ul class="collapse list-unstyled" id="ministeriosSubmenu">
-                        <li>
-                            <a href="#"><i class="fas fa-user-shield"></i> Sub-admin</a>
-                        </li>
-                        <li>
-                            <a href="#"><i class="fas fa-user-tie"></i> Professores</a>
-                        </li>
-                        <li>
-                            <a href="#"><i class="fas fa-child"></i> Alunos</a>
-                        </li>
-                        <li>
-                            <a href="#"><i class="fas fa-child"></i> Nível De Acesso</a>
-                        </li>
-                    </ul>
+                    @cannot('professor', auth()->user())
+                        <ul class="collapse list-unstyled" id="ministeriosSubmenu">
+                            <li>
+                                <a href="#"><i class="fas fa-user-shield"></i> Sub-admin</a>
+                            </li>
+                            <li>
+                                <a href="#"><i class="fas fa-user-tie"></i> Professores</a>
+                            </li>
+                            <li>
+                                <a href="#"><i class="fas fa-child"></i> Alunos</a>
+                            </li>
+                            <li>
+                                <a href="#"><i class="fas fa-child"></i> Nível De Acesso</a>
+                            </li>
+                        </ul>
+                    @endcannot
                 </li>
+
             </ul>
         </nav>
 
@@ -244,8 +254,7 @@
                                 <li>
                                     <hr class="dropdown-divider">
                                 </li>
-                                <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>
-                                        Sair</a></li>
+                                <li><a class="dropdown-item" href="{{ route('auth.logout') }}"><i class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
                             </ul>
                         </div>
                     </div>
