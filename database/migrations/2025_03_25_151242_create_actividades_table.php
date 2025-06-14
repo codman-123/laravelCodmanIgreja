@@ -17,9 +17,11 @@ return new class extends Migration
             $table->text("descricao");
             $table->date("data_inicio");
             $table->date("data_fim");
-            $table->string("local");
-            $table->string("sede_id")->references("id")->on("sedes");
-            $table->boolean('status')->default(false);
+            $table->time("horario_inicio");
+            $table->time("horario_fim");
+            $table->string("local")->nullable();
+            $table->foreignId("sede_id")->references("id")->on("sedes");
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
             $table->timestamps();
         });
     }

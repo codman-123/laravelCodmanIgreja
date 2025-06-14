@@ -8,6 +8,7 @@ class Sede extends Model
 {
 
     protected $fillable = [
+        "user_id",
         "nome",
         "telefone",
         "email",
@@ -16,6 +17,7 @@ class Sede extends Model
         "tipo",
         "status",
         "provincia_id",
+        "tipo_de_sede",
 
     ];
 
@@ -29,14 +31,6 @@ class Sede extends Model
 
     public function users(){
         return $this->hasMany(User::class);
-    }
-
-    public function status(){
-        return $this->belongsTo(Status::class);
-    }
-
-    public function alunos(){
-        return $this->hasMany(Aluno::class);
     }
 
     public function turmas(){

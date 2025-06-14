@@ -11,11 +11,13 @@ class Turma extends Model
         "nome",
         "capacidade",
         "status",
+        "data_inicio",
+        "data_fim",
         "horario_inicio",
         "horario_fim",
         "sede_id",
+        "user_id",
         "curso_id",
-        "professor_id",
     ];
 
     public function sede(){
@@ -33,8 +35,7 @@ class Turma extends Model
     public function matricula(){
         return $this->hasMany(Matricula::class);
     }
-    public function professor()
-    {
-        return $this->belongsTo(Professor::class);
+    public function avaliacoes(){
+        return $this->hasMany(Avaliacao::class);
     }
 }

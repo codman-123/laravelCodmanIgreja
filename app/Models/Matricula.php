@@ -10,7 +10,9 @@ class Matricula extends Model
         "status",
         "turma_id",
         "valor",
-        "aluno_id",
+        "turma_id",
+        "data_matricula",
+        "user_id",
         "sede_id",
     ];
 
@@ -18,11 +20,11 @@ class Matricula extends Model
         return $this->hasOne(Frequencia::class);
     }
 
-    public function aluno(){
-        return $this->belongsTo(Aluno::class);
+    public function sede(){
+        return $this->belongsTo(Sede::class);
     }
 
     public function turma(){
-        return $this->belongsTo(Aluno::class);
+        return $this->belongsTo(Turma::class);
     }
 }

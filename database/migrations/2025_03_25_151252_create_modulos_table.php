@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('disciplinas', function (Blueprint $table) {
+        Schema::create('modulos', function (Blueprint $table) {
             $table->id();
             $table->string("nome");
             $table->text("descricao");
-            $table->foreignId("professor_id")->references('id')->on("users");
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
             $table->foreignId('sede_id')->references('id')->on("sedes");
-            $table->boolean('status')->default(false);
+            $table->foreignId('curso_id')->references('id')->on("cursos");
             $table->timestamps();
         });
     }
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('disciplinas');
+        Schema::dropIfExists('modulos');
     }
 };

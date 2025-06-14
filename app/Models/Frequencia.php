@@ -9,20 +9,16 @@ class Frequencia extends Model
 
     protected $fillable = [
         'turma_id',
-        'aluno_id',
+        'user_id',
         'sede_id',
         'data',
-        'hora_entrada',
-        'hora_saida',
+        'presenca',
         'observacoes',
-        'status'
+        'status',
     ];
-    
+
     public function turma(){
         return $this->belongsTo(Turma::class);
-    }
-    public function aluno(){
-        return $this->belongsTo(Aluno::class);
     }
     public function sede(){
         return $this->belongsTo(Sede::class);

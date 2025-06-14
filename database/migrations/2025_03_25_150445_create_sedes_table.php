@@ -13,17 +13,17 @@ return new class extends Migration
     {
         Schema::create('sedes', function (Blueprint $table) {
             $table->id();
-            $table->string("nome");
-            $table->string("telefone")->unique();
-            $table->string("email")->unique();
+            $table->string("nome")->unique();
             $table->date("data_fundacao");
-            $table->string("capacidade_de_alunos");
-            $table->foreignId("provincia_id")->references("id")->on("provincias");
-            $table->boolean('status')->default(false);
-            $table->string("tipo");
-            $table->timestamps();
-            $table->softDeletes();
+            $table->string("telefone")->nullable();
+            $table->string("email")->nullable();
+            $table->integer("capacidade_de_alunos");
+            $table->string("tipo_de_sede");
+            $table->foreignId('provincia_id')->constrained('provincias')->onDelete('restrict');
             $table->unique(['provincia_id', 'nome']);
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
+            $table->foreignId('user_id')->references('id')->on("users")->onDelete('cascade');
+            $table->timestamps();
         });
     }
 

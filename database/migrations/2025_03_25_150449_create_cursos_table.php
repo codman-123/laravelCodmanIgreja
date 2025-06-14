@@ -19,7 +19,7 @@ return new class extends Migration
             $table->time("horario_fim");
             $table->string("duracao");
             $table->foreignId("sede_id")->references("id")->on("sedes");
-            $table->boolean('status')->default(false);
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
             $table->timestamps();
         });
     }

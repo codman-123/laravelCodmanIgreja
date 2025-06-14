@@ -14,19 +14,18 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('s_nome');
             $table->string('sobrenome');
             $table->string('bi');
-            $table->date('nascimento');
-            $table->string('endereco');
-            $table->bigInteger('telefone');
-            $table->string('tipo');
-            $table->boolean('status')->default(false);
-            $table->foreignId('sede_id')->references('id')->on("sedes");
+            $table->date('data_nasciamento');
+            $table->enum('genero', ['Masculino', 'Feminino'])->nullable();
+            $table->foreignId('municipio_id')->nullable()->constrained('municipios');
+            $table->string('telefone');
             $table->foreignId('nivel_acesso_id')->references('id')->on("nivel_acessos");
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
+            $table->string('foto_perfil', 2048)->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

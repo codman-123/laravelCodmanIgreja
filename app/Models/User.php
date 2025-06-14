@@ -19,18 +19,19 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        's_nome',
         'sobrenome',
         'email',
         'telefone',
-        'endereco',
+        'municipio_id',
+        'genero',
         'bi',
         'status',
-        'tipo',
-        'nascimento',
+        'data_nascimento',
         'sede_id',
         'nivel_acesso_id',
         'password',
+        'foto_perfil',
+        'status',
     ];
 
 
@@ -50,9 +51,18 @@ class User extends Authenticatable
     {
         return $this->hasMany(Turma::class, 'professor_id');
     }
-    
-    public function disciplinas(){
-        return $this->hasMany(Disciplina::class);
+
+    public function matriculas()
+    {
+        return $this->hasMany(Matricula::class);
+    }
+    public function actividades()
+    {
+        return $this->hasMany(Actividade::class);
+    }
+    public function frequencias()
+    {
+        return $this->hasMany(Frequencia::class);
     }
     /**
      * The attributes that should be hidden for serialization.

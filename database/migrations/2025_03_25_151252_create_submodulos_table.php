@@ -11,9 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('status', function (Blueprint $table) {
+        Schema::create('submodulos', function (Blueprint $table) {
             $table->id();
-            $table->string("nome")->unique();
+            $table->string("nome");
+            $table->text("descricao");
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
+            $table->foreignId('sede_id')->references('id')->on("sedes");
+            $table->foreignId('modulo_id')->references('id')->on("modulos");
             $table->timestamps();
         });
     }
@@ -23,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('statuses');
+        Schema::dropIfExists('submodulos');
     }
 };

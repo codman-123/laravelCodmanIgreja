@@ -13,12 +13,11 @@ return new class extends Migration
     {
         Schema::create('matriculas', function (Blueprint $table) {
             $table->id();
-            $table->string("valor")->nullable(true);
-            $table->foreignId("aluno_id")->references('id')->on("alunos");
-            $table->foreignId("turma_id")->references('id')->on("turmas");
-            $table->foreignId("curso_id")->references('id')->on("cursos");
+            $table->date("data_matricula")->nullable();
+            $table->foreignId('user_id')->references('id')->on("users")->onDelete('cascade');
+            $table->foreignId('turma_id')->references('id')->on("turmas")->onDelete('cascade');
             $table->foreignId('sede_id')->references('id')->on("sedes");
-            $table->boolean('status')->default(false);
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
             $table->timestamps();
         });
     }

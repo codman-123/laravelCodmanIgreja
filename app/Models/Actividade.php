@@ -11,6 +11,8 @@ class Actividade extends Model
         "descricao",
         "data_inicio",
         "data_fim",
+        "horario_inicio",
+        "horario_fim",
         "local",
         "sede_id",
         "status",

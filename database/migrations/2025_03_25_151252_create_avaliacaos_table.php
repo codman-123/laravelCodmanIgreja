@@ -15,12 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string("nota");
             $table->text("descricao");
-            $table->text("tipo_de_avaliacao");
-            $table->string("disciplina_id")->references("id")->on("disciplinas");
-            $table->string("aluno_id")->references("id")->on("alunos");
-            $table->string("professor_id")->references("id")->on("users");
-            $table->boolean('status')->default(false);
+            $table->date("data_avaliacao");
+            $table->text("tipo_avaliacao");
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
             $table->foreignId('sede_id')->references('id')->on("sedes");
+            $table->foreignId('user_id')->references('id')->on("users");
+            $table->foreignId('turma_id')->references('id')->on("turmas");
+            $table->foreignId('curso_id')->references('id')->on("cursos");
             $table->timestamps();
         });
     }

@@ -21,10 +21,8 @@ class DatabaseSeeder extends Seeder
             ProvinciaSeeder::class,
             MunicipioSeeder::class,
             NivelAcessoSeeeder::class,
-            SedeSeeder::class,
             UserSeeder::class,
-            AlunoSeeder::class,
-            ProfessorSeeder::class,
+            SedeSeeder::class,
             CursoSeeder::class,
         ]);
     }

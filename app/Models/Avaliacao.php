@@ -11,24 +11,31 @@ class Avaliacao extends Model
     protected $fillable = [
         "nota",
         "descricao",
-        "tipo_de_avaliacao",
-        "disciplina_id",
-        "aluno_id",
-        "professor_id",
+        "tipo_avaliacao",
+        "user_id",
+        "data_avaliacao",
+        "modulo_id",
+        "turma_id",
+        "curso_id",
         "sede_id",
         "status",
     ];
 
-    public function aluno(){
-        return $this->belongsTo(Aluno::class);
-    }
 
-    public function professor(){
+    public function sede(){
+        return $this->belongsTo(Sede::class);
+    }
+    public function curso(){
+        return $this->belongsTo(Curso::class);
+    }
+    public function turma(){
+        return $this->belongsTo(Turma::class);
+    }
+    public function modulo(){
+        return $this->belongsTo(Modulo::class);
+    }
+    public function users(){
         return $this->belongsTo(User::class);
-    }
-
-    public function disciplina(){
-        return $this->belongsTo(Disciplina::class);
     }
 
 }

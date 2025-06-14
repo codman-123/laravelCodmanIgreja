@@ -13,14 +13,13 @@ return new class extends Migration
     {
         Schema::create('frequencias', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("turma_id")->references('id')->on("turmas")->onDelete('cascade');;
-            $table->foreignId('aluno_id')->references('id')->on("alunos");
-            $table->foreignId('sede_id')->references('id')->on("sedes");
+            $table->foreignId("turma_id")->references('id')->on("turmas")->onDelete('cascade');
+            $table->foreignId('user_id')->references('id')->on("users")->onDelete('cascade');
+            $table->foreignId('sede_id')->references('id')->on("sedes")->onDelete('cascade');
             $table->date('data')->nullable();
-            $table->time('hora_entrada')->nullable();
-            $table->time('hora_saida')->nullable();
+            $table->enum('presenca', ['Presente', 'Ausente'])->nullable();
             $table->text('observacoes')->nullable();
-            $table->boolean('status')->default(false);
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
             $table->timestamps();
         });
     }

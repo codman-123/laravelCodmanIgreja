@@ -11,7 +11,6 @@ class Curso extends Model
         "descricao",
         "horario_inicio",
         "horario_fim",
-        "status",
         "duracao",
         "sede_id",
         "status",
@@ -23,13 +22,5 @@ class Curso extends Model
 
     public function turmas(){
         return $this->hasMany(Turma::class);
-    }
-
-    public function documentos(){
-        return $this->hasMany(Documento::class);
-    }
-
-    public function status(){
-        return $this->belongsTo(Status::class);
     }
 }
