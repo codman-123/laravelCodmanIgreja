@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text("descricao");
             $table->date("data_avaliacao");
             $table->text("tipo_avaliacao");
-            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
+            $table->boolean('status')->default(true);
             $table->foreignId('sede_id')->references('id')->on("sedes");
             $table->foreignId('user_id')->references('id')->on("users");
             $table->foreignId('turma_id')->references('id')->on("turmas");

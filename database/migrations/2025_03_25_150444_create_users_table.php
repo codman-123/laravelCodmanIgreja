@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
+            $table->boolean('status')->default(true);
             $table->string('foto_perfil', 2048)->nullable();
             $table->rememberToken();
             $table->timestamps();

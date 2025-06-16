@@ -22,7 +22,7 @@ return new class extends Migration
             $table->foreignId("user_id")->references("id")->on("users")->onDelete('cascade');
             $table->foreignId("sede_id")->references("id")->on("sedes")->onDelete('cascade');
             $table->foreignId("curso_id")->references("id")->on("cursos")->onDelete('cascade');
-            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }

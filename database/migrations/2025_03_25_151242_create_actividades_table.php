@@ -21,7 +21,7 @@ return new class extends Migration
             $table->time("horario_fim");
             $table->string("local")->nullable();
             $table->foreignId("sede_id")->references("id")->on("sedes");
-            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }
