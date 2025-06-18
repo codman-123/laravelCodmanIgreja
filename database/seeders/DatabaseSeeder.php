@@ -24,6 +24,8 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             SedeSeeder::class,
             CursoSeeder::class,
+            ModuloSeeder::class,
+            SubmoduloSeeder::class,
         ]);
     }
 }

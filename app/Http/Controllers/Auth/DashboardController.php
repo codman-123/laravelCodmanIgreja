@@ -3,13 +3,25 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
+use App\Models\Turma;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        return view('admin.index');
+        $totalUsuarios = User::count();
+        $totalTurmas = Turma::count();
+        $totalProfessores = User::where('nivel_acesso_id', 3)->count();
+        $totalEstudantes = User::where('nivel_acesso_id', 4)->count();
+
+        return view('admin.dashboard', compact(
+            'totalUsuarios',
+            'totalTurmas',
+            'totalProfessores',
+            'totalEstudantes'
+        ));
     }
     
     public function show()

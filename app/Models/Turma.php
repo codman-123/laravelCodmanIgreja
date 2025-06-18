@@ -17,21 +17,22 @@ class Turma extends Model
         "horario_fim",
         "sede_id",
         "user_id",
-        "curso_id",
+        "submodulo_id",
     ];
 
     public function sede(){
         return $this->belongsTo(Sede::class);
     }
 
-    public function curso(){
-        return $this->belongsTo(Curso::class);
+    public function submodulo(){
+        return $this->belongsTo(Submodulo::class);
     }
 
-    public function user(){
-        return $this->belongsTo(User::class);
+    public function professor()
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
-
+    
     public function matricula(){
         return $this->hasMany(Matricula::class);
     }

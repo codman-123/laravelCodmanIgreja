@@ -19,8 +19,8 @@ return new class extends Migration
             $table->text("tipo_avaliacao");
             $table->enum('status', ['ativo', 'inativo'])->default('ativo');
             $table->foreignId('sede_id')->references('id')->on("sedes");
-            $table->foreignId('user_id')->references('id')->on("users");
-            $table->foreignId('turma_id')->references('id')->on("turmas");
+            $table->foreignId('user_id')->references('id')->on("users")->onDelete('cascade');
+            $table->foreignId('turma_id')->references('id')->on("turmas")->onDelete('cascade');
             $table->foreignId('curso_id')->references('id')->on("cursos");
             $table->timestamps();
         });

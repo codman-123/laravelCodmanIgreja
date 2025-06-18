@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('sobrenome');
-            $table->string('bi');
-            $table->date('data_nasciamento');
+            $table->string('bi')->unique();
+            $table->date('data_nascimento');
             $table->enum('genero', ['Masculino', 'Feminino'])->nullable();
             $table->foreignId('municipio_id')->nullable()->constrained('municipios');
             $table->string('telefone');

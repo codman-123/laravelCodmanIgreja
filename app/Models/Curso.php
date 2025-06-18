@@ -20,7 +20,18 @@ class Curso extends Model
         return $this->belongsTo(Sede::class);
     }
 
-    public function turmas(){
-        return $this->hasMany(Turma::class);
+    public function modulos()
+    {
+        return $this->hasMany(Modulo::class, 'curso_id');
+    }
+
+    public function submodulos()
+    {
+        return $this->hasMany(Submodulo::class, 'id_curso');
+    }
+
+    public function turmas()
+    {
+        return $this->hasMany(Turma::class, 'id_curso');
     }
 }

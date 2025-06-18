@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Frequencia;
 use App\Models\Turma;
-use App\Models\Aluno;
+use App\Models\User;
 use App\Models\Sede;
-use App\Models\Curso;
+use App\Models\Submodulo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 
@@ -16,21 +16,34 @@ class FrequenciaController extends Controller
     //
       public function index()
       {
+        $frequencias = Frequencia::with(['aluno' => function($query) {
+            $query->whereHas('nivel_acesso', function($q) {
+                $q->where('nome', 'aluno');
+            });
+        }])->get();
         $frequencias = Frequencia::all();
         $turmas = Turma::all();
-        $alunos = Aluno::all();
         $sedes = Sede::all();
-        $cursos = Curso::all();
-        return view('admin.menu.frequencia.frequencia', compact('frequencias', 'turmas', 'alunos', 'sedes', 'cursos'));
+        $submodulos = Submodulo::with('modulo')->where('status', 'ativo')->get();
+        $alunos = User::whereHas('nivel_acesso', function($query) {
+            $query->where('nome', 'aluno');
+        })->get();
+        return view('admin.menu.frequencia.frequencia', compact('frequencias', 'turmas', 'sedes','alunos'));
       }
 
       public function create()
       {
+         $frequencias = Frequencia::with(['aluno' => function($query) {
+            $query->whereHas('nivel_acesso', function($q) {
+                $q->where('nome', 'aluno');
+            });
+        }])->get();
         $turmas = Turma::all();
-        $alunos = Aluno::all();
         $sedes = Sede::all();
-        $cursos = Curso::all();
-        return view('admin.menu.frequencia.create', compact('frequencias', 'turmas', 'alunos', 'sedes', 'cursos'));
+         $alunos = User::whereHas('nivel_acesso', function($query) {
+            $query->where('nome', 'aluno');
+        })->get();
+        return view('admin.menu.frequencia.create', compact('frequencias', 'turmas', 'alunos', 'sedes','alunos'));
       }
 
       public function store(Request $request)
@@ -62,10 +75,8 @@ class FrequenciaController extends Controller
       public function edit(Frequencia $frequencia)
       {
         $turmas = Turma::all();
-        $alunos = Aluno::all();
         $sedes = Sede::all();
-        $cursos = Curso::all();
-        return view('components.fequencia.atualizar_fequencia',compact('frequencia', 'turmas', 'alunos', 'sedes', 'cursos'));
+        return view('components.fequencia.atualizar_fequencia',compact('frequencia', 'turmas',  'sedes'));
       }
 
       public function update(Request $request, Frequencia $frequencia)

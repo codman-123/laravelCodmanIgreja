@@ -21,4 +21,5 @@ class Modulo extends Model
     public function sede(){
         return $this->belongsTo(Sede::class);
     }
+    
 }

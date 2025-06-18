@@ -2,10 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\Curso;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+use App\Models\Curso;
+use App\Models\Sede;
 
 class CursoSeeder extends Seeder
 {
@@ -14,33 +13,45 @@ class CursoSeeder extends Seeder
      */
     public function run(): void
     {
-        Curso::create([
-            'nome' => 'Engenharia de Software',
-            'descricao' => 'Curso de Engenharia de Software',
-            'duracao' => '3 Meses',
-            'horario_inicio' => '08:00',
-            'horario_fim' => '17:00',
-            'status' => true,
-            'sede_id' => 1,
-        ]);
-        Curso::create([
-            'nome' => 'Gestão de Sistemas de Informação',
-            'descricao' => 'Curso de Gestão de Sistemas de Informação',
-            'duracao' => '3 Meses',
-            'horario_inicio' => '08:00',
-            'horario_fim' => '17:00',
-            'status' => true,
-            'sede_id' => 2,
-        ]);
-        Curso::create([
-            'nome' => 'Ciência da Computação',
-            'descricao' => 'Curso de Ciência da Computação',
-            'duracao' => '3 Meses',
-            'horario_inicio' => '08:00',
-            'horario_fim' => '17:00',
-            'status' => true,
-            'sede_id' => 3,
-        ]);
+        $sedes = Sede::all();
 
+        if ($sedes->isEmpty()) {
+            $this->command->error('É necessário ter sedes cadastradas antes de criar os cursos.');
+            return;
+        }
+
+        $cursos = [
+            [
+                'nome' => 'Curso de Informática Básica',
+                'descricao' => 'Curso introdutório de informática para iniciantes',
+                'horario_inicio' => '08:00:00',
+                'horario_fim' => '12:00:00',
+                'duracao' => '4 meses',
+                'sede_id' => $sedes->first()->id,
+                'status' => 'ativo',
+            ],
+            [
+                'nome' => 'Curso de Programação Web',
+                'descricao' => 'Curso completo de desenvolvimento web',
+                'horario_inicio' => '14:00:00',
+                'horario_fim' => '18:00:00',
+                'duracao' => '6 meses',
+                'sede_id' => $sedes->first()->id,
+                'status' => 'ativo',
+            ],
+            [
+                'nome' => 'Curso de Design Gráfico',
+                'descricao' => 'Curso de design gráfico e edição de imagens',
+                'horario_inicio' => '19:00:00',
+                'horario_fim' => '22:00:00',
+                'duracao' => '5 meses',
+                'sede_id' => $sedes->first()->id,
+                'status' => 'ativo',
+            ],
+        ];
+
+        foreach ($cursos as $curso) {
+            Curso::create($curso);
+        }
     }
 }

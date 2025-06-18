@@ -18,10 +18,11 @@ return new class extends Migration
             $table->string("descricao")->nullable();
             $table->date("data_inicio");
             $table->date("data_fim")->nullable();
-            $table->time("horario");
+            $table->time('horario_inicio');
+            $table->time('horario_fim');
             $table->foreignId("user_id")->references("id")->on("users")->onDelete('cascade');
             $table->foreignId("sede_id")->references("id")->on("sedes")->onDelete('cascade');
-            $table->foreignId("curso_id")->references("id")->on("cursos")->onDelete('cascade');
+            $table->foreignId("submodulo_id")->references("id")->on("submodulos")->onDelete('cascade');
             $table->enum('status', ['ativo', 'inativo'])->default('ativo');
             $table->timestamps();
         });
