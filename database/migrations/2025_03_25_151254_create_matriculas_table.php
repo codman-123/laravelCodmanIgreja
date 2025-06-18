@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('user_id')->references('id')->on("users")->onDelete('cascade');
             $table->foreignId('turma_id')->references('id')->on("turmas")->onDelete('cascade');
             $table->foreignId('sede_id')->references('id')->on("sedes");
-            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }
