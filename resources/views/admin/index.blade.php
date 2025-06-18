@@ -22,7 +22,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h6 class="text-muted">Total de Alunos</h6>
-                    <h3>1,248</h3>
+                    <h3>{{ $totalEstudantes }}</h3>
                     <p class="text-success"><i class="fas fa-arrow-up me-1"></i> 12 novos este mês</p>
                 </div>
                 
@@ -34,7 +34,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h6 class="text-muted">Total de Professores</h6>
-                    <h3>856</h3>
+                    <h3>{{ $totalProfessores }}</h3>
                     <p class="text-success"><i class="fas fa-arrow-up me-1"></i> 5.2% da semana passada</p>
                 </div>
             </div>
@@ -44,8 +44,8 @@
         <div class="stat-card">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <h6 class="text-muted">Total de Sede</h6>
-                    <h3>856</h3>
+                    <h6 class="text-muted">Total de Usuários</h6>
+                    <h3>{{ $totalUsuarios }}</h3>
                     <p class="text-success"><i class="fas fa-arrow-up me-1"></i> 12.3% do mês passado</p>
                 </div>
                 
@@ -56,8 +56,8 @@
         <div class="stat-card">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <h6 class="text-muted">Total de Cursos</h6>
-                    <h3>24</h3>
+                    <h6 class="text-muted">Total de Turmas</h6>
+                    <h3>{{ $totalTurmas }}</h3>
                     <p class="text-success"><i class="fas fa-arrow-up me-1"></i> 2 novas este mês</p>
                 </div>
             </div>

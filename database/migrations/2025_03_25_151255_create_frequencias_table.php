@@ -19,7 +19,6 @@ return new class extends Migration
             $table->date('data')->nullable();
             $table->enum('presenca', ['Presente', 'Ausente'])->nullable();
             $table->text('observacoes')->nullable();
-            $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }

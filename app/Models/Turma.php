@@ -20,23 +20,24 @@ class Turma extends Model
         "submodulo_id",
     ];
 
-    public function sede(){
-        return $this->belongsTo(Sede::class);
-    }
-
-    public function submodulo(){
-        return $this->belongsTo(Submodulo::class);
-    }
-
-    public function professor()
-    {
-        return $this->belongsTo(User::class, 'user_id');
-    }
-    
     public function matricula(){
         return $this->hasMany(Matricula::class);
     }
     public function avaliacoes(){
         return $this->hasMany(Avaliacao::class);
     }
+    public function professor()
+{
+    return $this->belongsTo(User::class, 'professor_id');
+}
+
+public function submodulo()
+{
+    return $this->belongsTo(Submodulo::class);
+}
+
+public function sede()
+{
+    return $this->belongsTo(Sede::class);
+}
 }

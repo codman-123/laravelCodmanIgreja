@@ -22,8 +22,8 @@ class CursoSeeder extends Seeder
 
         $cursos = [
             [
-                'nome' => 'Curso de Informática Básica',
-                'descricao' => 'Curso introdutório de informática para iniciantes',
+                'nome' => 'Fortalecimento',
+                'descricao' => 'Curso introdutório livros',
                 'horario_inicio' => '08:00:00',
                 'horario_fim' => '12:00:00',
                 'duracao' => '4 meses',
@@ -31,23 +31,15 @@ class CursoSeeder extends Seeder
                 'status' => 'ativo',
             ],
             [
-                'nome' => 'Curso de Programação Web',
-                'descricao' => 'Curso completo de desenvolvimento web',
+                'nome' => 'Manutenção',
+                'descricao' => 'Curso completo de teologia',
                 'horario_inicio' => '14:00:00',
                 'horario_fim' => '18:00:00',
                 'duracao' => '6 meses',
                 'sede_id' => $sedes->first()->id,
                 'status' => 'ativo',
             ],
-            [
-                'nome' => 'Curso de Design Gráfico',
-                'descricao' => 'Curso de design gráfico e edição de imagens',
-                'horario_inicio' => '19:00:00',
-                'horario_fim' => '22:00:00',
-                'duracao' => '5 meses',
-                'sede_id' => $sedes->first()->id,
-                'status' => 'ativo',
-            ],
+           
         ];
 
         foreach ($cursos as $curso) {

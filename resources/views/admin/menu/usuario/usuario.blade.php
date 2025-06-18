@@ -44,7 +44,7 @@
                 <input type="text" name="search" class="form-control me-2" placeholder="Pesquisar..." id="searchInput" value="{{ request('search') }}">
                 <select name="search_type" class="form-select form-select-sm me-2" id="searchType">
                     <option value="id" {{ request('search_type') == 'id' ? 'selected' : '' }}>ID</option>
-                    <option value="nome" {{ request('search_type') == 'name' ? 'selected' : '' }}>Nome</option>
+                    <option value="name" {{ request('search_type') == 'name' ? 'selected' : '' }}>Nome</option>
                     <option value="email" {{ request('search_type') == 'email' ? 'selected' : '' }}>Email</option>
                 </select>
                 <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="submit" id="searchButton">
@@ -67,13 +67,13 @@
                         <th scope="col">BI</th>
                         <th scope="col">Nome</th>
                         <th scope="col">Sobrenome</th>
-                        <th scope="col">Último Nome</th>
                         <th scope="col">Email</th>
-                        <th scope="col">Endereço</th>
-                        <th scope="col">Sede</th>
-                        <th scope="col">Tipo</th>
+                        <th scope="col">Gênero</th>
+                        <th scope="col">Provincia</th>
+                        <th scope="col">Municipio</th>
                         <th scope="col">Telefone</th>
                         <th scope="col">Nível de Acesso</th>
+                        <th scope="col">Sede</th>
                         <th scope="col">Data de Nascimento</th>
                         <th scope="col">Status</th>
                         <th scope="col" class="text-center">Ações</th>
@@ -86,15 +86,15 @@
                             <td>{{ $usuario->bi }}</td>
                             <td>{{ $usuario->name }}</td>
                             <td>{{ $usuario->sobrenome }}</td>
-                            <td>{{ $usuario->s_nome }}</td>
                             <td>{{ $usuario->email }}</td>
-                            <td>{{ $usuario->endereco }}</td>
-                            <td>{{ $usuario->sede->nome ?? 'N/A' }}</td>
-                            <td>{{ $usuario->tipo }}</td>
+                            <td>{{ $usuario->genero }}</td>
+                            <td>{{ $usuario->municipio?->provincia?->nome ?? '-' }}</td>
+                            <td>{{ $usuario->municipio?->nome ?? '-' }}</td>
                             <td>{{ $usuario->telefone }}</td>
                             <td>{{ $usuario->nivel_acesso->nome ?? 'N/A' }}</td>
-                            <td>{{ $usuario->nascimento }}</td>
-                            <td>{{ $usuario->status == 1 ? 'Ativo' : 'Inativo' }}</td>
+                            <td>{{ $usuario->sede->nome ?? 'N/A' }}</td>
+                            <td>{{ $usuario->data_nascimento ? \Carbon\Carbon::parse($usuario->data_nascimento)->format('d/m/Y') : 'N/A' }}</td>
+                            <td>{{ $usuario->status}}</td>
                             <td class="d-flex justify-content-center align-items-center">
                                 <div class="dropdown action-dropdown">
                                     <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton{{ $usuario->id }}" data-bs-toggle="dropdown" aria-expanded="false">
@@ -116,7 +116,7 @@
                     @endforeach
                     @if ($usuarios->isEmpty())
                         <tr>
-                            <td colspan="14" class="text-center">Nenhum usuário encontrado.</td>
+                            <td colspan="10" class="text-center">Nenhum usuário encontrado.</td>
                         </tr>
                     @endif
                 </tbody>
@@ -165,4 +165,3 @@
     }
 </style>
 @endpush
-

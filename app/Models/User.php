@@ -22,7 +22,8 @@ class User extends Authenticatable
         'data_nascimento',
         'nivel_acesso_id',
         'password',
-        'foto_perfil'
+        'foto_perfil',
+        'sede_id'
     ];
 
     public function nivel_acesso()
@@ -37,7 +38,7 @@ class User extends Authenticatable
 
     public function sede()
     {
-        return $this->belongsTo(Sede::class);
+        return $this->belongsTo(Sede::class, 'sede_id');
     }
 
     public function turmas()

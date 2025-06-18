@@ -14,39 +14,36 @@ class SedeSeeder extends Seeder
     public function run(): void
     {
         Sede::create([
-            'nome' => 'Sede Central',
+            'nome' => 'Siloé(Mãe)',
             'data_fundacao' => '2010-01-15',
             'telefone' => '923456789',
-            'email' => 'sede.central@example.com',
+            'email' => 'siloé@gmail.com',
             'capacidade_de_alunos' => 200,
             'tipo_de_sede' => 'principal',
-            'provincia_id' => 1,
+            'provincia_id' => 13,
             'status' => 'ativo',
-            'user_id' => 1,
         ]);
 
         Sede::create([
-            'nome' => 'Sede Norte',
+            'nome' => 'Nova Jerusalém',
             'data_fundacao' => '2015-06-20',
             'telefone' => '924567890',
-            'email' => 'sede.norte@example.com',
+            'email' => 'novajerusalem@gmail.com',
             'capacidade_de_alunos' => 150,
             'tipo_de_sede' => 'secundária',
-            'provincia_id' => 1,
-            'status' => 'inativo',
-            'user_id' => 2,
+            'provincia_id' => 13,
+            'status' => 'ativo',
         ]);
 
         Sede::create([
-            'nome' => 'Sede Sul',
+            'nome' => 'Filhão Lobito',
             'data_fundacao' => '2018-03-10',
             'telefone' => '925678901',
-            'email' => 'sede.sul@example.com',
+            'email' => 'filhaosul@example.com',
             'capacidade_de_alunos' => 100,
             'tipo_de_sede' => 'secundária',
             'provincia_id' => 2,
             'status' => 'ativo',
-            'user_id' => 3,
         ]);
     }
 }

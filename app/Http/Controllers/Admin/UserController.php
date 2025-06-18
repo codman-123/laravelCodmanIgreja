@@ -11,13 +11,32 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
     public function index(Request $request)
     {
+        $authUser = Auth::user();
+        $isSecretario = $authUser->nivel_acesso_id == 2;
         $query = User::query();
 
+        // Filter users by sede_id for secretários
+        if ($isSecretario) {
+            if (!$authUser->sede_id) {
+                Log::warning('Secretário sem sede_id atribuído tentou visualizar usuários:', [
+                    'user_id' => $authUser->id
+                ]);
+                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+            }
+            $query->where('sede_id', $authUser->sede_id);
+            Log::info('Filtrando usuários para secretário:', [
+                'user_id' => $authUser->id,
+                'sede_id' => $authUser->sede_id
+            ]);
+        }
+
+        // Apply search filters
         if ($search = $request->input('search')) {
             $searchType = $request->input('search_type', 'name');
 
@@ -35,16 +54,20 @@ class UserController extends Controller
         }
 
         $usuarios = $query->get();
+        Log::info('Usuários recuperados:', ['count' => $usuarios->count(), 'user_ids' => $usuarios->pluck('id')->toArray()]);
+
         $niveisAcesso = NivelAcesso::all();
+        $sedes = Sede::all();
         $municipios = Municipio::with('provincia')->get();
-        return view('admin.menu.usuario.usuario', compact('usuarios', 'niveisAcesso', 'municipios'));
+        return view('admin.menu.usuario.usuario', compact('usuarios', 'niveisAcesso', 'municipios', 'sedes'));
     }
 
     public function create()
     {
         $niveisAcesso = NivelAcesso::whereIn('id', [1, 2, 3, 4])->get();
         $municipios = Municipio::with('provincia')->get();
-        return view('admin.menu.usuario.create', compact('niveisAcesso', 'municipios'));
+        $sedes = Sede::all();
+        return view('admin.menu.usuario.create', compact('niveisAcesso', 'municipios', 'sedes'));
     }
 
     public function getNiveisAcesso(Request $request)
@@ -53,10 +76,8 @@ class UserController extends Controller
         $idade = \Carbon\Carbon::parse($dataNascimento)->age;
 
         if ($idade < 18) {
-            // Se menor de 18, retorna apenas o nível de aluno (id 4)
             $niveisAcesso = NivelAcesso::where('id', 4)->get();
         } else {
-            // Se maior de 18, retorna todos os níveis
             $niveisAcesso = NivelAcesso::whereIn('id', [1, 2, 3, 4])->get();
         }
 
@@ -68,7 +89,13 @@ class UserController extends Controller
         try {
             Log::info('Iniciando criação de usuário - Dados recebidos:', $request->all());
 
-            $validated = $request->validate([
+            $authUser = Auth::user();
+            $isSecretario = $authUser->nivel_acesso_id == 2;
+            $authSedeId = $authUser->sede_id;
+            $siloeSede = Sede::where('nome', 'Siloé')->first();
+            $isSiloeSede = $siloeSede && $authSedeId == $siloeSede->id;
+
+            $validationRules = [
                 'name' => 'required|string|max:25',
                 'sobrenome' => 'required|string|max:25',
                 'email' => 'required|string|email|max:255|unique:users,email',
@@ -83,15 +110,13 @@ class UserController extends Controller
                         $idade = $dataNascimento->age;
                         $nivelAcesso = $request->input('nivel_acesso_id');
                         
-                        // IDs dos níveis de acesso que precisam ter 18+ anos
-                        $niveisMaioresIdade = [1, 2, 3]; // 1=admin, 2=secretário, 3=professor
+                        $niveisMaioresIdade = [1, 2, 3];
                         
                         if (in_array($nivelAcesso, $niveisMaioresIdade)) {
                             if ($idade < 18) {
                                 $fail('Professores, secretários e administradores devem ter pelo menos 18 anos de idade.');
                             }
                         } else {
-                            // Para alunos (nível 4)
                             if ($idade < 5) {
                                 $fail('Alunos devem ter pelo menos 5 anos de idade.');
                             }
@@ -103,11 +128,33 @@ class UserController extends Controller
                 'status' => 'required|string|in:ativo,inativo',
                 'nivel_acesso_id' => 'required|integer|exists:nivel_acessos,id',
                 'password' => 'required|string|min:8|confirmed',
-            ]);
+            ];
+
+            if ($isSecretario && $isSiloeSede) {
+                $sedeId = $siloeSede->id;
+            } elseif ($isSecretario) {
+                $validationRules['sede_id'] = 'required|integer|exists:sedes,id';
+                $validated = $request->validate($validationRules);
+                if ($validated['sede_id'] != $authSedeId) {
+                    Log::warning('Secretário tentou criar usuário em sede diferente:', [
+                        'user_id' => $authUser->id,
+                        'sede_id_submetida' => $validated['sede_id'],
+                        'sede_id_autorizada' => $authSedeId
+                    ]);
+                    return Redirect::back()
+                        ->withErrors(['sede_id' => 'Você só pode criar usuários na sua sede.'])
+                        ->withInput();
+                }
+                $sedeId = $authSedeId;
+            } else {
+                $validationRules['sede_id'] = 'required|integer|exists:sedes,id';
+                $sedeId = $request->input('sede_id');
+            }
+
+            $validated = $request->validate($validationRules);
 
             Log::info('Dados validados com sucesso:', $validated);
 
-            // Preparar dados para criação
             $userData = [
                 'name' => $validated['name'],
                 'sobrenome' => $validated['sobrenome'],
@@ -119,6 +166,7 @@ class UserController extends Controller
                 'bi' => $validated['bi'],
                 'status' => $validated['status'],
                 'nivel_acesso_id' => $validated['nivel_acesso_id'],
+                'sede_id' => $sedeId,
                 'password' => Hash::make($validated['password'])
             ];
 
@@ -157,17 +205,20 @@ class UserController extends Controller
         $sedes = Sede::all();
         $niveisAcesso = NivelAcesso::all();
         $municipios = Municipio::with('provincia')->get();
-        return view('components.usuario.usuario.atualizar_usuario', compact('usuario', 'niveisAcesso', 'municipios'));
+        return view('components.usuario.usuario.atualizar_usuario', compact('usuario', 'niveisAcesso', 'municipios', 'sedes'));
     }
 
     public function update(Request $request, User $usuario)
     {
         try {
+            Log::info('Iniciando atualização de usuário - Dados recebidos:', $request->all());
+
             $validated = $request->validate([
                 'name' => 'required|string|max:25',
                 'sobrenome' => 'required|string|max:25',
                 'email' => 'required|string|email|max:255|unique:users,email,'.$usuario->id,
                 'municipio_id' => 'nullable|integer|exists:municipios,id',
+                'sede_id' => 'nullable|integer|exists:sedes,id',
                 'data_nascimento' => [
                     'nullable',
                     'date',
@@ -178,15 +229,13 @@ class UserController extends Controller
                             $idade = $dataNascimento->age;
                             $nivelAcesso = $request->input('nivel_acesso_id', $usuario->nivel_acesso_id);
                             
-                            // IDs dos níveis de acesso que precisam ter 18+ anos
-                            $niveisMaioresIdade = [1, 2, 3]; // 1=admin, 2=secretário, 3=professor
+                            $niveisMaioresIdade = [1, 2, 3];
                             
                             if (in_array($nivelAcesso, $niveisMaioresIdade)) {
                                 if ($idade < 18) {
                                     $fail('Professores, secretários e administradores devem ter pelo menos 18 anos de idade.');
                                 }
                             } else {
-                                // Para alunos (nível 4)
                                 if ($idade < 5) {
                                     $fail('Alunos devem ter pelo menos 5 anos de idade.');
                                 }
@@ -202,15 +251,13 @@ class UserController extends Controller
                 'password' => 'nullable|string|min:8|confirmed',
             ]);
 
-            // Manter a data de nascimento original se não for fornecida uma nova
+            Log::info('Dados validados com sucesso:', $validated);
+
             if (empty($validated['data_nascimento'])) {
                 $validated['data_nascimento'] = $usuario->data_nascimento;
             } else {
                 $validated['data_nascimento'] = date('Y-m-d', strtotime($validated['data_nascimento']));
             }
-
-            // Converter status para o formato correto
-            $validated['status'] = $validated['status'];
 
             if (!empty($validated['password'])) {
                 $validated['password'] = Hash::make($validated['password']);
@@ -218,10 +265,24 @@ class UserController extends Controller
                 unset($validated['password']);
             }
 
+            Log::info('Dados antes da atualização:', [
+                'status' => $usuario->status,
+                'sede_id' => $usuario->sede_id,
+                'novo_status' => $validated['status'],
+                'novo_sede_id' => $validated['sede_id']
+            ]);
+
             $usuario->update($validated);
+
+            $updatedUser = User::find($usuario->id);
+            Log::info('Usuário atualizado com sucesso:', ['user' => $updatedUser->toArray()]);
 
             return Redirect::route('admin.menu.usuario.index')->with('success', 'Usuário atualizado com sucesso!');
         } catch (\Exception $e) {
+            Log::error('Erro ao atualizar usuário:', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
             return Redirect::back()->withErrors(['error' => 'Erro ao atualizar o usuário: ' . $e->getMessage()])->withInput();
         }
     }
@@ -229,14 +290,13 @@ class UserController extends Controller
     public function destroy(User $usuario)
     {
         try {
-            $usuario->forceDelete(); // Força a exclusão permanente
+            $usuario->forceDelete();
             return Redirect::route('admin.menu.usuario.index')->with('success', 'Usuário excluído com sucesso!');
         } catch (\Exception $e) {
             return Redirect::back()->withErrors(['error' => 'Erro ao excluir o usuário: ' . $e->getMessage()]);
         }
     }
 
-    // Novo método para buscar a província via AJAX
     public function getProvincia($municipio_id)
     {
         $municipio = Municipio::with('provincia')->findOrFail($municipio_id);
@@ -245,4 +305,3 @@ class UserController extends Controller
         ]);
     }
 }
-

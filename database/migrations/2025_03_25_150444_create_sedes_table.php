@@ -21,8 +21,7 @@ return new class extends Migration
             $table->string("tipo_de_sede");
             $table->foreignId('provincia_id')->constrained('provincias')->onDelete('restrict');
             $table->unique(['provincia_id', 'nome']);
-            $table->boolean('status')->default(true);
-            $table->foreignId('user_id')->references('id')->on("users")->onDelete('cascade');
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
             $table->timestamps();
         });
     }

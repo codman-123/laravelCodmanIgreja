@@ -47,14 +47,14 @@
 
             <div class="row">
                 <div class="col-md-4 mb-3">
-                    <label for="curso_id" class="form-label">Curso</label>
-                    <select class="form-select" id="curso_id" name="curso_id" required>
-                        <option value="" disabled {{ old('curso_id', $turma->curso_id) ? '' : 'selected' }}>Selecione um curso</option>
+                    <label for="submodulo_id" class="form-label">Curso</label>
+                    <select class="form-select" id="submodulo_id" name="submodulo_id" required>
+                        <option value="" disabled {{ old('submodulo_id', $turma->submodulo_id) ? '' : 'selected' }}>Selecione um curso</option>
                         @foreach ($cursos as $curso)
-                            <option value="{{ $curso->id }}" {{ old('curso_id', $turma->curso_id) == $curso->id ? 'selected' : '' }}>{{ $curso->nome }}</option>
+                            <option value="{{ $curso->id }}" {{ old('submodulo_id', $turma->submodulo_id) == $curso->id ? 'selected' : '' }}>{{ $curso->nome }}</option>
                         @endforeach
                     </select>
-                    @error('curso_id')
+                    @error('submodulo_id')
                         <div class="text-danger">{{ $message }}</div>
                     @enderror
                 </div>

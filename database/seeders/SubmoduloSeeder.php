@@ -14,28 +14,21 @@ class SubmoduloSeeder extends Seeder
     public function run(): void
     {
         SubModulo::create([
-            'nome' => 'Introdução',
-            'descricao' => 'Introdução aos conceitos básicos',
+            'nome' => 'Juventude A',
+            'descricao' => 'Dos 5 aos 8 anos',
             'status' => 'inativo',
             'modulo_id' => 1,
             'sede_id' => 1,
         ]);
 
         SubModulo::create([
-            'nome' => 'Conceitos Fundamentais',
-            'descricao' => 'Conceitos fundamentais do módulo',
+            'nome' => 'Juventude B',
+            'descricao' => 'Dos 9 aos 12 anos',
             'status' => 'ativo',
             'modulo_id' => 1,
             'sede_id' => 1,
         ]);
 
-        SubModulo::create([
-            'nome' => 'Aplicações Práticas',
-            'descricao' => 'Aplicações práticas dos conceitos',
-            'status' => 'ativo',
-            'modulo_id' => 1,
-            'sede_id' => 1,
-        ]);
     }
 }
 

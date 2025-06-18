@@ -21,24 +21,38 @@ class ModuloSeeder extends Seeder
 
         $modulos = [
             [
-                'nome' => 'Módulo Básico',
+                'nome' => 'J10',
                 'descricao' => 'Fundamentos básicos do curso',
                 'status' => 'ativo',
-                'curso_id' => $cursos->first()->id,
+                'curso_id' => 1,
                 'sede_id' => $sedes->first()->id,
             ],
             [
-                'nome' => 'Módulo Intermediário',
+                'nome' => 'j32',
                 'descricao' => 'Conteúdo intermediário do curso',
                 'status' => 'ativo',
-                'curso_id' => $cursos->first()->id,
+                'curso_id' =>2,
                 'sede_id' => $sedes->first()->id,
             ],
             [
-                'nome' => 'Módulo Avançado',
+                'nome' => 'j33',
                 'descricao' => 'Conteúdo avançado do curso',
                 'status' => 'ativo',
-                'curso_id' => $cursos->first()->id,
+                'curso_id' => 2,
+                'sede_id' => $sedes->first()->id,
+            ],
+            [
+                'nome' => 'j35',
+                'descricao' => 'Conteúdo avançado do curso',
+                'status' => 'ativo',
+                'curso_id' => 2,
+                'sede_id' => $sedes->first()->id,
+            ],
+            [
+                'nome' => 'j36',
+                'descricao' => 'Conteúdo avançado do curso',
+                'status' => 'ativo',
+                'curso_id' =>2,
                 'sede_id' => $sedes->first()->id,
             ],
         ];

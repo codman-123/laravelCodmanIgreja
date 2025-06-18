@@ -8,7 +8,6 @@ class Sede extends Model
 {
 
     protected $fillable = [
-        "user_id",
         "nome",
         "telefone",
         "email",
@@ -22,7 +21,7 @@ class Sede extends Model
     ];
 
     public function provincia(){
-        return $this->belongsTo(Provincia::class);
+        return $this->belongsTo(Provincia::class, 'provincia_id');
     }
 
     public function cursos(){

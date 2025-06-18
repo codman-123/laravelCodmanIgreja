@@ -16,7 +16,7 @@ class DashboardController extends Controller
         $totalProfessores = User::where('nivel_acesso_id', 3)->count();
         $totalEstudantes = User::where('nivel_acesso_id', 4)->count();
 
-        return view('admin.dashboard', compact(
+        return view('admin.index', compact(
             'totalUsuarios',
             'totalTurmas',
             'totalProfessores',

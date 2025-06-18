@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string("nome");
             $table->text("descricao");
-            $table->boolean('status')->default(true);
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
             $table->foreignId('sede_id')->references('id')->on("sedes");
             $table->foreignId('modulo_id')->references('id')->on("modulos");
             $table->timestamps();
