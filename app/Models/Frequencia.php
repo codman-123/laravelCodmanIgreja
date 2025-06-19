@@ -1,12 +1,10 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
 class Frequencia extends Model
 {
-
     protected $fillable = [
         'turma_id',
         'user_id',
@@ -17,16 +15,19 @@ class Frequencia extends Model
         'hora_entrada',
         'hora_saida',
     ];
+
     public function aluno()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
     public function turma()
     {
-        return $this->belongsTo(Turma::class);
+        return $this->belongsTo(Turma::class, 'turma_id');
     }
+
     public function sede()
     {
-        return $this->belongsTo(Sede::class);
+        return $this->belongsTo(Sede::class, 'sede_id');
     }
 }

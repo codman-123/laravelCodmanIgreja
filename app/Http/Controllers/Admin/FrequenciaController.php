@@ -80,7 +80,7 @@ class FrequenciaController extends Controller
         $alunos = User::whereHas('nivel_acesso', function ($query) {
             $query->where('nome', 'aluno');
         })->where('status', 'ativo')->get();
-        return view('components.fequencia.atualizar_fequencia', compact('frequencia', 'turmas', 'sedes', 'alunos'));
+        return view('components.frequencia.atualizar_frequencia', compact('frequencia', 'turmas', 'sedes', 'alunos'));
     }
 
     public function update(Request $request, Frequencia $frequencia)

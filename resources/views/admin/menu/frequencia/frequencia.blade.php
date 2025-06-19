@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded', function () {
 function () {
         const turmaId = this.value;
         if (turmaId) {
-            fetch('{{ url('/admin/menu/frequencia/alunos-por-turma') }}/' + turmaId, {
+            fetch('{{ url('/admin/menu/frequencia/alunosporturma') }}/' + turmaId, {
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest',
@@ -306,7 +306,7 @@ function () {
         turmaSelectModal.addEventListener('change', function () {
             const turmaId = this.value;
             if (turmaId) {
-                fetch('{{ url('/admin/menu/frequencia/alunos-por-turma') }}/' + turmaId, {
+                fetch('{{ url('/admin/menu/frequencia/alunosporturma') }}/' + turmaId, {
                     headers: {
                         'Accept': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest',

@@ -22,11 +22,13 @@ class Matricula extends Model
         return $this->belongsTo(Sede::class);
     }
 
-    public function turma(){
-        return $this->belongsTo(Turma::class);
-    }
-     public function aluno()
+    public function user()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class);
+    }
+
+    public function turma()
+    {
+        return $this->belongsTo(Turma::class);
     }
 }

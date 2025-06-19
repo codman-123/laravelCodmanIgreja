@@ -40,10 +40,22 @@ public function sede()
 {
     return $this->belongsTo(Sede::class);
 }
-public function alunos()
+    public function actividades()
     {
-        return $this->belongsToMany(User::class, 'turma_user', 'turma_id', 'user_id')
-                    ->withPivot('status') // Se houver informações adicionais na tabela pivot
-                    ->where('status', 'ativo'); // Filtra apenas alunos ativos, se aplicável
+        return $this->hasMany(Actividade::class);
+    }
+
+    public function frequencias()
+    {
+        return $this->hasMany(Frequencia::class);
+    }
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'turma_user', 'turma_id', 'user_id');
+    }
+    public function alunos()
+    {
+        return $this->belongsToMany(User::class, 'matriculas', 'turma_id', 'user_id')
+                    ->wherePivot('status', 'active');
     }
 }
