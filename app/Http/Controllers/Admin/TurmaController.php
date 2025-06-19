@@ -16,7 +16,7 @@ class TurmaController extends Controller
     {
         $search = $request->input('search');
         $searchType = $request->input('search_type', 'nome');
-        
+
         $turmas = Turma::when($search, function ($query) use ($search, $searchType) {
             if ($searchType === 'id') {
                 $query->where('id', $search);
@@ -30,8 +30,8 @@ class TurmaController extends Controller
         $professores = User::whereHas('nivel_acesso', function($query) {
             $query->where('nome', 'professor');
         })->where('status', 'ativo')->get();
-        
-        return view('admin.menu.academico.turma', compact('turmas', 'sedes', 'submodulos', 'professores'));    
+
+        return view('admin.menu.academico.turma', compact('turmas', 'sedes', 'submodulos', 'professores'));
     }
 
     public function create()
@@ -41,7 +41,7 @@ class TurmaController extends Controller
         $professores = User::whereHas('nivel_acesso', function($query) {
             $query->where('nome', 'professor');
         })->where('status', 'ativo')->get();
-        
+
         return view('admin.menu.academico.turma', compact('sedes', 'submodulos', 'professores'));
     }
 
@@ -58,7 +58,7 @@ class TurmaController extends Controller
                 "data_fim" => "required|date|after_or_equal:data_inicio",
                 "sede_id" => "required|exists:sedes,id",
                 "submodulo_id" => "required|exists:submodulos,id",
-                "professor_id" => "required|exists:users,id",
+                "user_id" => "required|exists:users,id",
             ]);
 
             Turma::create($validated);
@@ -75,7 +75,7 @@ class TurmaController extends Controller
         $professores = User::whereHas('nivel_acesso', function($query) {
             $query->where('nome', 'professor');
         })->where('status', 'ativo')->get();
-        
+
         return view('components.academico.turma.atualizar_turma', compact('turma', 'sedes', 'submodulos', 'professores'));
     }
 
@@ -92,7 +92,7 @@ class TurmaController extends Controller
                 "data_fim" => "required|date|after_or_equal:data_inicio",
                 "sede_id" => "required|exists:sedes,id",
                 "submodulo_id" => "required|exists:submodulos,id",
-                "professor_id" => "required|exists:users,id",
+                "user_id" => "required|exists:users,id",
             ]);
 
             $turma->update($validated);

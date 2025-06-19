@@ -28,7 +28,7 @@ class Turma extends Model
     }
     public function professor()
 {
-    return $this->belongsTo(User::class, 'professor_id');
+    return $this->belongsTo(User::class, 'user_id');
 }
 
 public function submodulo()
@@ -40,4 +40,10 @@ public function sede()
 {
     return $this->belongsTo(Sede::class);
 }
+public function alunos()
+    {
+        return $this->belongsToMany(User::class, 'turma_user', 'turma_id', 'user_id')
+                    ->withPivot('status') // Se houver informações adicionais na tabela pivot
+                    ->where('status', 'ativo'); // Filtra apenas alunos ativos, se aplicável
+    }
 }

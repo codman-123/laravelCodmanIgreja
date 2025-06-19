@@ -12,15 +12,21 @@ class Frequencia extends Model
         'user_id',
         'sede_id',
         'data',
-        'presenca',
-        'observacoes',
         'status',
+        'observacoes',
+        'hora_entrada',
+        'hora_saida',
     ];
-
-    public function turma(){
+    public function aluno()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+    public function turma()
+    {
         return $this->belongsTo(Turma::class);
     }
-    public function sede(){
+    public function sede()
+    {
         return $this->belongsTo(Sede::class);
     }
 }

@@ -25,7 +25,7 @@ class UserController extends Controller
         if ($isSecretario) {
             if (!$authUser->sede_id) {
                 Log::warning('Secretário sem sede_id atribuído tentou visualizar usuários:', [
-                    'user_id' => $authUser->id
+                 'user_id' => $authUser->id
                 ]);
                 return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
             }
@@ -109,9 +109,9 @@ class UserController extends Controller
                         $dataNascimento = \Carbon\Carbon::parse($value);
                         $idade = $dataNascimento->age;
                         $nivelAcesso = $request->input('nivel_acesso_id');
-                        
+
                         $niveisMaioresIdade = [1, 2, 3];
-                        
+
                         if (in_array($nivelAcesso, $niveisMaioresIdade)) {
                             if ($idade < 18) {
                                 $fail('Professores, secretários e administradores devem ter pelo menos 18 anos de idade.');
@@ -184,7 +184,7 @@ class UserController extends Controller
             }
 
             if (!$user) {
-                throw new \Exception('Falha ao criar usuário - retorno nulo');
+                throw new \Exception('Falha ao criar usuário');
             }
 
             return Redirect::route('admin.menu.usuario.index')
@@ -228,9 +228,9 @@ class UserController extends Controller
                             $dataNascimento = \Carbon\Carbon::parse($value);
                             $idade = $dataNascimento->age;
                             $nivelAcesso = $request->input('nivel_acesso_id', $usuario->nivel_acesso_id);
-                            
+
                             $niveisMaioresIdade = [1, 2, 3];
-                            
+
                             if (in_array($nivelAcesso, $niveisMaioresIdade)) {
                                 if ($idade < 18) {
                                     $fail('Professores, secretários e administradores devem ter pelo menos 18 anos de idade.');

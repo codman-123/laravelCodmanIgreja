@@ -92,18 +92,12 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/{frequencia}/edit', [App\Http\Controllers\Admin\FrequenciaController::class, 'edit'])->name('edit');
                 Route::put('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'update'])->name('update');
                 Route::delete('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'destroy'])->name('destroy');
+                Route::get('/alunos-por-turma/{turma_id}', [App\Http\Controllers\Admin\FrequenciaController::class, 'getAlunosPorTurma'])->name('alunos-por-turma');
+                Route::post('/store-multiple', [App\Http\Controllers\Admin\FrequenciaController::class, 'storeMultiple'])->name('storeMultiple');
             });
 
 
-            Route::prefix('professores')->name('admin.menu.professor.')->group(function () {
-                Route::get('/', [App\Http\Controllers\Admin\ProfessorController::class, 'index'])->name('index');
-                Route::get('/create', [App\Http\Controllers\Admin\ProfessorController::class, 'create'])->name('create');
-                Route::post('/', [App\Http\Controllers\Admin\ProfessorController::class, 'store'])->name('store');
-                Route::get('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'show'])->name('show');
-                // Route::get('/{professor}/edit', [App\Http\Controllers\Admin\ProfessorController::class, 'edit'])->name('edit');
-                Route::put('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'update'])->name('update');
-                Route::delete('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'destroy'])->name('destroy');
-            });
+
 
             // Rotas de Actividades
             Route::prefix('actividades')->name('admin.menu.actividade.')->group(function () {
@@ -128,7 +122,7 @@ Route::middleware(['auth'])->group(function () {
         });
     });
 
-    //Routas para o usuario 
+    //Routas para o usuario
     Route::prefix('usuario')->group(function () {
         Route::prefix('menu')->group(function () {
             Route::prefix('homeUser')->name('homeUser.')->group(function () {
