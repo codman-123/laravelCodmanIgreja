@@ -19,8 +19,7 @@ class CursoController extends Controller
     {
         $cursos = Curso::all();
         $sedes = Sede::all();
-        $status = Status::all();
-        return view('admin.menu.academico.curso',compact('cursos','sedes','status'));
+        return view('admin.menu.academico.curso',compact('cursos','sedes'));
     }
 
     /**

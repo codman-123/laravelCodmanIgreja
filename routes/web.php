@@ -6,8 +6,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('users.paginaPricipal.inicio');
 })->name('home');
-Route::prefix('auth')->name('auth.')->group(function () {
+
     Route::get('/login', [App\Http\Controllers\Auth\AuthController::class, 'login'])->name('login');
+Route::prefix('auth')->name('auth.')->group(function () {
     Route::post('/auth', [App\Http\Controllers\Auth\AuthController::class, 'auth'])->name('auth');
     Route::get('/logout', [App\Http\Controllers\Auth\AuthController::class, 'logout'])->name('logout');
 });
@@ -92,17 +93,6 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/{frequencia}/edit', [App\Http\Controllers\Admin\FrequenciaController::class, 'edit'])->name('edit');
                 Route::put('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'update'])->name('update');
                 Route::delete('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'destroy'])->name('destroy');
-            });
-
-
-            Route::prefix('professores')->name('admin.menu.professor.')->group(function () {
-                Route::get('/', [App\Http\Controllers\Admin\ProfessorController::class, 'index'])->name('index');
-                Route::get('/create', [App\Http\Controllers\Admin\ProfessorController::class, 'create'])->name('create');
-                Route::post('/', [App\Http\Controllers\Admin\ProfessorController::class, 'store'])->name('store');
-                Route::get('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'show'])->name('show');
-                // Route::get('/{professor}/edit', [App\Http\Controllers\Admin\ProfessorController::class, 'edit'])->name('edit');
-                Route::put('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'update'])->name('update');
-                Route::delete('/{professor}', [App\Http\Controllers\Admin\ProfessorController::class, 'destroy'])->name('destroy');
             });
 
             // Rotas de Actividades

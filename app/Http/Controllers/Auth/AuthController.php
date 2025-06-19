@@ -13,15 +13,13 @@ class AuthController extends Controller
     public function auth(Request $request)
     {
         $credentials = $request->only('email', 'password');
-
-        if (Auth()->attempt($credentials)) {
-            $user = Auth()->user();
-            view()->share('user', $user);
-            return redirect()->route('admin.menu.index', compact('user'));
+        
+        if (Auth::attempt($credentials)) {
+            $user = Auth::user();
+            return to_route('admin.menu.index', compact('user'));
         } else if (Auth()->guard('aluno')->attempt($credentials)) {
             $user = Auth()->guard('aluno')->user();
 
-            view()->share('user', $user);
             return redirect()->route('painelUser.DashUserInicio', compact('user'));
         }
     }
