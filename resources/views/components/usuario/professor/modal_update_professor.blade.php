@@ -91,7 +91,7 @@
                             <label for="nivel_acesso_id" class="form-label">Nível de Acesso</label>
                             <select class="form-select @error('nivel_acesso_id') is-invalid @enderror" id="nivel_acesso_id" name="nivel_acesso_id" required>
                                 <option value="" disabled>Selecione...</option>
-                                @foreach ($niveleis as $nivel)
+                                @foreach ($niveisAcesso as $nivel)
                                     <option value="{{ $nivel->id }}" {{ old('nivel_acesso_id') == $nivel->id ? 'selected' : '' }}>{{ $nivel->nome }}</option>
                                 @endforeach
                             </select>

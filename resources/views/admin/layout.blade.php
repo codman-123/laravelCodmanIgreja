@@ -119,10 +119,15 @@
                                 <a href="#"><i class="fas fa-user-shield"></i> Sub-admin</a>
                             </li>
                             <li>
-                                <a href="#"><i class="fas fa-user-tie"></i> Professores</a>
+                                <a href="{{ route('admin.menu.usuario.professores') }}">
+                                    <i class="fas fa-map-pin"></i> <span>Professor</span>
+                                </a>
+
                             </li>
                             <li>
-                                <a href="#"><i class="fas fa-child"></i> Alunos</a>
+                                <a href="{{ route('admin.menu.usuario.alunos') }}">
+                                    <i class="fas fa-child"></i> Alunos
+                                </a>
                             </li>
                             <li>
                                 <a href="#"><i class="fas fa-child"></i> Nível De Acesso</a>
@@ -254,7 +259,8 @@
                                 <li>
                                     <hr class="dropdown-divider">
                                 </li>
-                                <li><a class="dropdown-item" href="{{ route('auth.logout') }}"><i class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
+                                <li><a class="dropdown-item" href="{{ route('auth.logout') }}"><i
+                                            class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
                             </ul>
                         </div>
                     </div>
@@ -273,7 +279,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    
+
     <script>
         $(document).ready(function() {
             $('.select2').select2({

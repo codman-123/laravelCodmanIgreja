@@ -68,6 +68,8 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\UserController::class, 'index'])->name('index');
                 Route::get('/create', [App\Http\Controllers\Admin\UserController::class, 'create'])->name('create');
                 Route::post('/', [App\Http\Controllers\Admin\UserController::class, 'store'])->name('store');
+                Route::get('/professores', [App\Http\Controllers\Admin\UserController::class, 'professores'])->name('professores');
+                Route::get('/alunos', [App\Http\Controllers\Admin\UserController::class, 'alunos'])->name('alunos');
                 Route::get('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'show'])->name('show');
                 Route::get('/{usuario}/edit', [App\Http\Controllers\Admin\UserController::class, 'edit'])->name('edit');
                 Route::put('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'update'])->name('update');

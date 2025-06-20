@@ -19,6 +19,7 @@ class UserController extends Controller
     {
         $authUser = Auth::user();
         $isSecretario = $authUser->nivel_acesso_id == 2;
+        $query = User::query()->where('nivel_acesso_id', 3);
         $query = User::query();
 
         // Filter users by sede_id for secretários
@@ -33,6 +34,7 @@ class UserController extends Controller
             Log::info('Filtrando usuários para secretário:', [
                 'user_id' => $authUser->id,
                 'sede_id' => $authUser->sede_id
+                
             ]);
         }
 
@@ -303,5 +305,94 @@ class UserController extends Controller
         return response()->json([
             'provincia' => $municipio->provincia ? $municipio->provincia->nome : 'N/A'
         ]);
+    }
+
+    public function professores(Request $request)
+    {
+        $authUser = Auth::user();
+        $isSecretario = $authUser->nivel_acesso_id == 2;
+        $query = User::query()->where('nivel_acesso_id', 3);
+
+        // Filtrar por sede se for secretário
+        if ($isSecretario) {
+            if (!$authUser->sede_id) {
+                Log::warning('Secretário sem sede_id atribuído tentou visualizar professores:', [
+                 'user_id' => $authUser->id
+                ]);
+                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+            }
+            $query->where('sede_id', $authUser->sede_id);
+            Log::info('Filtrando professores para secretário:', [
+                'user_id' => $authUser->id,
+                'sede_id' => $authUser->sede_id
+            ]);
+        }
+
+        // Filtros de busca
+        if ($search = $request->input('search')) {
+            $searchType = $request->input('searchType', 'name');
+
+            if ($searchType === 'id') {
+                $query->where('id', $search);
+            } elseif ($searchType === 'name') {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhere('sobrenome', 'like', "%{$search}%");
+                });
+            } elseif ($searchType === 'email') {
+                $query->where('email', 'like', "%{$search}%");
+            }
+        }
+
+        $professores = $query->get();
+        Log::info('Professores recuperados:', ['count' => $professores->count(), 'user_ids' => $professores->pluck('id')->toArray()]);
+
+        $niveisAcesso = NivelAcesso::all();
+        $sedes = Sede::all();
+        return view('admin.menu.usuario.professor', compact('professores', 'niveisAcesso', 'sedes'));
+    }
+
+    public function alunos(Request $request)
+    {
+        $authUser = Auth::user();
+        $isSecretario = $authUser->nivel_acesso_id == 2;
+        $query = User::query()->where('nivel_acesso_id', 4);
+
+        // Filtrar por sede se for secretário
+        if ($isSecretario) {
+            if (!$authUser->sede_id) {
+                Log::warning('Secretário sem sede_id atribuído tentou visualizar alunos:', [
+                 'user_id' => $authUser->id
+                ]);
+                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+            }
+            $query->where('sede_id', $authUser->sede_id);
+            Log::info('Filtrando alunos para secretário:', [
+                'user_id' => $authUser->id,
+                'sede_id' => $authUser->sede_id
+            ]);
+        }
+
+        // Filtros de busca
+        if ($search = $request->input('search')) {
+            $searchType = $request->input('searchType', 'name');
+
+            if ($searchType === 'id') {
+                $query->where('id', $search);
+            } elseif ($searchType === 'name') {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhere('sobrenome', 'like', "%{$search}%");
+                });
+            } elseif ($searchType === 'email') {
+                $query->where('email', 'like', "%{$search}%");
+            }
+        }
+
+        $alunos = $query->paginate(10);
+        Log::info('Alunos recuperados:', ['count' => $alunos->count(), 'user_ids' => $alunos->pluck('id')->toArray()]);
+
+        $sedes = Sede::all();
+        return view('admin.menu.usuario.aluno', compact('alunos', 'sedes'));
     }
 }
