@@ -4,10 +4,6 @@
 
 @section('content')
 
-{{-- Commented out includes, as they're not in the latest provided code but were in earlier versions --}}
-{{-- @include('components.frequencia.excluir.excluir') --}}
-{{-- @include('components.frequencia.modal_frequencia') --}}
-
 <div class="row mb-4">
     <div class="col-12">
         <h2 class="text-success fw-bold">Presenças</h2>
@@ -118,7 +114,10 @@
                     </tbody>
                 </table>
             </div>
-            <button type="submit" class="btn btn-success">Marcar Presenças</button>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">Marcar Presenças</button>
+                <button type="button" class="btn btn-primary" id="btn-gerar-relatorio" disabled>Gerar Relatório PDF</button>
+            </div>
         </form>
     </div>
 </div>
@@ -157,6 +156,14 @@
         font-weight: 500;
         padding: 0.4em 0.8em;
     }
+    .disabled-checkbox {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    .tooltip-text {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
 </style>
 @endpush
 
@@ -168,6 +175,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const selectAllCheckbox = document.getElementById('select-all-alunos');
     const formPresenca = document.getElementById('form-presenca-massa');
     const errorMessage = document.getElementById('error-message');
+    const btnRelatorio = document.getElementById('btn-gerar-relatorio');
+    btnRelatorio.disabled = true;
 
     // Event listener for turma selection
     turmaSelect.addEventListener('change', function() {
@@ -197,17 +206,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (data.error) {
                     errorMessage.textContent = data.error;
                     errorMessage.style.display = 'block';
-                    // alunosTbody.innerHTML = `<tr><td colspan="3" class="text-center">${data.error}</td></tr>`;
                 } else if (data.length === 0) {
                     alunosTbody.innerHTML = '<tr><td colspan="3" class="text-center">Nenhum aluno encontrado</td></tr>';
                 } else {
                     data.forEach(aluno => {
+                        const isDisabled = aluno.has_frequencia ? 'disabled class="disabled-checkbox"' : '';
+                        const tooltip = aluno.has_frequencia ? 'title="Presença já registrada para hoje"' : '';
                         alunosTbody.innerHTML += `
                             <tr>
-                                <td><input type="checkbox" name="alunos[${aluno.id}][selected]" value="1"></td>
-                                <td>${aluno.name} ${aluno.sobrenome}</td>
                                 <td>
-                                    <select name="alunos[${aluno.id}][status]" class="form-select">
+                                    <input type="checkbox" name="alunos[${aluno.id}][selected]" value="1" ${isDisabled} ${tooltip}>
+                                </td>
+                                <td>${aluno.name} ${aluno.sobrenome} ${aluno.has_frequencia ? '<span class="tooltip-text">(Presença já registrada)</span>' : ''}</td>
+                                <td>
+                                    <select name="alunos[${aluno.id}][status]" class="form-select" ${isDisabled}>
                                         <option value="Presente">Presente</option>
                                         <option value="Ausente">Ausente</option>
                                     </select>
@@ -221,17 +233,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.error('Erro ao carregar alunos:', error);
                 errorMessage.textContent = 'Erro ao carregar alunos. Tente novamente.';
                 errorMessage.style.display = 'block';
-                // alunosTbody.innerHTML = '<tr><td colspan="3" class="text-center">Erro ao carregar alunos</td></tr>';
             });
+            btnRelatorio.disabled = !turmaId;
+            btnRelatorio.setAttribute('data-turma', turmaId);
         } else {
             alunosTbody.innerHTML = '<tr><td colspan="3" class="text-center">Selecione uma turma</td></tr>';
             errorMessage.style.display = 'none';
+            btnRelatorio.disabled = true;
         }
     });
 
-    // Select all checkboxes
+    // Select all checkboxes (only those not disabled)
     selectAllCheckbox.addEventListener('change', function() {
-        document.querySelectorAll('#alunos-tbody input[type="checkbox"]').forEach(checkbox => {
+        document.querySelectorAll('#alunos-tbody input[type="checkbox"]:not(.disabled-checkbox)').forEach(checkbox => {
             checkbox.checked = this.checked;
         });
     });
@@ -241,7 +255,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const checkboxes = document.querySelectorAll('#alunos-tbody input[type="checkbox"]:checked');
         if (checkboxes.length === 0) {
             event.preventDefault();
-            alert('Por favor, selecione pelo menos um aluno antes de marcar as presenças.');
+            alert('Por favor, selecione pelo menos um aluno sem presença registrada para marcar as presenças.');
+        }
+    });
+
+    // Event listener for generate report button
+    btnRelatorio.addEventListener('click', function() {
+        const turmaId = this.getAttribute('data-turma');
+        if (turmaId) {
+            const url = `{{ url('/admin/menu/frequencias/turma') }}/${turmaId}/relatorio`;
+            window.open(url, '_blank');
         }
     });
 });

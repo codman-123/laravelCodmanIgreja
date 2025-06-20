@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
+
     public function index(Request $request)
     {
         $authUser = Auth::user();
@@ -34,7 +35,7 @@ class UserController extends Controller
             Log::info('Filtrando usuários para secretário:', [
                 'user_id' => $authUser->id,
                 'sede_id' => $authUser->sede_id
-                
+
             ]);
         }
 

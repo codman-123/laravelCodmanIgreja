@@ -76,7 +76,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::delete('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('destroy');
             });
             // Rotas de Turmas
-            Route::prefix('turmas')->name('admin.menu.turma.')->group(function () {
+             Route::prefix('turmas')->name('admin.menu.turma.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\TurmaController::class, 'index'])->name('index');
                 Route::get('/create', [App\Http\Controllers\Admin\TurmaController::class, 'create'])->name('create');
                 Route::post('/', [App\Http\Controllers\Admin\TurmaController::class, 'store'])->name('store');
@@ -89,14 +89,9 @@ Route::middleware(['auth'])->group(function () {
 
             Route::prefix('frequencias')->name('admin.menu.frequencia.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\FrequenciaController::class, 'index'])->name('index');
-                Route::get('/create', [App\Http\Controllers\Admin\FrequenciaController::class, 'create'])->name('create');
-                Route::post('/', [App\Http\Controllers\Admin\FrequenciaController::class, 'store'])->name('store');
-                Route::get('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'show'])->name('show');
-                Route::get('/{frequencia}/edit', [App\Http\Controllers\Admin\FrequenciaController::class, 'edit'])->name('edit');
-                Route::put('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'update'])->name('update');
-                Route::delete('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'destroy'])->name('destroy');
                 Route::get('/turma/{turma_id}/alunos', [App\Http\Controllers\Admin\FrequenciaController::class, 'getAlunosPorTurma'])->name('alunos-por-turma');
                 Route::post('/multiple', [App\Http\Controllers\Admin\FrequenciaController::class, 'storeMultiple'])->name('storeMultiple');
+                Route::get('/turma/{turma_id}/relatorio', [App\Http\Controllers\Admin\FrequenciaController::class, 'gerarRelatorioPresenca'])->name('admin.menu.frequencia.relatorio');
             });
 
             // Rotas de Actividades

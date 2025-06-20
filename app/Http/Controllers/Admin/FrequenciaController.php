@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
+use Mpdf\Mpdf;
 
 class FrequenciaController extends Controller
 {
@@ -57,350 +58,6 @@ class FrequenciaController extends Controller
         return view('admin.menu.frequencia.frequencia', compact('frequencias', 'turmas', 'sedes', 'alunos'));
     }
 
-    public function create()
-    {
-        $authUser = Auth::user();
-        $isSecretario = $authUser->nivel_acesso_id == 2;
-
-        if ($isSecretario && !$authUser->sede_id) {
-            Log::warning('Secretário sem sede_id atribuído tentou acessar criação de frequência:', [
-                'user_id' => $authUser->id
-            ]);
-            return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
-        }
-
-        $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
-        $turmas = Turma::where('status', 'ativo');
-        $alunos = User::whereHas('nivel_acesso', function ($query) {
-            $query->where('nome', 'aluno');
-        })->where('status', 'ativo');
-
-        // Filtrar turmas e alunos por sede_id para secretários
-        if ($isSecretario) {
-            $turmas->where('sede_id', $authUser->sede_id);
-            $alunos->where('sede_id', $authUser->sede_id);
-        }
-
-        $turmas = $turmas->get();
-        $alunos = $alunos->get();
-
-        return view('admin.menu.frequencia.create', compact('turmas', 'sedes', 'alunos'));
-    }
-
-    public function store(Request $request)
-    {
-        try {
-            Log::info('Iniciando criação de frequência - Dados recebidos:', $request->all());
-
-            $authUser = Auth::user();
-            $isSecretario = $authUser->nivel_acesso_id == 2;
-            $authSedeId = $authUser->sede_id;
-
-            if ($isSecretario && !$authSedeId) {
-                Log::warning('Secretário sem sede_id atribuído tentou criar frequência:', [
-                    'user_id' => $authUser->id
-                ]);
-                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
-            }
-
-            $validationRules = [
-                'turma_id' => 'required|exists:turmas,id',
-                'user_id' => 'required|exists:users,id',
-                'sede_id' => 'required|exists:sedes,id',
-                'data' => 'required|date|in:' . now()->format('Y-m-d'),
-                'hora_entrada' => 'required|date_format:H:i',
-                'hora_saida' => 'required|date_format:H:i',
-                'observacoes' => 'nullable|string|max:255',
-                'status' => 'required|string|in:Presente,Ausente',
-            ];
-
-            // Validar se o secretário está criando uma frequência para sua própria sede
-            if ($isSecretario) {
-                $validated = $request->validate($validationRules);
-                if ($validated['sede_id'] != $authSedeId) {
-                    Log::warning('Secretário tentou criar frequência em sede diferente:', [
-                        'user_id' => $authUser->id,
-                        'sede_id_submetida' => $validated['sede_id'],
-                        'sede_id_autorizada' => $authSedeId
-                    ]);
-                    return Redirect::back()
-                        ->withErrors(['sede_id' => 'Você só pode criar frequências na sua sede.'])
-                        ->withInput();
-                }
-
-                // Verificar se a turma pertence à sede do secretário
-                $turma = Turma::findOrFail($validated['turma_id']);
-                if ($turma->sede_id != $authSedeId) {
-                    Log::warning('Secretário tentou criar frequência para turma de sede diferente:', [
-                        'user_id' => $authUser->id,
-                        'turma_id' => $validated['turma_id'],
-                        'sede_id_turma' => $turma->sede_id,
-                        'sede_id_autorizada' => $authSedeId
-                    ]);
-                    return Redirect::back()
-                        ->withErrors(['turma_id' => 'A turma selecionada deve pertencer à sua sede.'])
-                        ->withInput();
-                }
-
-                // Verificar se o aluno pertence à sede do secretário
-                $aluno = User::findOrFail($validated['user_id']);
-                if ($aluno->sede_id != $authSedeId) {
-                    Log::warning('Secretário tentou criar frequência para aluno de sede diferente:', [
-                        'user_id' => $authUser->id,
-                        'aluno_id' => $validated['user_id'],
-                        'sede_id_aluno' => $aluno->sede_id,
-                        'sede_id_autorizada' => $authSedeId
-                    ]);
-                    return Redirect::back()
-                        ->withErrors(['user_id' => 'O aluno selecionado deve pertencer à sua sede.'])
-                        ->withInput();
-                }
-            }
-
-            $validated = $request->validate($validationRules);
-
-            Log::info('Dados validados com sucesso:', $validated);
-
-            // Verificar se o aluno está matriculado na turma
-            $matricula = Matricula::where('user_id', $validated['user_id'])
-                ->where('turma_id', $validated['turma_id'])
-                ->where('status', 'ativo')
-                ->first();
-
-            if (!$matricula) {
-                Log::warning('Aluno não matriculado na turma:', [
-                    'user_id' => $validated['user_id'],
-                    'turma_id' => $validated['turma_id']
-                ]);
-                return Redirect::back()->withErrors(['error' => 'O aluno não está matriculado nesta turma.'])->withInput();
-            }
-
-            $frequenciaData = [
-                'turma_id' => $validated['turma_id'],
-                'user_id' => $validated['user_id'],
-                'sede_id' => $isSecretario ? $authSedeId : $validated['sede_id'],
-                'data' => $validated['data'],
-                'hora_entrada' => $validated['hora_entrada'],
-                'hora_saida' => $validated['hora_saida'],
-                'observacoes' => $validated['observacoes'],
-                'status' => $validated['status'],
-            ];
-
-            Frequencia::create($frequenciaData);
-
-            Log::info('Frequência criada com sucesso:', $frequenciaData);
-
-            return Redirect::route('admin.menu.frequencia.index')->with('success', 'Frequência criada com sucesso!');
-        } catch (\Exception $e) {
-            Log::error('Erro ao criar frequência:', [
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
-            ]);
-            return Redirect::back()->withErrors(['error' => 'Erro ao criar a frequência: ' . $e->getMessage()])->withInput();
-        }
-    }
-
-    public function show(Frequencia $frequencia)
-    {
-        $authUser = Auth::user();
-        $isSecretario = $authUser->nivel_acesso_id == 2;
-
-        // Verificar se a frequência pertence à sede do secretário
-        if ($isSecretario && $frequencia->turma->sede_id != $authUser->sede_id) {
-            Log::warning('Secretário tentou visualizar frequência de sede diferente:', [
-                'user_id' => $authUser->id,
-                'frequencia_id' => $frequencia->id,
-                'sede_id_turma' => $frequencia->turma->sede_id,
-                'sede_id_autorizada' => $authUser->sede_id
-            ]);
-            return Redirect::back()->withErrors(['error' => 'Você só pode visualizar frequências da sua sede.']);
-        }
-
-        return view('admin.menu.frequencia.show', compact('frequencia'));
-    }
-
-    public function edit(Frequencia $frequencia)
-    {
-        $authUser = Auth::user();
-        $isSecretario = $authUser->nivel_acesso_id == 2;
-
-        // Verificar se a frequência pertence à sede do secretário
-        if ($isSecretario && $frequencia->turma->sede_id != $authUser->sede_id) {
-            Log::warning('Secretário tentou editar frequência de sede diferente:', [
-                'user_id' => $authUser->id,
-                'frequencia_id' => $frequencia->id,
-                'sede_id_turma' => $frequencia->turma->sede_id,
-                'sede_id_autorizada' => $authUser->sede_id
-            ]);
-            return Redirect::back()->withErrors(['error' => 'Você só pode editar frequências da sua sede.']);
-        }
-
-        $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
-        $turmas = Turma::where('status', 'ativo');
-        $alunos = User::whereHas('nivel_acesso', function ($query) {
-            $query->where('nome', 'aluno');
-        })->where('status', 'ativo');
-
-        // Filtrar turmas e alunos por sede_id para secretários
-        if ($isSecretario) {
-            $turmas->where('sede_id', $authUser->sede_id);
-            $alunos->where('sede_id', $authUser->sede_id);
-        }
-
-        $turmas = $turmas->get();
-        $alunos = $alunos->get();
-
-        return view('components.frequencia.atualizar_frequencia', compact('frequencia', 'turmas', 'sedes', 'alunos'));
-    }
-
-    public function update(Request $request, Frequencia $frequencia)
-    {
-        try {
-            Log::info('Iniciando atualização de frequência - Dados recebidos:', $request->all());
-
-            $authUser = Auth::user();
-            $isSecretario = $authUser->nivel_acesso_id == 2;
-            $authSedeId = $authUser->sede_id;
-
-            // Verificar se a frequência pertence à sede do secretário
-            if ($isSecretario && $frequencia->turma->sede_id != $authSedeId) {
-                Log::warning('Secretário tentou atualizar frequência de sede diferente:', [
-                    'user_id' => $authUser->id,
-                    'frequencia_id' => $frequencia->id,
-                    'sede_id_turma' => $frequencia->turma->sede_id,
-                    'sede_id_autorizada' => $authSedeId
-                ]);
-                return Redirect::back()->withErrors(['error' => 'Você só pode atualizar frequências da sua sede.']);
-            }
-
-            $validationRules = [
-                'turma_id' => 'required|exists:turmas,id',
-                'user_id' => 'required|exists:users,id',
-                'sede_id' => 'required|exists:sedes,id',
-                'data' => 'required|date|in:' . now()->format('Y-m-d'),
-                'hora_entrada' => 'required|date_format:H:i',
-                'hora_saida' => 'required|date_format:H:i',
-                'observacoes' => 'nullable|string|max:255',
-                'status' => 'required|string|in:Presente,Ausente',
-            ];
-
-            // Validar se o secretário está atualizando uma frequência para sua própria sede
-            if ($isSecretario) {
-                $validated = $request->validate($validationRules);
-                if ($validated['sede_id'] != $authSedeId) {
-                    Log::warning('Secretário tentou atualizar frequência em sede diferente:', [
-                        'user_id' => $authUser->id,
-                        'sede_id_submetida' => $validated['sede_id'],
-                        'sede_id_autorizada' => $authSedeId
-                    ]);
-                    return Redirect::back()
-                        ->withErrors(['sede_id' => 'Você só pode atualizar frequências na sua sede.'])
-                        ->withInput();
-                }
-
-                // Verificar se a turma pertence à sede do secretário
-                $turma = Turma::findOrFail($validated['turma_id']);
-                if ($turma->sede_id != $authSedeId) {
-                    Log::warning('Secretário tentou atualizar frequência para turma de sede diferente:', [
-                        'user_id' => $authUser->id,
-                        'turma_id' => $validated['turma_id'],
-                        'sede_id_turma' => $turma->sede_id,
-                        'sede_id_autorizada' => $authSedeId
-                    ]);
-                    return Redirect::back()
-                        ->withErrors(['turma_id' => 'A turma selecionada deve pertencer à sua sede.'])
-                        ->withInput();
-                }
-
-                // Verificar se o aluno pertence à sede do secretário
-                $aluno = User::findOrFail($validated['user_id']);
-                if ($aluno->sede_id != $authSedeId) {
-                    Log::warning('Secretário tentou atualizar frequência para aluno de sede diferente:', [
-                        'user_id' => $authUser->id,
-                        'aluno_id' => $validated['user_id'],
-                        'sede_id_aluno' => $aluno->sede_id,
-                        'sede_id_autorizada' => $authSedeId
-                    ]);
-                    return Redirect::back()
-                        ->withErrors(['user_id' => 'O aluno selecionado deve pertencer à sua sede.'])
-                        ->withInput();
-                }
-            }
-
-            $validated = $request->validate($validationRules);
-
-            Log::info('Dados validados com sucesso:', $validated);
-
-            // Verificar se o aluno está matriculado na turma
-            $matricula = Matricula::where('user_id', $validated['user_id'])
-                ->where('turma_id', $validated['turma_id'])
-                ->where('status', 'ativo')
-                ->first();
-
-            if (!$matricula) {
-                Log::warning('Aluno não matriculado na turma:', [
-                    'user_id' => $validated['user_id'],
-                    'turma_id' => $validated['turma_id']
-                ]);
-                return Redirect::back()->withErrors(['error' => 'O aluno não está matriculado nesta turma.'])->withInput();
-            }
-
-            $frequenciaData = [
-                'turma_id' => $validated['turma_id'],
-                'user_id' => $validated['user_id'],
-                'sede_id' => $isSecretario ? $authSedeId : $validated['sede_id'],
-                'data' => $validated['data'],
-                'hora_entrada' => $validated['hora_entrada'],
-                'hora_saida' => $validated['hora_saida'],
-                'observacoes' => $validated['observacoes'],
-                'status' => $validated['status'],
-            ];
-
-            $frequencia->update($frequenciaData);
-
-            Log::info('Frequência atualizada com sucesso:', $frequenciaData);
-
-            return Redirect::route('admin.menu.frequencia.index')->with('success', 'Frequência atualizada com sucesso!');
-        } catch (\Exception $e) {
-            Log::error('Erro ao atualizar frequência:', [
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
-            ]);
-            return Redirect::back()->withErrors(['error' => 'Erro ao atualizar a frequência: ' . $e->getMessage()])->withInput();
-        }
-    }
-
-    public function destroy(Frequencia $frequencia)
-    {
-        try {
-            $authUser = Auth::user();
-            $isSecretario = $authUser->nivel_acesso_id == 2;
-
-            // Verificar se a frequência pertence à sede do secretário
-            if ($isSecretario && $frequencia->turma->sede_id != $authUser->sede_id) {
-                Log::warning('Secretário tentou excluir frequência de sede diferente:', [
-                    'user_id' => $authUser->id,
-                    'frequencia_id' => $frequencia->id,
-                    'sede_id_turma' => $frequencia->turma->sede_id,
-                    'sede_id_autorizada' => $authUser->sede_id
-                ]);
-                return Redirect::back()->withErrors(['error' => 'Você só pode excluir frequências da sua sede.']);
-            }
-
-            $frequencia->delete();
-
-            Log::info('Frequência excluída com sucesso:', ['frequencia_id' => $frequencia->id]);
-
-            return Redirect::route('admin.menu.frequencia.index')->with('success', 'Frequência excluída com sucesso!');
-        } catch (\Exception $e) {
-            Log::error('Erro ao excluir frequência:', [
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
-            ]);
-            return Redirect::back()->withErrors(['error' => 'Erro ao excluir a frequência: ' . $e->getMessage()]);
-        }
-    }
-
     public function getAlunosPorTurma($turma_id)
     {
         try {
@@ -432,6 +89,18 @@ class FrequenciaController extends Controller
             }
 
             $alunos = $alunos->select(['id', 'name', 'sobrenome'])->get();
+
+            // Verificar se já existe frequência para cada aluno na turma e data atual
+            $dataAtual = now()->format('Y-m-d');
+            $alunosComFrequencia = Frequencia::where('turma_id', $turma_id)
+                ->where('data', $dataAtual)
+                ->pluck('user_id')
+                ->toArray();
+
+            $alunos = $alunos->map(function ($aluno) use ($alunosComFrequencia) {
+                $aluno->has_frequencia = in_array($aluno->id, $alunosComFrequencia);
+                return $aluno;
+            });
 
             Log::info("Alunos encontrados para turma {$turma_id}: " . $alunos->count());
 
@@ -542,6 +211,27 @@ class FrequenciaController extends Controller
                 }
             }
 
+            // Verificar se já existe frequência para algum aluno na turma e data
+            $existingFrequencias = Frequencia::where('turma_id', $validated['turma_id'])
+                ->where('data', $validated['data'])
+                ->whereIn('user_id', $alunoIds)
+                ->pluck('user_id')
+                ->toArray();
+
+            if (!empty($existingFrequencias)) {
+                $alunoNomes = User::whereIn('id', $existingFrequencias)
+                    ->pluck('name')
+                    ->toArray();
+                Log::warning('Tentativa de criar frequências duplicadas:', [
+                    'turma_id' => $validated['turma_id'],
+                    'data' => $validated['data'],
+                    'alunos_com_frequencia' => $existingFrequencias
+                ]);
+                return Redirect::back()
+                    ->withErrors(['alunos' => 'Já existem frequências registradas para os seguintes alunos nesta turma e data: ' . implode(', ', $alunoNomes)])
+                    ->withInput();
+            }
+
             $frequenciasCriadas = 0;
             foreach ($request->alunos as $user_id => $data) {
                 if (isset($data['selected']) && $data['selected'] && in_array($user_id, $matriculasValidas) && in_array($user_id, $alunoIds)) {
@@ -579,5 +269,25 @@ class FrequenciaController extends Controller
             ]);
             return Redirect::back()->withErrors(['error' => 'Erro ao marcar presenças: ' . $e->getMessage()])->withInput();
         }
+    }
+
+    public function gerarRelatorioPresenca(Request $request, $turma_id)
+    {
+        date_default_timezone_set('Africa/Luanda'); // Ensure correct timezone
+        $turma = Turma::with(['professor', 'alunos'])->findOrFail($turma_id);
+        $presencas = Frequencia::where('turma_id', $turma_id)
+            ->with('aluno')
+            ->orderBy('data', 'desc')
+            ->get();
+        $professor = $turma->professor;
+        $alunos = $turma->alunos;
+        $dataRelatorio = now()->format('d/m/Y H:i:s'); // Include seconds for precision
+        $view = view('admin.menu.frequencia.presenca_relatorio_pdf', compact('turma', 'professor', 'alunos', 'presencas', 'dataRelatorio'))->render();
+        $mpdf = new Mpdf(['mode' => 'utf-8', 'format' => 'A4']);
+        $mpdf->WriteHTML($view);
+        $nomeArquivo = 'relatorio_presenca_turma_' . $turma->id . '_' . now()->format('Ymd_His') . '.pdf';
+        return response($mpdf->Output($nomeArquivo, 'S'), 200)
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'attachment; filename="' . $nomeArquivo . '"');
     }
 }
