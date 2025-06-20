@@ -61,6 +61,11 @@ class User extends Authenticatable
         return $this->hasMany(Frequencia::class);
     }
 
+    public function matriculas()
+    {
+        return $this->hasMany(Matricula::class, 'user_id');
+    }
+
     protected $hidden = [
         'password',
         'remember_token',

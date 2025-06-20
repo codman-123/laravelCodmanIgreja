@@ -95,8 +95,8 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/{frequencia}/edit', [App\Http\Controllers\Admin\FrequenciaController::class, 'edit'])->name('edit');
                 Route::put('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'update'])->name('update');
                 Route::delete('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'destroy'])->name('destroy');
-                Route::get('/alunosporturma/{turma_id}', [App\Http\Controllers\Admin\FrequenciaController::class, 'getAlunosPorTurma'])->name('alunos-por-turma');
-                Route::post('/store-multiple', [App\Http\Controllers\Admin\FrequenciaController::class, 'storeMultiple'])->name('storeMultiple');
+                Route::get('/turma/{turma_id}/alunos', [App\Http\Controllers\Admin\FrequenciaController::class, 'getAlunosPorTurma'])->name('alunos-por-turma');
+                Route::post('/multiple', [App\Http\Controllers\Admin\FrequenciaController::class, 'storeMultiple'])->name('storeMultiple');
             });
 
             // Rotas de Actividades

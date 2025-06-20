@@ -4,10 +4,9 @@
 
 @section('content')
 
-<div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
-    @include('components.fequencia.excluir.excluir')
-    @include('components.fequencia.modal_fequencia')
-</div>
+{{-- Commented out includes, as they're not in the latest provided code but were in earlier versions --}}
+{{-- @include('components.frequencia.excluir.excluir') --}}
+{{-- @include('components.frequencia.modal_frequencia') --}}
 
 <div class="row mb-4">
     <div class="col-12">
@@ -40,10 +39,10 @@
 <!-- Formulário de Marcação de Presença em Massa -->
 <div class="card mb-4">
     <div class="card-header">
-        <h5>Marcar Presença em Massa</h5>
+        <h5>Gerenciar Presença em Massa</h5>
     </div>
     <div class="card-body">
-        <form action="{{ route('admin.menu.frequencia.storeMultiple') }}" method="POST">
+        <form action="{{ route('admin.menu.frequencia.storeMultiple') }}" method="POST" id="form-presenca-massa">
             @csrf
             <div class="row">
                 <div class="col-md-4 mb-3">
@@ -97,9 +96,13 @@
                     @error('hora_saida')
                         <div class="text-danger">{{ $message }}</div>
                     @enderror
+                    @error('alunos')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
                 </div>
             </div>
             <div class="table-responsive">
+                <div id="error-message" class="text-danger" style="display: none;"></div>
                 <table class="table table-hover" id="alunos-table">
                     <thead>
                         <tr>
@@ -135,42 +138,45 @@
         align-items: center;
         justify-content: center;
         border-radius: 50%;
-        background-color: #f8f9fa;
+        background-color: inherit;
         border: 1px solid #dee2e6;
-        transition: all 0.3s ease;
+        transition: background-color 0.3s ease;
     }
     .action-dropdown .btn-icon:hover {
         background-color: #e9ecef;
     }
     .action-dropdown .dropdown-item {
         padding: 0.5rem 1rem;
-        font-size: 0.875rem;
+        font-size: 0.9rem;
     }
     .table th {
-        font-weight: 600;
-        color: #495057;
+        font-weight: bold;
+        color: #333;
     }
     .badge {
         font-weight: 500;
-        padding: 0.35em 0.65em;
+        padding: 0.4em 0.8em;
     }
 </style>
 @endpush
 
 @push('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    // Carregar alunos no formulário de presença em massa
-    const turmaSelectMass = document.getElementById('turma_id_mass');
+document.addEventListener('DOMContentLoaded', () => {
+    const turmaSelect = document.getElementById('turma_id_mass');
     const alunosTbody = document.getElementById('alunos-tbody');
     const selectAllCheckbox = document.getElementById('select-all-alunos');
+    const formPresenca = document.getElementById('form-presenca-massa');
+    const errorMessage = document.getElementById('error-message');
 
-    turmaSelectMass.addEventListener('change',
-
-function () {
+    // Event listener for turma selection
+    turmaSelect.addEventListener('change', function() {
         const turmaId = this.value;
         if (turmaId) {
-            fetch('{{ url('/admin/menu/frequencia/alunosporturma') }}/' + turmaId, {
+            console.log('Buscando alunos para turma ID:', turmaId);
+            // Generate the route URL with turma_id
+            const routeUrl = '{{ route("admin.menu.frequencia.alunos-por-turma", ["turma_id" => ":turma_id"]) }}'.replace(':turma_id', turmaId);
+            fetch(routeUrl, {
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest',
@@ -178,15 +184,20 @@ function () {
                 }
             })
             .then(response => {
+                console.log('Resposta do servidor:', response);
                 if (!response.ok) {
-                    throw new Error(`Erro: ${response.status} - ${response.statusText}`);
+                    throw new Error(`Erro: ${response.status} - ${response.statusText || 'Sem mensagem'}`);
                 }
                 return response.json();
             })
             .then(data => {
+                console.log('Dados recebidos:', data);
                 alunosTbody.innerHTML = '';
+                errorMessage.style.display = 'none';
                 if (data.error) {
-                    alunosTbody.innerHTML = `<tr><td colspan="3" class="text-center">${data.error}</td></tr>`;
+                    errorMessage.textContent = data.error;
+                    errorMessage.style.display = 'block';
+                    // alunosTbody.innerHTML = `<tr><td colspan="3" class="text-center">${data.error}</td></tr>`;
                 } else if (data.length === 0) {
                     alunosTbody.innerHTML = '<tr><td colspan="3" class="text-center">Nenhum aluno encontrado</td></tr>';
                 } else {
@@ -208,65 +219,31 @@ function () {
             })
             .catch(error => {
                 console.error('Erro ao carregar alunos:', error);
-                alunosTbody.innerHTML = '<tr><td colspan="3" class="text-center">Erro ao carregar alunos</td></tr>';
+                errorMessage.textContent = 'Erro ao carregar alunos. Tente novamente.';
+                errorMessage.style.display = 'block';
+                // alunosTbody.innerHTML = '<tr><td colspan="3" class="text-center">Erro ao carregar alunos</td></tr>';
             });
         } else {
             alunosTbody.innerHTML = '<tr><td colspan="3" class="text-center">Selecione uma turma</td></tr>';
+            errorMessage.style.display = 'none';
         }
     });
 
-    selectAllCheckbox.addEventListener('change', function () {
-        const checkboxes = document.querySelectorAll('#alunos-tbody input[type="checkbox"]');
-        checkboxes.forEach(checkbox => {
+    // Select all checkboxes
+    selectAllCheckbox.addEventListener('change', function() {
+        document.querySelectorAll('#alunos-tbody input[type="checkbox"]').forEach(checkbox => {
             checkbox.checked = this.checked;
         });
     });
 
-    // Carregar alunos no modal de criação de frequência
-    const turmaSelectModal = document.getElementById('turma_id');
-    const alunoSelectModal = document.getElementById('user_id');
-
-    if (turmaSelectModal && alunoSelectModal) {
-        turmaSelectModal.addEventListener('change', function () {
-            const turmaId = this.value;
-            if (turmaId) {
-                fetch('{{ url('/admin/menu/frequencia/alunosporturma') }}/' + turmaId, {
-                    headers: {
-                        'Accept': 'application/json',
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                    }
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`Erro: ${response.status} - ${response.statusText}`);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    alunoSelectModal.innerHTML = '<option value="" disabled selected>Selecione um aluno</option>';
-                    if (data.error) {
-                        alunoSelectModal.innerHTML += `<option value="" disabled>${data.error}</option>`;
-                    } else if (data.length === 0) {
-                        alunoSelectModal.innerHTML += '<option value="" disabled>Nenhum aluno encontrado</option>';
-                    } else {
-                        data.forEach(aluno => {
-                            const option = document.createElement('option');
-                            option.value = aluno.id;
-                            option.textContent = `${aluno.name} ${aluno.sobrenome}`;
-                            alunoSelectModal.appendChild(option);
-                        });
-                    }
-                })
-                .catch(error => {
-                    console.error('Erro ao carregar alunos:', error);
-                    alunoSelectModal.innerHTML = '<option value="" disabled>Erro ao carregar alunos</option>';
-                });
-            } else {
-                alunoSelectModal.innerHTML = '<option value="" disabled>Selecione uma turma primeiro</option>';
-            }
-        });
-    }
+    // Validate form submission
+    formPresenca.addEventListener('submit', function(event) {
+        const checkboxes = document.querySelectorAll('#alunos-tbody input[type="checkbox"]:checked');
+        if (checkboxes.length === 0) {
+            event.preventDefault();
+            alert('Por favor, selecione pelo menos um aluno antes de marcar as presenças.');
+        }
+    });
 });
 </script>
 @endpush

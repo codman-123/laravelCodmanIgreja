@@ -19,7 +19,7 @@ class FrequenciaController extends Controller
     {
         $authUser = Auth::user();
         $isSecretario = $authUser->nivel_acesso_id == 2;
-        $query = Frequencia::query()->with(['user', 'turma', 'sede']);
+        $query = Frequencia::query()->with(['aluno', 'turma', 'sede']);
 
         // Filtrar frequências por sede_id para secretários
         if ($isSecretario) {
@@ -420,10 +420,8 @@ class FrequenciaController extends Controller
                 return response()->json(['error' => 'A turma selecionada não pertence à sua sede.'], 403);
             }
 
-            $alunos = User::whereHas('nivel_acesso', function ($query) {
-                $query->where('nome', 'aluno');
-            })
-                ->whereHas('matricula', function ($query) use ($turma_id) {
+            $alunos = User::where('nivel_acesso_id', 4)
+                ->whereHas('matriculas', function ($query) use ($turma_id) {
                     $query->where('turma_id', $turma_id)->where('status', 'ativo');
                 })
                 ->where('status', 'ativo');
@@ -469,7 +467,7 @@ class FrequenciaController extends Controller
                 'data' => 'required|date|in:' . now()->format('Y-m-d'),
                 'hora_entrada' => 'required|date_format:H:i',
                 'hora_saida' => 'required|date_format:H:i',
-                'alunos' => 'required|array',
+                'alunos' => 'required|array|min:1',
                 'alunos.*.selected' => 'nullable|boolean',
                 'alunos.*.status' => 'required|string|in:Presente,Ausente',
             ];
@@ -509,6 +507,16 @@ class FrequenciaController extends Controller
 
             // Verificar se os alunos selecionados estão matriculados na turma e pertencem à sede correta
             $alunoIds = array_keys($request->alunos);
+            if (empty($alunoIds)) {
+                Log::warning('Nenhum aluno selecionado para marcar presenças:', [
+                    'turma_id' => $validated['turma_id'],
+                    'sede_id' => $validated['sede_id']
+                ]);
+                return Redirect::back()
+                    ->withErrors(['alunos' => 'Selecione pelo menos um aluno para marcar a presença.'])
+                    ->withInput();
+            }
+
             $matriculasValidas = Matricula::where('turma_id', $validated['turma_id'])
                 ->whereIn('user_id', $alunoIds)
                 ->where('status', 'ativo')
@@ -549,6 +557,16 @@ class FrequenciaController extends Controller
                     ]);
                     $frequenciasCriadas++;
                 }
+            }
+
+            if ($frequenciasCriadas === 0) {
+                Log::warning('Nenhuma frequência criada: nenhum aluno válido selecionado.', [
+                    'turma_id' => $validated['turma_id'],
+                    'sede_id' => $validated['sede_id']
+                ]);
+                return Redirect::back()
+                    ->withErrors(['alunos' => 'Nenhuma frequência foi criada. Verifique se os alunos selecionados estão matriculados na turma.'])
+                    ->withInput();
             }
 
             Log::info('Múltiplas frequências criadas com sucesso:', ['count' => $frequenciasCriadas]);
