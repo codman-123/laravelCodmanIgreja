@@ -133,6 +133,14 @@
                                 <a href="#"><i class="fas fa-child"></i> Nível De Acesso</a>
                             </li>
                         </ul>
+                    @else
+                        <ul class="collapse list-unstyled" id="ministeriosSubmenu">
+                            <li>
+                                <a href="{{ route('admin.menu.usuario.meus-alunos') }}">
+                                    <i class="fas fa-users"></i> <span>Meus Alunos</span>
+                                </a>
+                            </li>
+                        </ul>
                     @endcannot
                 </li>
 

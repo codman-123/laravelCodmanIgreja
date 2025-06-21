@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Turma;
+use App\Models\User;
 
 
 Route::get('/', function () {
@@ -70,6 +73,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::post('/', [App\Http\Controllers\Admin\UserController::class, 'store'])->name('store');
                 Route::get('/professores', [App\Http\Controllers\Admin\UserController::class, 'professores'])->name('professores');
                 Route::get('/alunos', [App\Http\Controllers\Admin\UserController::class, 'alunos'])->name('alunos');
+                Route::get('/meus-alunos', [App\Http\Controllers\Admin\UserController::class, 'meusAlunos'])->name('meus-alunos');
                 Route::get('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'show'])->name('show');
                 Route::get('/{usuario}/edit', [App\Http\Controllers\Admin\UserController::class, 'edit'])->name('edit');
                 Route::put('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'update'])->name('update');

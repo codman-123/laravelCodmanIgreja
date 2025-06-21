@@ -20,6 +20,7 @@ class FrequenciaController extends Controller
     {
         $authUser = Auth::user();
         $isSecretario = $authUser->nivel_acesso_id == 2;
+        $isProfessor = $authUser->nivel_acesso_id == 3;
         $query = Frequencia::query()->with(['aluno', 'turma', 'sede']);
 
         // Filtrar frequências por sede_id para secretários
@@ -41,18 +42,27 @@ class FrequenciaController extends Controller
 
         $frequencias = $query->get();
         $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
-        $turmas = Turma::where('status', 'ativo');
+        
+        // Professores só podem ver suas próprias turmas
+        if ($isProfessor) {
+            $turmas = Turma::where('user_id', $authUser->id)->where('status', 'ativo')->get();
+        } else {
+            $turmas = Turma::where('status', 'ativo');
+            if ($isSecretario) {
+                $turmas->where('sede_id', $authUser->sede_id);
+            }
+            $turmas = $turmas->get();
+        }
+        
         $alunos = User::whereHas('nivel_acesso', function ($query) {
             $query->where('nome', 'aluno');
         })->where('status', 'ativo');
 
-        // Filtrar turmas e alunos por sede_id para secretários
+        // Filtrar alunos por sede_id para secretários
         if ($isSecretario) {
-            $turmas->where('sede_id', $authUser->sede_id);
             $alunos->where('sede_id', $authUser->sede_id);
         }
 
-        $turmas = $turmas->get();
         $alunos = $alunos->get();
 
         return view('admin.menu.frequencia.frequencia', compact('frequencias', 'turmas', 'sedes', 'alunos'));
@@ -121,6 +131,7 @@ class FrequenciaController extends Controller
 
             $authUser = Auth::user();
             $isSecretario = $authUser->nivel_acesso_id == 2;
+            $isProfessor = $authUser->nivel_acesso_id == 3;
             $authSedeId = $authUser->sede_id;
 
             if ($isSecretario && !$authSedeId) {
@@ -140,6 +151,16 @@ class FrequenciaController extends Controller
                 'alunos.*.selected' => 'nullable|boolean',
                 'alunos.*.status' => 'required|string|in:Presente,Ausente',
             ];
+
+            // Professores só podem marcar presença para suas próprias turmas
+            if ($isProfessor) {
+                $turma = Turma::where('id', $request->turma_id)
+                    ->where('user_id', $authUser->id)
+                    ->first();
+                if (!$turma) {
+                    return Redirect::back()->withErrors(['turma_id' => 'Você só pode marcar presença para turmas em que está vinculado.']);
+                }
+            }
 
             // Validar se o secretário está criando frequências para sua própria sede
             if ($isSecretario) {
