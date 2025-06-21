@@ -2,7 +2,14 @@
 
 import 'bootstrap';
 import * as bootstrap from 'bootstrap';
+import 'datatables.net-bs5';
+import 'bootstrap/dist/js/bootstrap.bundle.min';
 window.bootstrap = bootstrap;
+
+import $ from 'jquery';
+window.jQuery = window.$ = $;
+import 'bootstrap/dist/js/bootstrap.bundle.min';
+import 'datatables.net-bs5';
 
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import Chart from 'chart.js/auto';
