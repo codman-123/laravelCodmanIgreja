@@ -7,9 +7,10 @@ Route::get('/', function () {
     return view('users.paginaPricipal.inicio');
 })->name('home');
 
-    Route::get('/login', [App\Http\Controllers\Auth\AuthController::class, 'login'])->name('login');
 Route::prefix('auth')->name('auth.')->group(function () {
     Route::post('/auth', [App\Http\Controllers\Auth\AuthController::class, 'auth'])->name('auth');
+    
+    Route::get('/login', [App\Http\Controllers\Auth\AuthController::class, 'login'])->name('login');
     Route::get('/logout', [App\Http\Controllers\Auth\AuthController::class, 'logout'])->name('logout');
 });
 
