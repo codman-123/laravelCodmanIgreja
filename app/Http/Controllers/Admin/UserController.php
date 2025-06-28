@@ -7,6 +7,7 @@ use App\Models\Municipio;
 use App\Models\User;
 use App\Models\Sede;
 use App\Models\NivelAcesso;
+use App\Models\Turma;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Hash;
@@ -15,17 +16,19 @@ use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
+
     public function index(Request $request)
     {
         $authUser = Auth::user();
         $isSecretario = $authUser->nivel_acesso_id == 2;
+        $query = User::query()->where('nivel_acesso_id', 3);
         $query = User::query();
 
         // Filter users by sede_id for secretários
         if ($isSecretario) {
             if (!$authUser->sede_id) {
                 Log::warning('Secretário sem sede_id atribuído tentou visualizar usuários:', [
-                    'user_id' => $authUser->id
+                 'user_id' => $authUser->id
                 ]);
                 return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
             }
@@ -33,6 +36,7 @@ class UserController extends Controller
             Log::info('Filtrando usuários para secretário:', [
                 'user_id' => $authUser->id,
                 'sede_id' => $authUser->sede_id
+
             ]);
         }
 
@@ -109,9 +113,9 @@ class UserController extends Controller
                         $dataNascimento = \Carbon\Carbon::parse($value);
                         $idade = $dataNascimento->age;
                         $nivelAcesso = $request->input('nivel_acesso_id');
-                        
+
                         $niveisMaioresIdade = [1, 2, 3];
-                        
+
                         if (in_array($nivelAcesso, $niveisMaioresIdade)) {
                             if ($idade < 18) {
                                 $fail('Professores, secretários e administradores devem ter pelo menos 18 anos de idade.');
@@ -184,7 +188,7 @@ class UserController extends Controller
             }
 
             if (!$user) {
-                throw new \Exception('Falha ao criar usuário - retorno nulo');
+                throw new \Exception('Falha ao criar usuário');
             }
 
             return Redirect::route('admin.menu.usuario.index')
@@ -228,9 +232,9 @@ class UserController extends Controller
                             $dataNascimento = \Carbon\Carbon::parse($value);
                             $idade = $dataNascimento->age;
                             $nivelAcesso = $request->input('nivel_acesso_id', $usuario->nivel_acesso_id);
-                            
+
                             $niveisMaioresIdade = [1, 2, 3];
-                            
+
                             if (in_array($nivelAcesso, $niveisMaioresIdade)) {
                                 if ($idade < 18) {
                                     $fail('Professores, secretários e administradores devem ter pelo menos 18 anos de idade.');
@@ -303,5 +307,188 @@ class UserController extends Controller
         return response()->json([
             'provincia' => $municipio->provincia ? $municipio->provincia->nome : 'N/A'
         ]);
+    }
+
+    public function professores(Request $request)
+    {
+        $authUser = Auth::user();
+        $isSecretario = $authUser->nivel_acesso_id == 2;
+        $query = User::query()->where('nivel_acesso_id', 3);
+
+        // Filtrar por sede se for secretário
+        if ($isSecretario) {
+            if (!$authUser->sede_id) {
+                Log::warning('Secretário sem sede_id atribuído tentou visualizar professores:', [
+                 'user_id' => $authUser->id
+                ]);
+                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+            }
+            $query->where('sede_id', $authUser->sede_id);
+            Log::info('Filtrando professores para secretário:', [
+                'user_id' => $authUser->id,
+                'sede_id' => $authUser->sede_id
+            ]);
+        }
+
+        // Filtros de busca
+        if ($search = $request->input('search')) {
+            $searchType = $request->input('searchType', 'name');
+
+            if ($searchType === 'id') {
+                $query->where('id', $search);
+            } elseif ($searchType === 'name') {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhere('sobrenome', 'like', "%{$search}%");
+                });
+            } elseif ($searchType === 'email') {
+                $query->where('email', 'like', "%{$search}%");
+            }
+        }
+
+        $professores = $query->get();
+        Log::info('Professores recuperados:', ['count' => $professores->count(), 'user_ids' => $professores->pluck('id')->toArray()]);
+
+        $niveisAcesso = NivelAcesso::all();
+        $sedes = Sede::all();
+        return view('admin.menu.usuario.professor', compact('professores', 'niveisAcesso', 'sedes'));
+    }
+
+    public function alunos(Request $request)
+    {
+        $authUser = Auth::user();
+        $isSecretario = $authUser->nivel_acesso_id == 2;
+        $isProfessor = $authUser->nivel_acesso_id == 3;
+        $query = User::query()->where('nivel_acesso_id', 4);
+
+        // Filtrar por sede se for secretário
+        if ($isSecretario) {
+            if (!$authUser->sede_id) {
+                Log::warning('Secretário sem sede_id atribuído tentou visualizar alunos:', [
+                 'user_id' => $authUser->id
+                ]);
+                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+            }
+            $query->where('sede_id', $authUser->sede_id);
+            Log::info('Filtrando alunos para secretário:', [
+                'user_id' => $authUser->id,
+                'sede_id' => $authUser->sede_id
+            ]);
+        }
+
+        // Filtrar por turmas e sede se for professor
+        if ($isProfessor) {
+            if (!$authUser->sede_id) {
+                Log::warning('Professor sem sede_id atribuído tentou visualizar alunos:', [
+                 'user_id' => $authUser->id
+                ]);
+                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+            }
+
+            // Buscar turmas do professor
+            $turmasProfessor = Turma::where('user_id', $authUser->id)->pluck('id');
+            
+            if ($turmasProfessor->isEmpty()) {
+                Log::warning('Professor sem turmas atribuídas tentou visualizar alunos:', [
+                 'user_id' => $authUser->id
+                ]);
+                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma turma.']);
+            }
+
+            // Filtrar alunos que estão matriculados nas turmas do professor e na mesma sede
+            $query->where('sede_id', $authUser->sede_id)
+                  ->whereHas('matriculas', function ($q) use ($turmasProfessor) {
+                      $q->whereIn('turma_id', $turmasProfessor)
+                        ->where('status', 'ativo');
+                  });
+
+            Log::info('Filtrando alunos para professor:', [
+                'user_id' => $authUser->id,
+                'sede_id' => $authUser->sede_id,
+                'turmas_ids' => $turmasProfessor->toArray()
+            ]);
+        }
+
+        // Filtros de busca
+        if ($search = $request->input('search')) {
+            $searchType = $request->input('searchType', 'name');
+
+            if ($searchType === 'id') {
+                $query->where('id', $search);
+            } elseif ($searchType === 'name') {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhere('sobrenome', 'like', "%{$search}%");
+                });
+            } elseif ($searchType === 'email') {
+                $query->where('email', 'like', "%{$search}%");
+            }
+        }
+
+        $alunos = $query->paginate(10);
+        Log::info('Alunos recuperados:', ['count' => $alunos->count(), 'user_ids' => $alunos->pluck('id')->toArray()]);
+
+        $sedes = Sede::all();
+        return view('admin.menu.usuario.aluno', compact('alunos', 'sedes'));
+    }
+
+    /**
+     * Método específico para professores visualizarem seus alunos
+     */
+    public function meusAlunos(Request $request)
+    {
+        $authUser = Auth::user();
+        
+        // Verificar se é professor
+        if ($authUser->nivel_acesso_id != 3) {
+            return Redirect::back()->withErrors(['error' => 'Acesso negado. Apenas professores podem acessar esta página.']);
+        }
+
+        if (!$authUser->sede_id) {
+            return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+        }
+
+        // Buscar turmas do professor
+        $turmasProfessor = Turma::where('user_id', $authUser->id)->pluck('id');
+        
+        if ($turmasProfessor->isEmpty()) {
+            return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma turma.']);
+        }
+
+        // Buscar alunos das turmas do professor
+        $query = User::where('nivel_acesso_id', 4)
+                    ->where('sede_id', $authUser->sede_id)
+                    ->whereHas('matriculas', function ($q) use ($turmasProfessor, $request) {
+                        $q->where('status', 'ativo');
+                        if ($request->filled('turma_id')) {
+                            $q->where('turma_id', $request->turma_id);
+                        } else {
+                            $q->whereIn('turma_id', $turmasProfessor);
+                        }
+                    })
+                    ->with(['matriculas.turma', 'municipio.provincia']);
+
+        // Filtros de busca
+        if ($search = $request->input('search')) {
+            $searchType = $request->input('searchType', 'name');
+
+            if ($searchType === 'id') {
+                $query->where('id', $search);
+            } elseif ($searchType === 'name') {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhere('sobrenome', 'like', "%{$search}%");
+                });
+            } elseif ($searchType === 'email') {
+                $query->where('email', 'like', "%{$search}%");
+            }
+        }
+
+        $alunos = $query->paginate(15);
+
+        // Buscar informações das turmas para exibição
+        $turmas = Turma::whereIn('id', $turmasProfessor)->get();
+
+        return view('admin.menu.usuario.meus_alunos', compact('alunos', 'turmas', 'authUser'));
     }
 }

@@ -9,8 +9,6 @@ class Matricula extends Model
     protected $fillable = [
         "status",
         "turma_id",
-        "valor",
-        "turma_id",
         "data_matricula",
         "user_id",
         "sede_id",
@@ -24,7 +22,13 @@ class Matricula extends Model
         return $this->belongsTo(Sede::class);
     }
 
-    public function turma(){
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function turma()
+    {
         return $this->belongsTo(Turma::class);
     }
 }

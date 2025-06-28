@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Turma;
+use App\Models\User;
 
 
 Route::get('/', function () {
@@ -70,13 +73,16 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\UserController::class, 'index'])->name('index');
                 Route::get('/create', [App\Http\Controllers\Admin\UserController::class, 'create'])->name('create');
                 Route::post('/', [App\Http\Controllers\Admin\UserController::class, 'store'])->name('store');
+                Route::get('/professores', [App\Http\Controllers\Admin\UserController::class, 'professores'])->name('professores');
+                Route::get('/alunos', [App\Http\Controllers\Admin\UserController::class, 'alunos'])->name('alunos');
+                Route::get('/meus-alunos', [App\Http\Controllers\Admin\UserController::class, 'meusAlunos'])->name('meus-alunos');
                 Route::get('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'show'])->name('show');
                 Route::get('/{usuario}/edit', [App\Http\Controllers\Admin\UserController::class, 'edit'])->name('edit');
                 Route::put('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'update'])->name('update');
                 Route::delete('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('destroy');
             });
             // Rotas de Turmas
-            Route::prefix('turmas')->name('admin.menu.turma.')->group(function () {
+             Route::prefix('turmas')->name('admin.menu.turma.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\TurmaController::class, 'index'])->name('index');
                 Route::get('/create', [App\Http\Controllers\Admin\TurmaController::class, 'create'])->name('create');
                 Route::post('/', [App\Http\Controllers\Admin\TurmaController::class, 'store'])->name('store');
@@ -86,14 +92,12 @@ Route::middleware(['auth'])->group(function () {
                 Route::delete('/{turma}', [App\Http\Controllers\Admin\TurmaController::class, 'destroy'])->name('destroy');
             });
             // Rotas de Frequencias
+
             Route::prefix('frequencias')->name('admin.menu.frequencia.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\FrequenciaController::class, 'index'])->name('index');
-                Route::get('/create', [App\Http\Controllers\Admin\FrequenciaController::class, 'create'])->name('create');
-                Route::post('/', [App\Http\Controllers\Admin\FrequenciaController::class, 'store'])->name('store');
-                Route::get('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'show'])->name('show');
-                Route::get('/{frequencia}/edit', [App\Http\Controllers\Admin\FrequenciaController::class, 'edit'])->name('edit');
-                Route::put('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'update'])->name('update');
-                Route::delete('/{frequencia}', [App\Http\Controllers\Admin\FrequenciaController::class, 'destroy'])->name('destroy');
+                Route::get('/turma/{turma_id}/alunos', [App\Http\Controllers\Admin\FrequenciaController::class, 'getAlunosPorTurma'])->name('alunos-por-turma');
+                Route::post('/multiple', [App\Http\Controllers\Admin\FrequenciaController::class, 'storeMultiple'])->name('storeMultiple');
+                Route::get('/turma/{turma_id}/relatorio', [App\Http\Controllers\Admin\FrequenciaController::class, 'gerarRelatorioPresenca'])->name('admin.menu.frequencia.relatorio');
             });
 
             // Rotas de Actividades
@@ -129,7 +133,7 @@ Route::middleware(['auth'])->group(function () {
         });
     });
 
-    //Routas para o usuario 
+    //Routas para o usuario
     Route::prefix('usuario')->group(function () {
         Route::prefix('menu')->group(function () {
             Route::prefix('homeUser')->name('homeUser.')->group(function () {

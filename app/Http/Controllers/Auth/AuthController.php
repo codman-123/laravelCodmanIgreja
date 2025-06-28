@@ -13,13 +13,26 @@ class AuthController extends Controller
     public function auth(Request $request)
     {
         $credentials = $request->only('email', 'password');
+
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
-            if($user->nivel_acesso_id != 4){
-                return to_route('admin.menu.index', compact('user'));
+            if ($user->status !== 'ativo') {
+                Auth::logout();
+                return redirect()->route('auth.login')->withErrors(['error' => 'Sua conta está inativa. Fale com o administrador.']);
             }
-            return redirect()->route('painelUser.DashUserInicio');
-        } 
+            view()->share('user', $user);
+            return redirect()->route('admin.menu.index', compact('user'));
+        } else if (Auth::guard('aluno')->attempt($credentials)) {
+            $user = Auth::guard('aluno')->user();
+            if ($user->status !== 'ativo') {
+                Auth::guard('aluno')->logout();
+                return redirect()->route('auth.login')->withErrors(['error' => 'Sua conta está inativa. Fale com o administrador.']);
+            }
+            view()->share('user', $user);
+            return redirect()->route('painelUser.DashUserInicio', compact('user'));
+        } else {
+            return redirect()->route('auth.login')->withErrors(['error' => 'Credenciais inválidas.']);
+        }
     }
 
     public function login()

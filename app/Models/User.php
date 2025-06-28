@@ -30,12 +30,18 @@ class User extends Authenticatable
     {
         return $this->belongsTo(NivelAcesso::class, 'nivel_acesso_id');
     }
-
+    public function matricula()
+    {
+        return $this->hasOne(Matricula::class, 'user_id');
+    }
     public function municipio()
     {
         return $this->belongsTo(Municipio::class, 'municipio_id');
     }
-
+    public function turma()
+    {
+        return $this->hasOneThrough(Turma::class, Matricula::class, 'user_id', 'id', 'id', 'turma_id');
+    }
     public function sede()
     {
         return $this->belongsTo(Sede::class, 'sede_id');
@@ -43,12 +49,21 @@ class User extends Authenticatable
 
     public function turmas()
     {
-        return $this->hasMany(\App\Models\Turma::class);
+        return $this->belongsToMany(Turma::class, 'turma_user', 'user_id', 'turma_id');
     }
 
     public function avaliacoes()
     {
         return $this->hasMany(\App\Models\Avaliacao::class);
+    }
+    public function frequencias()
+    {
+        return $this->hasMany(Frequencia::class);
+    }
+
+    public function matriculas()
+    {
+        return $this->hasMany(Matricula::class, 'user_id');
     }
 
     protected $hidden = [

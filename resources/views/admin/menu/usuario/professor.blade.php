@@ -4,16 +4,7 @@
 
 @section('content')
     <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
-        @include('components.usuario.professor.excluir.excluir')
-        @include('components.usuario.professor.modal_professor', [
-            'niveleis' => $niveleis,
-            'sedes' => $sedes,
-        ])
-        @include('components.usuario.professor.modal_update_professor', [
-            'niveleis' => $niveleis,
-            'sedes' => $sedes,
-            'professor' => null,
-        ])
+
     </div>
 
     <div class="row mb-4">
@@ -31,22 +22,19 @@
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center">
-                <form method="GET" action="{{ route('admin.menu.professor.index') }}" class="d-flex align-items-center">
-                    <input type="text" class="form-control me-2" placeholder="Pesquisar..." id="searchInput"
-                        name="search">
+                <form method="GET" action="{{ route('admin.menu.usuario.index') }}" class="d-flex align-items-center">
+                    <input type="text" class="form-control me-2" placeholder="Pesquisar..." id="searchInput" name="search">
                     <select class="form-select form-select-sm me-2" id="searchType" name="searchType">
                         <option value="id">ID</option>
                         <option value="name">Nome</option>
+                        <option value="email">Email</option>
                     </select>
                     <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="submit">
                         <i class="fas fa-search me-1"></i> Pesquisar
                     </button>
                 </form>
             </div>
-            @include('components.usuario.professor.botao_professor', [
-                'niveleis' => $niveleis,
-                'sedes' => $sedes,
-            ])
+            
         </div>
         <div class="card-body">
             <div class="table-responsive">
@@ -60,77 +48,34 @@
                             <th scope="col">Data de Nascimento</th>
                             <th scope="col">Telefone</th>
                             <th scope="col">Email</th>
-                            <th scope="col">Tipo</th>
                             <th scope="col">Sede</th>
-                            <th scope="col">Nível de Acesso</th>
                             <th scope="col">Status</th>
-                            <th scope="col" class="text-center">Ações</th>
+                            {{-- Remover coluna de ações --}}
+                            {{-- <th scope="col" class="text-center">Ações</th> --}}
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($professores as $professor)
                             <tr data-professor-id="{{ $professor->id }}">
                                 <td>{{ $professor->id }}</td>
-                                <td>{{ $professor->nome }}</td>
+                                <td>{{ $professor->name }}</td>
                                 <td>{{ $professor->sobrenome }}</td>
                                 <td>{{ $professor->bi }}</td>
-                                <td>{{ $professor->data_nascimento }}</td>
+                                <td>{{ $professor->data_nascimento ? \Carbon\Carbon::parse($professor->data_nascimento)->format('d/m/Y') : 'N/A' }}</td>
                                 <td>{{ $professor->telefone }}</td>
                                 <td>{{ $professor->email }}</td>
-                                <td>{{ $professor->tipo }}</td>
                                 <td>{{ $professor->sede->nome ?? 'N/A' }}</td>
-                                <td>{{ $professor->nivelAcesso->nome ?? 'N/A' }}</td>
                                 <td>
-                                    <span class="badge {{ $professor->status ? 'bg-success' : 'bg-danger' }}">
-                                        {{ $professor->status ? 'Ativo' : 'Inativo' }}
+                                    <span class="badge {{ $professor->status == 'ativo' ? 'bg-success' : 'bg-danger' }}">
+                                        {{ $professor->status == 'ativo' ? 'Ativo' : 'Inativo' }}
                                     </span>
                                 </td>
-                                <td class="d-flex justify-content-center align-items-center">
-                                    <div class="dropdown action-dropdown">
-                                        <button class="btn btn-sm btn-icon" type="button"
-                                            id="dropdownMenuButton{{ $professor->id }}" data-bs-toggle="dropdown"
-                                            aria-expanded="false">
-                                            <i class="fas fa-ellipsis-v"></i>
-                                        </button>
-                                        <ul class="dropdown-menu dropdown-menu-end"
-                                            aria-labelledby="dropdownMenuButton{{ $professor->id }}">
-                                            <li>
-                                                <button class="dropdown-item edit-professor" data-bs-toggle="modal"
-                                                    data-bs-target="#modalUpdateProfessor" data-id="{{ $professor->id }}"
-                                                    data-nome="{{ $professor->nome }}"
-                                                    data-sobrenome="{{ $professor->sobrenome }}"
-                                                    data-email="{{ $professor->email }}" data-bi="{{ $professor->bi }}"
-                                                    data-telefone="{{ $professor->telefone }}"
-                                                    data-data_nascimento="{{ $professor->data_nascimento }}"
-                                                    data-tipo="{{ $professor->tipo }}"
-                                                    data-sede_id="{{ $professor->sede_id }}"
-                                                    data-nivel_acesso_id="{{ $professor->nivel_acesso_id }}"
-                                                    data-status="{{ $professor->status }}">
-                                                    <i class="fas fa-edit me-2 text-primary"></i> Editar
-                                                </button>
-                                            </li>
-                                            <li>
-                                                <button class="dropdown-item delete-professor"
-                                                        data-bs-toggle="modal"
-                                                        data-bs-target="#deleteModal"
-                                                        data-id="{{ $professor->id }}"
-                                                        data-nome="{{ $professor->nome }}"
-                                                        data-url="{{ route('admin.menu.professor.destroy', $professor->id) }}">
-                                                    <i class="fas fa-trash-alt me-2 text-danger"></i> Excluir
-                                                </button>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </td>
+
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
-                @if ($professores->hasPages())
-                    <div class="d-flex justify-content-end">
-                        {{ $professores->links('vendor.pagination.bootstrap-5') }}
-                    </div>
-                @endif
+
             </div>
         </div>
     </div>
@@ -196,7 +141,6 @@
                             bi: this.getAttribute('data-bi') || '',
                             telefone: this.getAttribute('data-telefone') || '',
                             data_nascimento: this.getAttribute('data-data_nascimento') || '',
-                            tipo: this.getAttribute('data-tipo') || '',
                             sede_id: this.getAttribute('data-sede_id') || '',
                             nivel_acesso_id: this.getAttribute('data-nivel_acesso_id') || '',
                             status: this.getAttribute('data-status') || ''
@@ -210,7 +154,7 @@
                         }
 
                         // Update form action
-                        const formAction = `{{ route('admin.menu.professor.update', ':id') }}`
+                        const formAction = `{{ route('admin.menu.usuario.update', ':id') }}`
                             .replace(':id', data.id);
                         form.action = formAction;
                         console.log('Update form action set to:', formAction);
@@ -224,15 +168,12 @@
                         form.querySelector('#bi').value = data.bi;
                         form.querySelector('#telefone').value = data.telefone;
                         form.querySelector('#data_nascimento').value = data.data_nascimento;
-                        form.querySelector('#tipo').value = data.tipo;
                         form.querySelector('#sede_id').value = data.sede_id;
                         form.querySelector('#nivel_acesso_id').value = data.nivel_acesso_id;
                         form.querySelector('#status').value = data.status;
                     } catch (error) {
                         console.error('Error in update modal logic:', error);
-                        alert(
-                            'Erro ao carregar dados do professor. Verifique o console para detalhes.'
-                        );
+                        alert('Erro ao carregar dados do professor. Verifique o console para detalhes.');
                     }
                 });
             });
