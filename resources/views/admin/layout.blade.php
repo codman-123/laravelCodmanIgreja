@@ -74,7 +74,7 @@
                 @endcannot
                 <li>
                     <a href="">
-                        <i class="fas fa-file-alt"></i> <span>Documentos</span>
+                        <i class="fas fa-file-alt"></i> <span>Relatórios</span>
                     </a>
                 </li>
 
