@@ -1,26 +1,40 @@
 @extends('admin.layout')
 
-@section('title', 'Dashboard - Avaliações')
+@section('title', 'Dashboard - Submódulos')
 
 @section('content')
 
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
-    @include('components.documento.excluir.excluir')
-    @include('components.documento.modal_documento')
+    @include('components.submodulo.modal_submodulo')
 </div>
 
 <div class="row mb-4">
     <div class="col-12">
-        <h2 class="text-success fw-bold">Documentos</h2>
+        <h2 class="text-success fw-bold">Submódulos</h2>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Documentos</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Documentos</li>
+                <li class="breadcrumb-item"><a href="#">Acadêmico</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Submódulos</li>
             </ol>
         </nav>
     </div>
 </div>
 
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+@if (session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
@@ -31,7 +45,7 @@
             <!-- Seletor de tipo de pesquisa -->
             <select class="form-select form-select-sm me-2" id="searchType">
                 <option value="id">ID</option>
-                <option value="name">Nome</option>
+                <option value="nome">Nome</option>
             </select>
 
             <!-- Botão para pesquisa -->
@@ -41,7 +55,10 @@
             
         </div>
         
-        @include('components.documento.botao_documento')
+        <!-- Botão para adicionar submódulo -->
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addSubmoduloModal">
+            <i class="fas fa-plus-circle me-1"></i> Novo Registro
+        </button>
         
     </div>
     <div class="card-body">
@@ -50,66 +67,47 @@
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
+                        <th scope="col">Nome</th>
                         <th scope="col">Descrição</th>
-                        <th scope="col">Curso</th>
-                        <th scope="col">Foto</th>
-                        <th scope="col">Tipo</th>
+                        <th scope="col">Módulo</th>
+                        <th scope="col">Sede</th>
+                        <th scope="col">Status</th>
                         <th scope="col" class="text-center">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Dados fixos -->
+                    @forelse($submodulos as $submodulo)
                     <tr>
-                        <td>1</td>
-                        <td>Trei</td>
-                        <td>Nao sei</td>
-                        <td>1</td>
-                        <td>Extro</td>
+                        <td>{{ $submodulo->id }}</td>
+                        <td>{{ $submodulo->nome }}</td>
+                        <td>{{ Str::limit($submodulo->descricao, 50) }}</td>
+                        <td>{{ $submodulo->modulo->nome ?? 'N/A' }}</td>
+                        <td>{{ $submodulo->sede->nome ?? 'N/A' }}</td>
+                        <td>{{ $submodulo->status}}</td>
                         
                         <td class="d-flex justify-content-center align-items-center">
                             <div class="dropdown action-dropdown">
-                                <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton{{ $submodulo->id }}" data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="fas fa-ellipsis-v"></i>
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton{{ $submodulo->id }}">
                                     <li>
-                                        <a class="dropdown-item" href="#">
+                                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#editSubmoduloModal{{ $submodulo->id }}">
                                             <i class="fas fa-edit me-2 text-primary"></i> Editar
                                         </a>
                                     </li>
                                     <li>
-                                        @include('components.documento.excluir.botao_excluir')
+                                        @include('components.submodulo.excluir.botao_excluir', ['submodulo' => $submodulo])
                                     </li>
                                 </ul>
                             </div>
                         </td>
                     </tr>
+                    @empty
                     <tr>
-                        <td>2</td>
-                        <td>Trei</td>
-                        <td>Nao sei</td>
-                        <td>1</td>
-                        <td>Extro</td>
-                        
-                        <td class="d-flex justify-content-center align-items-center">
-                            <div class="dropdown action-dropdown">
-                                <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
-                                    <li>
-                                        <a class="dropdown-item" href="#">
-                                            <i class="fas fa-edit me-2 text-primary"></i> Editar
-                                        </a>
-                                    </li>
-                                    <li>
-                                      @include('components.documento.excluir.botao_excluir')
-                                    </li>
-                                </ul>
-                            </div>
-                        </td>
+                        <td colspan="7" class="text-center">Nenhum submódulo encontrado</td>
                     </tr>
-                    <!-- Adicione mais dados fixos conforme necessário -->
+                    @endforelse
                 </tbody>
             </table>
         </div>
@@ -156,4 +154,4 @@
     }
     
 </style>
-@endpush
+@endpush 

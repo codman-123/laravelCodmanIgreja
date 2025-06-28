@@ -22,4 +22,8 @@ class Modulo extends Model
         return $this->belongsTo(Sede::class);
     }
     
+    public function submodulos()
+    {
+        return $this->hasMany(SubModulo::class);
+    }
 }

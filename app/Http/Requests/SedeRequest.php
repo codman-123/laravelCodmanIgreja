@@ -33,7 +33,7 @@ class SedeRequest extends FormRequest
             "data_fundacao"=> "bail|required|date",
             "capacidade_de_alunos" => "bail|required",
             "provincia_id" => "bail|required",
-            "tipo" => "bail|required",
+            "tipo_de_sede" => "bail|required",
             "status" => "bail|required",
         ];
     }

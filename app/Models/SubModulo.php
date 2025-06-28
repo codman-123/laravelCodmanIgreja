@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class SubModulo extends Model
 {
-    protected $table = 'submodulos';
+    
 
     protected $fillable = [
         "nome",
@@ -15,6 +15,7 @@ class SubModulo extends Model
         "descricao",
         "sede_id",
     ];
+    protected $table = 'submodulos';
 
     public function modulo(){
         return $this->belongsTo(Modulo::class);

@@ -7,6 +7,24 @@
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
     @include('components.actividades.excluir.excluir')
     @include('components.actividades.modal_actividades')
+
+<!--  Modal de Visualização -->
+<div class="modal fade" id="modaldeVisualizacao" tabindex="-1" aria-labelledby="deleteModalLabel2" aria-hidden="true">
+    <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteModalLabel2">Descrição</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modal_descricao"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="row mb-4">
@@ -29,6 +47,7 @@
 
     </div>
     <div class="card-body">
+        
         <div class="table-responsive">
             <table class="table table-hover" id="myActividadeTable">
                 <thead>
@@ -38,6 +57,9 @@
                         <th scope="col">Descrição</th>
                         <th scope="col">Data Inicio</th>
                         <th scope="col">Data Término</th>
+                        
+                        <th scope="col">Horário de Inicio</th>
+                        <th scope="col">Horário de Término</th>
                         <th scope="col">Local</th>
                         <th scope="col">Sede</th>
                         <th scope="col">Status</th>
@@ -50,12 +72,16 @@
                     <tr>
                         <td>{{ $actividade->id}}</td>
                         <td>{{ $actividade->nome}}</td>
-                        <td>{{ $actividade->descricao}}</td>
+                        <td>
+                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" onclick="visualizarDescricao('modal_descricao','{{ $actividade->descricao}}')"  data-bs-target="#modaldeVisualizacao"> Ver Descrição </button>
+                        </td>
                         <td>{{ $actividade->data_inicio}}</td>
                         <td>{{ $actividade->data_fim}}</td>
+                        <td>{{ $actividade->horario_inicio}}</td>
+                        <td>{{ $actividade->horario_fim}}</td>
                         <td>{{ $actividade->local}}</td>
                         <td>{{ $actividade->sede->nome}}</td>
-                        <td>{{ $actividade->status ? "Activa" : "Inactiva"}}</td>
+                        <td>{{ $actividade->status  ? "Ativo" : "Inativo"}}</td>
                         <td class="d-flex justify-content-center align-items-center">
                             <div class="dropdown action-dropdown">
                                 <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
@@ -111,7 +137,7 @@
        Swal.fire({
            icon: 'error',
            title: 'Erro de Validação',
-           text: 'Verifique os Dados e Tente Novamente'
+           text: 'Verifique os Dados e Tente Novamente {{ $errors->all() }}'
        });
    </script>
 @endif

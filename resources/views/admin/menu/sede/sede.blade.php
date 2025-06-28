@@ -46,8 +46,7 @@
                             <th scope="col">Data_Fundação</th>
                             <th scope="col">Capacidade de Alunos</th>
                             <th scope="col">Província</th>
-                            <th scope="col">Tipo</th>
-                            <th scope="col">Status</th>
+                            <th scope="col">Tipo de Sede</th>
                             <th scope="col" class="text-center">Ações</th>
                         </tr>
                     </thead>
@@ -64,11 +63,9 @@
                             <td>{{$sede->provincia->nome}}</td>
 
                             <td>
-                                <span class="badge bg-success">{{$sede->tipo}}</span>
+                                <span class="badge bg-success">{{$sede->tipo_de_sede}}</span>
                             </td>
-                            <td>
-                                {{$sede->status ? "Activa" : "Inactiva"}}
-                            </td>
+                          
                             <td class="d-flex justify-content-center align-items-center">
                                 <div class="dropdown action-dropdown">
                                     <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">

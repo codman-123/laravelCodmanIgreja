@@ -54,10 +54,19 @@
                     @enderror
                 </div>
                 <div class="col-md-4 mb-3">
-                    <label for="sede_id_mass" class="form-label">Sede</label>
-                    @if (auth()->user()->nivel_acesso_id != 2)
+                    @php $user = auth()->user(); @endphp
+                    @if($user->nivel_acesso_id == 3)
+                        <label for="data_aula_mass" class="form-label">Dia da Aula</label>
+                        <input type="date" class="form-control" id="data_aula_mass" name="data" value="{{ date('Y-m-d') }}" required>
+                        <input type="hidden" name="sede_id" value="{{ $user->sede_id }}">
+                    @elseif($user->nivel_acesso_id == 2)
+                        <label for="data_aula_mass" class="form-label">Dia da Aula</label>
+                        <input type="date" class="form-control" id="data_aula_mass" name="data" value="{{ date('Y-m-d') }}" required>
+                        <input type="hidden" name="sede_id" value="{{ $user->sede_id }}">
+                    @else
+                        <label for="sede_id_mass" class="form-label">Sede</label>
                         <select class="form-select" id="sede_id_mass" name="sede_id" required>
-                            <option value="" disabled selected>Selecione...</option>
+                            <option value="" disabled selected>Selecione uma sede</option>
                             @foreach ($sedes as $sede)
                                 <option value="{{ $sede->id }}">{{ $sede->nome }}</option>
                             @endforeach
@@ -65,11 +74,9 @@
                         @error('sede_id')
                             <div class="text-danger">{{ $message }}</div>
                         @enderror
-                    @else
-                        <input type="text" class="form-control" value="{{ auth()->user()->sede->nome ?? 'N/A' }}" readonly>
-                        <input type="hidden" name="sede_id" value="{{ auth()->user()->sede_id }}">
                     @endif
                 </div>
+                @if($user->nivel_acesso_id != 3 && $user->nivel_acesso_id != 2)
                 <div class="col-md-4 mb-3">
                     <label for="data_mass" class="form-label">Dia de aula</label>
                     <input type="date" class="form-control" id="data_mass" name="data" value="{{ date('Y-m-d') }}" min="{{ date('Y-m-d') }}" max="{{ date('Y-m-d') }}" readonly required>
@@ -77,6 +84,7 @@
                         <div class="text-danger">{{ $message }}</div>
                     @enderror
                 </div>
+                @endif
             </div>
             <div class="row">
                 <div class="col-md-4 mb-3">

@@ -7,7 +7,6 @@ use App\Http\Requests\SedeRequest;
 use App\Http\Requests\SedeUpdateRequest;
 use App\Models\Provincia;
 use App\Models\Sede;
-use App\Models\Status;
 use Illuminate\Http\Request;
 
 class SedeController extends Controller
@@ -19,8 +18,8 @@ class SedeController extends Controller
     {
         $sedes = Sede::all();
         $provincias = Provincia::all();
-        $status = Status::all();
-        return view('admin.menu.sede.sede',compact('sedes','provincias','status'));
+
+        return view('admin.menu.sede.sede',compact('sedes','provincias'));
     }
 
     /**

@@ -1,14 +1,19 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Turma;
+use App\Models\User;
 
 
 Route::get('/', function () {
     return view('users.paginaPricipal.inicio');
 })->name('home');
+
 Route::prefix('auth')->name('auth.')->group(function () {
-    Route::get('/login', [App\Http\Controllers\Auth\AuthController::class, 'login'])->name('login');
     Route::post('/auth', [App\Http\Controllers\Auth\AuthController::class, 'auth'])->name('auth');
+    
+    Route::get('/login', [App\Http\Controllers\Auth\AuthController::class, 'login'])->name('login');
     Route::get('/logout', [App\Http\Controllers\Auth\AuthController::class, 'logout'])->name('logout');
 });
 
@@ -71,6 +76,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::post('/', [App\Http\Controllers\Admin\UserController::class, 'store'])->name('store');
                 Route::get('/professores', [App\Http\Controllers\Admin\UserController::class, 'professores'])->name('professores');
                 Route::get('/alunos', [App\Http\Controllers\Admin\UserController::class, 'alunos'])->name('alunos');
+                Route::get('/meus-alunos', [App\Http\Controllers\Admin\UserController::class, 'meusAlunos'])->name('meus-alunos');
                 Route::get('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'show'])->name('show');
                 Route::get('/{usuario}/edit', [App\Http\Controllers\Admin\UserController::class, 'edit'])->name('edit');
                 Route::put('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'update'])->name('update');
@@ -114,6 +120,30 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/{curso}/edit', [App\Http\Controllers\Auth\CursoController::class, 'edit'])->name('edit');
                 Route::put('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'update'])->name('update');
                 Route::delete('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'destroy'])->name('destroy');
+            });
+            Route::prefix('submodulo')->name('admin.menu.submodulo.')->group(function () {
+                Route::get('/', [App\Http\Controllers\Admin\SubmoduloController::class, 'index'])->name('index');
+                Route::get('/create', [App\Http\Controllers\Admin\SubmoduloController::class, 'create'])->name('create');
+                Route::post('/', [App\Http\Controllers\Admin\SubmoduloController::class, 'store'])->name('store');
+                Route::get('/{submodulo}', [App\Http\Controllers\Admin\SubmoduloController::class, 'show'])->name('show');
+                Route::get('/{submodulo}/edit', [App\Http\Controllers\Admin\SubmoduloController::class, 'edit'])->name('edit');
+                Route::put('/{submodulo}', [App\Http\Controllers\Admin\SubmoduloController::class, 'update'])->name('update');
+                Route::delete('/{submodulo}', [App\Http\Controllers\Admin\SubmoduloController::class, 'destroy'])->name('destroy');
+            });
+
+            // Rotas de Matrículas
+            Route::prefix('matricula')->name('admin.menu.matricula.')->group(function () {
+                Route::get('/', [App\Http\Controllers\Admin\MatriculoController::class, 'index'])->name('index');
+                Route::get('/lote', [App\Http\Controllers\Admin\MatriculoController::class, 'matriculaLote'])->name('lote');
+                Route::post('/', [App\Http\Controllers\Admin\MatriculoController::class, 'store'])->name('store');
+                Route::put('/{matricula}', [App\Http\Controllers\Admin\MatriculoController::class, 'update'])->name('update');
+                Route::delete('/{matricula}', [App\Http\Controllers\Admin\MatriculoController::class, 'destroy'])->name('destroy');
+                
+                // Rotas AJAX
+                Route::get('/usuarios-nao-matriculados', [App\Http\Controllers\Admin\MatriculoController::class, 'getUsuariosNaoMatriculados'])->name('usuarios-nao-matriculados');
+                Route::get('/verificar-capacidade-turma', [App\Http\Controllers\Admin\MatriculoController::class, 'verificarCapacidadeTurma'])->name('verificar-capacidade-turma');
+                Route::get('/turmas-por-categoria', [App\Http\Controllers\Admin\MatriculoController::class, 'getTurmasPorCategoria'])->name('turmas-por-categoria');
+                Route::post('/matricular-em-lote', [App\Http\Controllers\Admin\MatriculoController::class, 'matricularEmLote'])->name('matricular-em-lote');
             });
         });
     });
