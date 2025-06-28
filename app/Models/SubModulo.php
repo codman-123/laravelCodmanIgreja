@@ -15,6 +15,7 @@ class SubModulo extends Model
         "descricao",
         "sede_id",
     ];
+    protected $table = 'submodulos';
 
     public function modulo(){
         return $this->belongsTo(Modulo::class);
