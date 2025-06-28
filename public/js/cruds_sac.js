@@ -99,6 +99,9 @@ function onDeleteCurso(button){
     const input = button.querySelector(".itemValueCurso");
     formDelete.querySelector("#itemCurso").innerText = input.value;
 }
+
+
+
 async function onUpdateCurso(button){
     let texto = button.value;
     const form = document.querySelector("#formCurso");
@@ -124,6 +127,50 @@ async function onUpdateCurso(button){
     });
     form.querySelectorAll(".sedeOptions").forEach( (e) => {
         if(e.value == dados["curso"].sede_id){
+            e.selected = true;
+        }
+    });
+
+}
+
+
+// modulos
+function onDeleteModulo(button){
+    const formDelete = document.querySelector("#formDeleteModulo");
+    formDelete.action = button.value;
+    const input = button.querySelector(".itemValueModulo");
+    formDelete.querySelector("#itemModulo").innerText = input.value;
+}
+
+
+async function onUpdateModulo(button,nome,descricao,status,sede_id,curso_id){
+    let texto = button.value;
+    const form = document.querySelector("#formModulo");
+    const url = texto.replace("/edit","");
+    let dados = await buscarInformacoes(button.value);
+    console.log(dados);
+    const method = document.createElement("input");
+    method.setAttribute("type","hidden");
+    method.setAttribute("name","_method");
+    method.setAttribute("value","put");
+    form.appendChild(method);
+ 
+    form.action = url;
+    form.querySelector("#nome").value = nome;
+    form.querySelector("#descricao").value = descricao
+    form.querySelectorAll(".statusOptions").forEach( (e) => {
+        if(e.value == status){
+            e.selected = true;
+        }
+    });
+    form.querySelectorAll(".sedeOptions").forEach( (e) => {
+        if(e.value == sede_id){
+            e.selected = true;
+        }
+    });
+    
+    form.querySelectorAll(".cursoOptions").forEach( (e) => {
+        if(e.value == curso_id){
             e.selected = true;
         }
     });

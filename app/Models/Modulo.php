@@ -10,12 +10,12 @@ class Modulo extends Model
         "nome",
         "status",
         "curso_id",
-        "descriacao",
+        "descricao",
         "sede_id",
     ];
 
-    public function cursos(){
-        return $this->hasOne(Curso::class);
+    public function curso(){
+        return $this->belongsTo(Curso::class);
     }
 
     public function sede(){

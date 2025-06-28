@@ -116,6 +116,16 @@ Route::middleware(['auth'])->group(function () {
                 Route::put('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'update'])->name('update');
                 Route::delete('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'destroy'])->name('destroy');
             });
+               // Rotas de Cursos
+            Route::prefix('academico/modulos')->name('admin.menu.modulo.')->group(function () {
+                Route::get('/', [App\Http\Controllers\Auth\ModuloController::class, 'index'])->name('index');
+                Route::get('/create', [App\Http\Controllers\Auth\ModuloController::class, 'create'])->name('create');
+                Route::post('/', [App\Http\Controllers\Auth\ModuloController::class, 'store'])->name('store');
+                Route::get('/{modulo}', [App\Http\Controllers\Auth\ModuloController::class, 'show'])->name('show');
+                Route::get('/{modulo}/edit', [App\Http\Controllers\Auth\ModuloController::class, 'edit'])->name('edit');
+                Route::put('/{modulo}', [App\Http\Controllers\Auth\ModuloController::class, 'update'])->name('update');
+                Route::delete('/{modulo}', [App\Http\Controllers\Auth\ModuloController::class, 'destroy'])->name('destroy');
+            });
         });
     });
 

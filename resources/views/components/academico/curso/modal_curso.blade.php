@@ -32,7 +32,7 @@
                 <p class="erro">{{ $message}}</p>
                 @enderror
                 <label for="horarioCurso" class="form-label">Horário</label>
-                <input type="time" class="form-control" id="horario_inicio" name="horario_inicio" required>
+                <input type="time" min="07:00" max="18:00" class="form-control" id="horario_inicio" name="horario_inicio" required>
               </div>
 
               <div class="col-md-4 mb-3">
@@ -41,7 +41,7 @@
                 <p class="erro">{{ $message}}</p>
                 @enderror
                 <label for="horarioCurso" class="form-label">Horário</label>
-                <input type="time" class="form-control" id="horario_fim" name="horario_fim" required>
+                <input type="time" min="07:00" max="18:00" class="form-control" id="horario_fim" name="horario_fim" required>
               </div>
               <div class="col-md-4 mb-3">
                 <label for="duracaoCurso" class="form-label">Duração (meses)</label>

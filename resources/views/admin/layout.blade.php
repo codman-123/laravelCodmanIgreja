@@ -55,6 +55,9 @@
                             <li>
                                 <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
                             </li>
+                             <li>
+                                <a href="{{ route('admin.menu.modulo.index')}}"><i class="fas fa-clipboard-list"></i>Módulos</a>
+                            </li>
                         @endcannot
                     </ul>
                 </li>
@@ -246,7 +249,7 @@
                             <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
                                 id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <img src="" alt="Admin" class="rounded-circle me-2" width="40">
-                                <span>Pastor João</span>
+                                <span>{{ auth()->user()->name}}</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
                                 <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu

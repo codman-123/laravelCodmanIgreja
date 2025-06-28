@@ -57,7 +57,6 @@
                     <tr>
                         <th scope="col">ID</th>
                         <th scope="col">Nome</th>
-                        <th scope="col">Descrição</th>
                         <th scope="col">Horário de Inicio</th>
                         <th scope="col">Horário de Fim</th>
                         <th scope="col">Status</th>
@@ -71,10 +70,7 @@
                     <tr>
                         <td>{{ $curso->id}}</td>
                         <td>{{ $curso->nome}}</td>
-                         <td>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" onclick="visualizarDescricao('descricao_curso','{{ $curso->descricao}}')"  data-bs-target="#modalDescricaoCursos">Ver Descrição</button>
-                        </td>
-                       
+                        
                         <td>{{ $curso->horario_inicio}}</td>
                         <td>{{ $curso->horario_fim}}</td>
 
@@ -94,6 +90,9 @@
                                         <button onclick="onUpdateCurso(this)" value="{{ route('admin.menu.curso.edit',[$curso->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalCurso">
                                             <i class="fas fa-edit me-2 text-primary"></i> Editar
                                         </button>
+                                    </li>
+                                    <li>
+                                        <button  class="dropdown-item" type="button" data-bs-toggle="modal" onclick="visualizarDescricao('descricao_curso','{{ $curso->descricao}}')"  data-bs-target="#modalDescricaoCursos">Descrição</button>
                                     </li>
                                     <li>
                                         @include('components.academico.curso.excluir.botao_excluir',[ "url" => route('admin.menu.curso.destroy',[$curso->id]), "item" => $curso->nome])
