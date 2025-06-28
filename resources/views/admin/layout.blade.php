@@ -19,9 +19,8 @@
     <div class="wrapper">
         <!-- Sidebar -->
         <nav id="sidebar" class="active">
-            <div class="sidebar-header">
-                <h3>Igreja Graça</h3>
-                <div class="logo-small">IG</div>
+            <div class="sidebar-header text-center">
+                <img src="{{ asset('img/igreja.jpg') }}" alt="Logo Igreja" class="sidebar-logo" width="100">
             </div>
 
             <ul class="list-unstyled components">
