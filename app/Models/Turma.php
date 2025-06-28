@@ -33,7 +33,7 @@ class Turma extends Model
 
 public function submodulo()
 {
-    return $this->belongsTo(Submodulo::class);
+    return $this->belongsTo(SubModulo::class);
 }
 
 public function sede()

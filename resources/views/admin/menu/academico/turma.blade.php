@@ -136,14 +136,14 @@
                             @enderror
                         </div>
                         <div class="col-md-4 mb-3">
-                            <label for="professor_id" class="form-label">Professor</label>
-                            <select class="form-select" id="professor_id" name="professor_id" required>
-                                <option value="" disabled {{ old('professor_id') ? '' : 'selected' }}>Selecione um professor</option>
+                            <label for="user_id" class="form-label">Professor</label>
+                            <select class="form-select" id="user_id" name="user_id" required>
+                                <option value="" disabled {{ old('user_id') ? '' : 'selected' }}>Selecione um professor</option>
                                 @foreach ($professores as $professor)
-                                    <option value="{{ $professor->id }}" {{ old('professor_id') == $professor->id ? 'selected' : '' }}>{{ $professor->name }} {{ $professor->sobrenome }}</option>
+                                    <option value="{{ $professor->id }}" {{ old('user_id') == $professor->id ? 'selected' : '' }}>{{ $professor->name }} {{ $professor->sobrenome }}</option>
                                 @endforeach
                             </select>
-                            @error('professor_id')
+                            @error('user_id')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>

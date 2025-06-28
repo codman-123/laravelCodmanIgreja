@@ -53,7 +53,7 @@
                                 <a href="{{ route('admin.menu.turma.index') }}"><i class="fas fa-users"></i> Turmas</a>
                             </li>
                             <li>
-                                <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
+                                <a href="{{ route('admin.menu.matricula.index') }}"><i class="fas fa-user-graduate"></i> Matrículas</a>
                             </li>
                         @endcannot
                     </ul>
@@ -74,9 +74,7 @@
                     </li>
                 @endcannot
                 <li>
-                    <a href="">
-                        <i class="fas fa-file-alt"></i> <span>Documentos</span>
-                    </a>
+                    <a href="{{ route('admin.menu.submodulo.index') }}"><i class="fas fa-users"></i> Submodulo</a>
                 </li>
 
                 <li>

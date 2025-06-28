@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 use Mpdf\Mpdf;
 
+
 class FrequenciaController extends Controller
 {
     public function index(Request $request)
