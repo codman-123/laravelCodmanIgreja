@@ -8,6 +8,26 @@
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
     @include('components.academico.curso.excluir.excluir')
     @include('components.academico.curso.modal_curso')
+
+</div>
+<!--  Modal de Visualização -->  
+    <div class="modal fade" id="modalDescricaoCursos" tabindex="-1" aria-labelledby="deleteModalLabel2" aria-hidden="true">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel2">Descrição</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="descricao_curso"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+        </form>
+    </div>
 </div>
 
 <div class="row mb-4">
@@ -51,12 +71,15 @@
                     <tr>
                         <td>{{ $curso->id}}</td>
                         <td>{{ $curso->nome}}</td>
-                        <td>{{ $curso->descricao}}</td>
+                         <td>
+                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" onclick="visualizarDescricao('descricao_curso','{{ $curso->descricao}}')"  data-bs-target="#modalDescricaoCursos">Ver Descrição</button>
+                        </td>
+                       
                         <td>{{ $curso->horario_inicio}}</td>
                         <td>{{ $curso->horario_fim}}</td>
 
                         <td>
-                            <span class="badge bg-success">{{ $curso->status ? "Activo" : "Inactivo"}}</span>
+                            <span class="badge bg-success">{{ $curso->status == "ativo" ? "Activo" : "Inactivo"}}</span>
                         </td>
                         <td>{{ $curso->duracao}}</td>
                         <td>{{ $curso->sede->nome}}</td>

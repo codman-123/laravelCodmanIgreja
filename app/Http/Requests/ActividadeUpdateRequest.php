@@ -27,6 +27,9 @@ class ActividadeUpdateRequest extends FormRequest
             "descricao" => "bail|required",
             "data_inicio" => "bail|required",
             "data_fim" => "bail|required",
+            
+            "horario_inicio" => "bail|required",
+            "horario_fim" => "bail|required",
             "local" => "bail|required",
             "sede_id" => "bail|required",
             "status" => "bail|required",
@@ -38,6 +41,9 @@ class ActividadeUpdateRequest extends FormRequest
         return [
             "data_inicio" => "data de início", 
             "data_fim" => "data de fim", 
+            
+            "horario_inicio" => "horário de início", 
+            "horario_fim" => "horário de fim", 
             "sede_id" => "sede",
             "descrição" => "descrição",
         ];
