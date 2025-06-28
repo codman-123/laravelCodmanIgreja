@@ -279,6 +279,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ asset('js/sweetalert2.js') }}"></script>
 
     <script>
         $(document).ready(function() {
@@ -287,6 +288,45 @@
                 placeholder: 'Selecione',
                 language: 'pt-BR'
             });
+
+            // SweetAlert2 para mensagens de sucesso
+            @if(session('success_alert'))
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Sucesso!',
+                    text: '{{ session('success_alert') }}',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#28a745'
+                });
+            @endif
+
+            // SweetAlert2 para mensagens de erro
+            @if(session('error_alert'))
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Erro!',
+                    text: '{{ session('error_alert') }}',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#dc3545'
+                });
+            @endif
+
+            // SweetAlert2 para erros de validação
+            @if($errors->any())
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Atenção!',
+                    html: `
+                        <ul class="text-left">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    `,
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#ffc107'
+                });
+            @endif
         });
     </script>
 

@@ -68,7 +68,7 @@ class UserSeeder extends Seeder
             'remember_token' => null,
         ]);
         User::create([
-            'name' => 'Angelina',
+            'name' => 'morgado',
             'sobrenome' => 'Andrade',
             'bi' => '987654321LA014',
             'data_nascimento' => '2005-11-16',
@@ -77,7 +77,7 @@ class UserSeeder extends Seeder
             'telefone' => '934211008',
             'nivel_acesso_id' => 4,
             'sede_id' =>2,
-            'email' => 'angelinabento5@gmail.com',
+            'email' => 'morgadobento5@gmail.com',
             'email_verified_at' => now(),
             'password' => Hash::make('1234567890'),
             'status' => 'ativo',

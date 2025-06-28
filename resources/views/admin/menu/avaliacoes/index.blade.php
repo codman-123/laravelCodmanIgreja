@@ -4,21 +4,13 @@
 
 @section('content')
 
-<div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
-    @include('components.avaliacoes.excluir.excluir')
-    @include('admin.menu.avaliacoes.create.index')
-    @foreach ($avaliacoes as $avaliacao)
-        @include('admin.menu.avaliacoes.edit.index', ['avaliacao' => $avaliacao])
-    @endforeach
-</div>
-
 <div class="row mb-4">
     <div class="col-12">
         <h2 class="text-success fw-bold">Avaliações</h2>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="#">Avaliações</a></li>
-                <li class="breadcrumb-item active aria-current="page">Avaliações</li>
+                <li class="breadcrumb-item active" aria-current="page">Avaliações</li>
             </ol>
         </nav>
     </div>
@@ -33,7 +25,8 @@
             <!-- Seletor de tipo de pesquisa -->
             <select class="form-select form-select-sm me-2" id="searchType">
                 <option value="id">ID</option>
-                <option value="name">Nome</option>
+                <option value="turma">Turma</option>
+                <option value="tipo">Tipo</option>
             </select>
 
             <!-- Botão para pesquisa -->
@@ -42,10 +35,9 @@
             </button>
         </div>
 
-        <button class="btn btn-success btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#modalCreateAvaliacao">
+        <a href="{{ route('admin.menu.avaliacao.create') }}" class="btn btn-success btn-sm">
             <i class="fas fa-plus me-1"></i> Adicionar +
-        </button>
-
+        </a>
     </div>
     <div class="card-body">
         <div class="table-responsive">
@@ -53,35 +45,42 @@
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
-                        <th scope="col">Disciplina</th>
+                        <th scope="col">Turma</th>
                         <th scope="col">Tipo de Avaliação</th>
-                        <th scope="col">Aluno</th>
-                        <th scope="col">Professor</th>
-                        <th scope="col">Nota</th>
+                        <th scope="col">Descrição</th>
                         <th scope="col">Data</th>
-                        <th scope="col">Observações</th>
                         <th scope="col" class="text-center">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach ($avaliacoes as $avaliacao)
-                        <tr>
+                        <tr style="cursor: pointer;" onclick="window.location.href='{{ route('admin.menu.avaliacao.show', $avaliacao->id) }}'">
                             <td>{{ $avaliacao->id }}</td>
-                            <td>{{ $avaliacao->disciplina->nome ?? 'N/A' }}</td>
-                            <td>{{ $avaliacao->tipo_de_avaliacao }}</td>
-                            <td>{{ $avaliacao->aluno->nome ?? 'N/A' }}</td>
-                            <td>{{ $avaliacao->professor->nome ?? 'N/A' }}</td>
-                            <td>{{ $avaliacao->nota }}</td>
-                            <td>{{ $avaliacao->created_at->format('d/m/Y') }}</td>
-                            <td>{{ $avaliacao->descricao ?? 'Nenhuma' }}</td>
-                            <td class="d-flex justify-content-center align-items-center">
-                                <div class="dropdown action-dropdown">
+                            <td>{{ $avaliacao->turma->nome ?? 'N/A' }}</td>
+                            <td>{{ $avaliacao->tipoAvaliacao->nome ?? 'N/A' }}</td>
+                            <td>
+                                @if($avaliacao->descricao)
+                                    <span class="text-truncate d-inline-block" style="max-width: 200px;" title="{{ $avaliacao->descricao }}">
+                                        {{ Str::limit($avaliacao->descricao, 50) }}
+                                    </span>
+                                @else
+                                    <span class="text-muted">Nenhuma descrição</span>
+                                @endif
+                            </td>
+                            <td>{{ $avaliacao->data_avaliacao ? \Carbon\Carbon::parse($avaliacao->data_avaliacao)->format('d/m/Y') : 'N/A' }}</td>
+                            <td class="text-center">
+                                <div class="dropdown action-dropdown" onclick="event.stopPropagation();">
                                     <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton{{ $avaliacao->id }}" data-bs-toggle="dropdown" aria-expanded="false">
                                         <i class="fas fa-ellipsis-v"></i>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton{{ $avaliacao->id }}">
                                         <li>
-                                            <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalEditAvaliacao-{{ $avaliacao->id }}">
+                                            <a class="dropdown-item" href="{{ route('admin.menu.avaliacao.show', $avaliacao->id) }}">
+                                                <i class="fas fa-eye me-2 text-info"></i> Ver Detalhes
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('admin.menu.avaliacao.edit', $avaliacao->id) }}">
                                                 <i class="fas fa-edit me-2 text-primary"></i> Editar
                                             </a>
                                         </li>
@@ -131,6 +130,16 @@
     .table th {
         font-weight: 600;
         color: #495057;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .text-truncate {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     .badge {
