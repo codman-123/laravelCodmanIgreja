@@ -261,7 +261,7 @@
                         <div class="dropdown">
                             <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
                                 id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <img src="" alt="Admin" class="rounded-circle me-2" width="40">
+                                <img src="{{  auth()->user()->foto_perfil == null ? asset('unknow.jpg')  : asset('storage/'.auth()->user()->foto_perfil ) }}" alt="Admin" class="rounded-circle me-2" width="40">
                                 <span>{{ auth()->user()->name}}</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
