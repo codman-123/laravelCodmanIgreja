@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Sede;
 use App\Models\Turma;
-use App\Models\Submodulo;
+use App\Models\SubModulo;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
@@ -55,7 +55,7 @@ class TurmaController extends Controller
         ]);
 
         $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
-        $submodulos = Submodulo::with('modulo')->where('status', 'ativo')->get();
+        $submodulos = SubModulo::with('modulo')->where('status', 'ativo')->get();
         $professores = User::whereHas('nivel_acesso', function ($query) {
             $query->where('nome', 'professor');
         })->where('status', 'ativo');
@@ -75,7 +75,7 @@ class TurmaController extends Controller
         $authUser = Auth::user();
         $isSecretario = $authUser->nivel_acesso_id == 2;
         $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
-        $submodulos = Submodulo::with('modulo')->where('status', 'ativo')->get();
+        $submodulos = SubModulo::with('modulo')->where('status', 'ativo')->get();
         $professores = User::whereHas('nivel_acesso', function ($query) {
             $query->where('nome', 'professor');
         })->where('status', 'ativo');
@@ -140,11 +140,11 @@ class TurmaController extends Controller
             // Validar se o secretário está criando uma turma na sua própria sede
             if ($isSecretario) {
                 $validated = $request->validate($validationRules);
-                if ($validated['sede_id'] != $authSedeId) {
+                if ($validated['sede_id' != $authSedeId) {
                     Log::warning('Secretário tentou criar turma em sede diferente:', [
                         'user_id' => $authUser->id,
                         'sede_id_submetida' => $validated['sede_id'],
-                        'sede_id_autorizada' => $authSedeId
+                        'sede_id_autor authorized' => $authSedeId
                     ]);
                     return Redirect::back()
                         ->withErrors(['sede_id' => 'Você só pode criar turmas na sua sede.'])
@@ -218,7 +218,7 @@ class TurmaController extends Controller
         }
 
         $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
-        $submodulos = Submodulo::with('modulo')->where('status', 'ativo')->get();
+        $submodulos = SubModulo::with('modulo')->where('status', 'ativo')->get();
         $professores = User::whereHas('nivel_acesso', function ($query) {
             $query->where('nome', 'professor');
         })->where('status', 'ativo');
