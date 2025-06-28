@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('cursos', function (Blueprint $table) {
             $table->id();
             $table->string("nome")->unique();
+            $table->string("capa");
             $table->text("descricao");
             $table->time("horario_inicio");
             $table->time("horario_fim");

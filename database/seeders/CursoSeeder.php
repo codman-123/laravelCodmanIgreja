@@ -23,6 +23,7 @@ class CursoSeeder extends Seeder
         $cursos = [
             [
                 'nome' => 'Fortalecimento',
+                'capa' => 'cursos/capas/404 error with person looking for-amico.png',
                 'descricao' => 'Curso introdutório livros',
                 'horario_inicio' => '08:00:00',
                 'horario_fim' => '12:00:00',
@@ -32,6 +33,7 @@ class CursoSeeder extends Seeder
             ],
             [
                 'nome' => 'Manutenção',
+                'capa' => 'cursos/capas/404 error with person looking for-amico.png',
                 'descricao' => 'Curso completo de teologia',
                 'horario_inicio' => '14:00:00',
                 'horario_fim' => '18:00:00',

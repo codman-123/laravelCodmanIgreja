@@ -5,7 +5,7 @@
           <h5 class="modal-title text-success fw-bold" id="modalCursoLabel">Novo Registro</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </div>
-        <form id="formCurso" method="post" action="{{ route('admin.menu.curso.store')}}">
+        <form id="formCurso" enctype="multipart/form-data" method="post" action="{{ route('admin.menu.curso.store')}}">
           @csrf
           <div class="modal-body">
             <!-- Conteúdo do formulário -->
@@ -23,6 +23,15 @@
               @enderror
               <label for="descricaoCurso" class="form-label">Descrição</label>
               <input type="text" class="form-control" id="descricao" name="descricao" required>
+
+            </div>
+              <div class="mb-3">
+
+              @error('capa')
+                <p class="erro">{{ $message}}</p>
+              @enderror
+              <label for="descricaoCurso" class="form-label">Imagem de Capa</label>
+              <input type="file" class="form-control" id="capa" name="capa" >
 
             </div>
             <div class="row">
@@ -54,9 +63,7 @@
               @error('status')
                 <p class="erro">{{ $message}}</p>
               @enderror
-              @error('status')
-              <p class="erro">{{ $message}}</p>
-           @enderror
+       
           <label for="statusCurso" class="form-label">Status</label>
           <select class="form-select" id="statusCurso" name="status" required>
             <option value="" id=""  disabled selected>Status</option>

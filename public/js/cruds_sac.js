@@ -87,9 +87,17 @@ async function onUpdateActividade(button){
 }
 
 
-function visualizarDescricao(id,descricao){
+function visualizarDescricao(id,descricao,img_url){
     const paragraph = document.querySelector(`#${id}`);
+    const modalBody = document.querySelector("#modal_body");
+    const img = document.createElement('img');
+    img.setAttribute("src",`http://${window.location.host}/storage/${img_url}`);
+    img.setAttribute("class",'col-2');
+    img.setAttribute("width",'50px');
+    img.setAttribute("heigth",'50px');
+    img.setAttribute("style",'border-radius : 100%');
     paragraph.innerText = descricao;
+    modalBody.appendChild(img);
 }
 
 // cursos
@@ -102,12 +110,25 @@ function onDeleteCurso(button){
 
 
 
-async function onUpdateCurso(button){
+async function onUpdateCurso(button,status,sede_id){
+    
     let texto = button.value;
     const form = document.querySelector("#formCurso");
+    
+    form.querySelectorAll(".statusOptions").forEach( (e) => {
+        if(e.value == status){
+            e.selected = true;
+        }
+    });
+
+    form.querySelectorAll(".sedeOptions").forEach( (e) => {
+        if(e.value == sede_id){
+            e.selected = true;
+        }
+    });
     const url = texto.replace("/edit","");
     let dados = await buscarInformacoes(button.value);
-    console.log(dados);
+    
     const method = document.createElement("input");
     method.setAttribute("type","hidden");
     method.setAttribute("name","_method");
@@ -120,17 +141,8 @@ async function onUpdateCurso(button){
     form.querySelector("#horario_inicio").value = dados["curso"].horario_inicio
     form.querySelector("#horario_fim").value = dados["curso"].horario_fim
     form.querySelector("#duracao").value = dados["curso"].duracao
-    form.querySelectorAll(".statusOptions").forEach( (e) => {
-        if(e.value == dados["curso"].status){
-            e.selected = true;
-        }
-    });
-    form.querySelectorAll(".sedeOptions").forEach( (e) => {
-        if(e.value == dados["curso"].sede_id){
-            e.selected = true;
-        }
-    });
-
+    form.querySelector("#capa").value = dados["curso"].capa
+    
 }
 
 
