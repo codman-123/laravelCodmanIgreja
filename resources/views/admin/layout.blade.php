@@ -118,10 +118,15 @@
                                 <a href="#"><i class="fas fa-user-shield"></i> Sub-admin</a>
                             </li>
                             <li>
-                                <a href="#"><i class="fas fa-user-tie"></i> Professores</a>
+                                <a href="{{ route('admin.menu.usuario.professores') }}">
+                                    <i class="fas fa-map-pin"></i> <span>Professor</span>
+                                </a>
+
                             </li>
                             <li>
-                                <a href="#"><i class="fas fa-child"></i> Alunos</a>
+                                <a href="{{ route('admin.menu.usuario.alunos') }}">
+                                    <i class="fas fa-child"></i> Alunos
+                                </a>
                             </li>
                             <li>
                                 <a href="#"><i class="fas fa-child"></i> Nível De Acesso</a>
@@ -253,7 +258,8 @@
                                 <li>
                                     <hr class="dropdown-divider">
                                 </li>
-                                <li><a class="dropdown-item" href="{{ route('auth.logout') }}"><i class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
+                                <li><a class="dropdown-item" href="{{ route('auth.logout') }}"><i
+                                            class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
                             </ul>
                         </div>
                     </div>
@@ -272,6 +278,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ asset('js/sweetalert2.js') }}"></script>
+
     <script>
         $(document).ready(function() {
             $('.select2').select2({
@@ -279,6 +287,45 @@
                 placeholder: 'Selecione',
                 language: 'pt-BR'
             });
+
+            // SweetAlert2 para mensagens de sucesso
+            @if(session('success_alert'))
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Sucesso!',
+                    text: '{{ session('success_alert') }}',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#28a745'
+                });
+            @endif
+
+            // SweetAlert2 para mensagens de erro
+            @if(session('error_alert'))
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Erro!',
+                    text: '{{ session('error_alert') }}',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#dc3545'
+                });
+            @endif
+
+            // SweetAlert2 para erros de validação
+            @if($errors->any())
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Atenção!',
+                    html: `
+                        <ul class="text-left">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    `,
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#ffc107'
+                });
+            @endif
         });
     </script>
 

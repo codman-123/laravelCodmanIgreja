@@ -16,7 +16,7 @@ class SubmoduloSeeder extends Seeder
         SubModulo::create([
             'nome' => 'Juventude A',
             'descricao' => 'Dos 5 aos 8 anos',
-            'status' => 'inativo',
+            'status' => 'ativo',
             'modulo_id' => 1,
             'sede_id' => 1,
         ]);

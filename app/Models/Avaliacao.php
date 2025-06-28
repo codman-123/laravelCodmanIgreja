@@ -9,16 +9,16 @@ class Avaliacao extends Model
     protected $table = "avaliacoes";
 
     protected $fillable = [
-        "nota",
-        "descricao",
-        "tipo_avaliacao",
-        "user_id",
-        "data_avaliacao",
-        "modulo_id",
-        "turma_id",
-        "curso_id",
-        "sede_id",
-        "status",
+        'nota_id',
+        'descricao',
+        'data_avaliacao',
+        'tipo_avaliacao_id',
+        'status',
+        'sede_id',
+        'user_id',
+        'professor_id',
+        'turma_id',
+        'curso_id',
     ];
 
 
@@ -37,5 +37,18 @@ class Avaliacao extends Model
     public function users(){
         return $this->belongsTo(User::class);
     }
+    public function aluno(){
+        return $this->belongsTo(User::class, 'user_id');
+    }
+    public function nota(){
+        return $this->belongsTo(Nota::class);
+    }
+    public function tipoAvaliacao(){
+        return $this->belongsTo(TipoAvaliacao::class);
+    }
+    public function professor(){
+        return $this->belongsTo(User::class, 'professor_id');
+    }
+
 
 }

@@ -28,16 +28,34 @@ class Turma extends Model
     }
     public function professor()
 {
-    return $this->belongsTo(User::class, 'professor_id');
+    return $this->belongsTo(User::class, 'user_id');
 }
 
 public function submodulo()
 {
-    return $this->belongsTo(Submodulo::class);
+    return $this->belongsTo(SubModulo::class);
 }
 
 public function sede()
 {
     return $this->belongsTo(Sede::class);
 }
+    public function actividades()
+    {
+        return $this->hasMany(Actividade::class);
+    }
+
+    public function frequencias()
+    {
+        return $this->hasMany(Frequencia::class);
+    }
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'turma_user', 'turma_id', 'user_id');
+    }
+    public function alunos()
+    {
+        return $this->belongsToMany(User::class, 'matriculas', 'turma_id', 'user_id')
+                    ->wherePivot('status', 'active');
+    }
 }
