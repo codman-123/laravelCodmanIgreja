@@ -49,7 +49,7 @@ class User extends Authenticatable
 
     public function turmas()
     {
-        return $this->belongsToMany(Turma::class, 'turma_user', 'user_id', 'turma_id');
+        return $this->hasMany(Turma::class, 'user_id');
     }
 
     public function avaliacoes()

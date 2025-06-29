@@ -29,6 +29,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\AvaliacaoController::class, 'index'])->name('index');
                 Route::get('/create', [App\Http\Controllers\Admin\AvaliacaoController::class, 'create'])->name('create');
                 Route::post('/', [App\Http\Controllers\Admin\AvaliacaoController::class, 'store'])->name('store');
+                Route::get('/turma/{turma_id}/alunos', [App\Http\Controllers\Admin\AvaliacaoController::class, 'getAlunosPorTurma'])->name('alunos-por-turma');
                 Route::get('/{avaliacao}', [App\Http\Controllers\Admin\AvaliacaoController::class, 'show'])->name('show');
                 Route::get('/{avaliacao}/edit', [App\Http\Controllers\Admin\AvaliacaoController::class, 'edit'])->name('edit');
                 Route::put('/{avaliacao}', [App\Http\Controllers\Admin\AvaliacaoController::class, 'update'])->name('update');
