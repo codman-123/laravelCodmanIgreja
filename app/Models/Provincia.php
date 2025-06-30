@@ -13,7 +13,7 @@ class Provincia extends Model
     ];
 
     public function municipios(){
-        return $this->hasMany(Municipio::class);
+        return $this->hasMany(Municipio::class,'provincia_id');
     }
 
 

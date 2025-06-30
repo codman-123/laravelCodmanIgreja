@@ -19,9 +19,8 @@
     <div class="wrapper">
         <!-- Sidebar -->
         <nav id="sidebar" class="active">
-            <div class="sidebar-header">
-                <h3>Igreja Graça</h3>
-                <div class="logo-small">IG</div>
+            <div class="sidebar-header text-center">
+                <img src="{{ asset('img/igreja.jpg') }}" alt="Logo Igreja" class="sidebar-logo" width="100">
             </div>
 
             <ul class="list-unstyled components">
@@ -78,7 +77,7 @@
                 @endcannot
                 <li>
                     <a href="">
-                        <i class="fas fa-file-alt"></i> <span>Documentos</span>
+                        <i class="fas fa-file-alt"></i> <span>Relatórios</span>
                     </a>
                 </li>
 
@@ -290,7 +289,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
     <script>
         $(document).ready(function() {
             $('.select2').select2({
