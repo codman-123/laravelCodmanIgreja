@@ -90,7 +90,7 @@ class AvaliacaoController extends Controller
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput()
-                ->with('error_alert', '❌ Erro de validação: ' . implode(', ', $errors));
+                ->with('error_alert', ' Erro de validação: ' . implode(', ', $errors));
         }
 
         try {
@@ -121,7 +121,7 @@ class AvaliacaoController extends Controller
             Log::info('Avaliação criada com sucesso:', ['avaliacao_id' => $avaliacao->id]);
 
             return redirect()->route('admin.menu.avaliacao.index')
-                ->with('success_alert', '✅ Avaliação registrada com sucesso! Aluno: ' . $avaliacao->aluno->name . ', Nota: ' . $nota->valor . ', Data: ' . \Carbon\Carbon::parse($request->data)->format('d/m/Y'));
+                ->with('success_alert', ' Avaliação registrada com sucesso! Aluno: ' . $avaliacao->aluno->name . ', Nota: ' . $nota->valor . ', Data: ' . \Carbon\Carbon::parse($request->data)->format('d/m/Y'));
         } catch (\Exception $e) {
             Log::error('Erro ao criar avaliação:', [
                 'message' => $e->getMessage(),
@@ -132,7 +132,7 @@ class AvaliacaoController extends Controller
             return redirect()->back()
                 ->withErrors(['error' => 'Erro ao criar avaliação: ' . $e->getMessage()])
                 ->withInput()
-                ->with('error_alert', '❌ Erro ao registrar avaliação: ' . $e->getMessage());
+                ->with('error_alert', ' Erro ao registrar avaliação: ' . $e->getMessage());
         }
     }
 
@@ -166,7 +166,7 @@ class AvaliacaoController extends Controller
         $avaliacao = Avaliacao::find($id);
 
         if (!$avaliacao) {
-            return redirect()->route('admin.menu.avaliacao.index')->with('error', '❌ Avaliação não encontrada.');
+            return redirect()->route('admin.menu.avaliacao.index')->with('error', 'Avaliação não encontrada.');
         }
 
         $tiposAvaliacao = TipoAvaliacao::all(); // Obter tipos de avaliação
@@ -189,7 +189,7 @@ class AvaliacaoController extends Controller
 
         if (!$avaliacao) {
             return redirect()->route('admin.menu.avaliacao.index')
-                ->with('error_alert', '❌ Avaliação não encontrada.');
+                ->with('error_alert', ' Avaliação não encontrada.');
         }
 
         $professor = request()->user();
@@ -226,7 +226,7 @@ class AvaliacaoController extends Controller
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput()
-                ->with('error_alert', '❌ Erro de validação: ' . implode(', ', $errors));
+                ->with('error_alert', ' Erro de validação: ' . implode(', ', $errors));
         }
 
         try {
@@ -248,7 +248,7 @@ class AvaliacaoController extends Controller
 
             Log::info('Avaliação atualizada com sucesso:', ['avaliacao_id' => $avaliacao->id]);
             return redirect()->route('admin.menu.avaliacao.index')
-                ->with('success_alert', '✅ Avaliação atualizada com sucesso!');
+                ->with('success_alert', ' Avaliação atualizada com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao atualizar avaliação:', [
                 'message' => $e->getMessage(),
@@ -259,7 +259,7 @@ class AvaliacaoController extends Controller
             return redirect()->back()
                 ->withErrors(['error' => 'Erro ao atualizar avaliação: ' . $e->getMessage()])
                 ->withInput()
-                ->with('error_alert', '❌ Erro ao atualizar avaliação: ' . $e->getMessage());
+                ->with('error_alert', ' Erro ao atualizar avaliação: ' . $e->getMessage());
         }
     }
 
@@ -273,7 +273,7 @@ class AvaliacaoController extends Controller
 
             if (!$avaliacao) {
                 return redirect()->route('admin.menu.avaliacao.index')
-                    ->with('error_alert', '❌ Avaliação não encontrada.');
+                    ->with('error_alert', ' Avaliação não encontrada.');
             }
 
             $avaliacao->nota->delete(); // Deletar a nota associada
@@ -281,7 +281,7 @@ class AvaliacaoController extends Controller
 
             Log::info('Avaliação deletada com sucesso:', ['avaliacao_id' => $id]);
             return redirect()->route('admin.menu.avaliacao.index')
-                ->with('success_alert', '✅ Avaliação removida com sucesso!');
+                ->with('success_alert', ' Avaliação removida com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao deletar avaliação:', [
                 'message' => $e->getMessage(),
@@ -290,7 +290,7 @@ class AvaliacaoController extends Controller
                 'trace' => $e->getTraceAsString()
             ]);
             return redirect()->route('admin.menu.avaliacao.index')
-                ->with('error_alert', '❌ Erro ao deletar avaliação: ' . $e->getMessage());
+                ->with('error_alert', 'Erro ao deletar avaliação: ' . $e->getMessage());
         }
     }
 
