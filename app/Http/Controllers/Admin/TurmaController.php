@@ -27,7 +27,7 @@ class TurmaController extends Controller
                 Log::warning('Secretário sem sede_id atribuído tentou visualizar turmas:', [
                     'user_id' => $authUser->id
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+                return Redirect::back()->with('error', 'Você não está associado a nenhuma sede.');
             }
             $query->where('sede_id', $authUser->sede_id);
             Log::info('Filtrando turmas para secretário:', [
@@ -57,7 +57,7 @@ class TurmaController extends Controller
         $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
         $submodulos = SubModulo::with('modulo')->where('status', 'ativo')->get();
         $professores = User::whereHas('nivel_acesso', function ($query) {
-            $query->where('nome', 'professor');
+            $query->where('nome', 'Formador');
         })->where('status', 'ativo');
 
         // Filtrar professores pela sede do secretário
@@ -77,7 +77,7 @@ class TurmaController extends Controller
         $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
         $submodulos = SubModulo::with('modulo')->where('status', 'ativo')->get();
         $professores = User::whereHas('nivel_acesso', function ($query) {
-            $query->where('nome', 'professor');
+            $query->where('nome', 'Formador');
         })->where('status', 'ativo');
 
         // Filtrar professores pela sede do secretário
@@ -125,8 +125,7 @@ class TurmaController extends Controller
                         'sede_id_autor authorized' => $authSedeId
                     ]);
                     return Redirect::back()
-                        ->withErrors(['sede_id' => 'Você só pode criar turmas na sua sede.'])
-                        ->withInput();
+                        ->with('error', 'Você só pode criar turmas na sua sede.');
                 }
             } else {
                 $validated = $request->validate($validationRules);
@@ -144,8 +143,7 @@ class TurmaController extends Controller
                     'sede_id_autorizada' => $authSedeId
                 ]);
                 return Redirect::back()
-                    ->withErrors(['user_id' => 'O professor selecionado deve pertencer à sua sede.'])
-                    ->withInput();
+                    ->with('error', 'O professor selecionado deve pertencer à sua sede.');
             }
 
             $turmaData = [
@@ -166,16 +164,14 @@ class TurmaController extends Controller
             $turma = Turma::create($turmaData);
             Log::info('Turma criada com sucesso:', ['turma' => $turma->toArray()]);
 
-            return Redirect::route('admin.menu.turma.index')
-                ->with('success', 'Turma ' . $turma->nome . ' criada com sucesso!');
+            return Redirect::route('admin.menu.turma.index')->with('success', 'Turma foi criada com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao criar turma:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
             return Redirect::back()
-                ->withErrors(['error' => 'Erro ao criar a turma: ' . $e->getMessage()])
-                ->withInput();
+                ->with('error', 'Erro ao criar a turma: ' . $e->getMessage());
         }
     }
 
@@ -192,13 +188,13 @@ class TurmaController extends Controller
                 'sede_id_turma' => $turma->sede_id,
                 'sede_id_autorizada' => $authUser->sede_id
             ]);
-            return Redirect::back()->withErrors(['error' => 'Você só pode editar turmas da sua sede.']);
+            return Redirect::back()->with('error', 'Você só pode editar turmas da sua sede.');
         }
 
         $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
         $submodulos = SubModulo::with('modulo')->where('status', 'ativo')->get();
         $professores = User::whereHas('nivel_acesso', function ($query) {
-            $query->where('nome', 'professor');
+            $query->where('nome', 'Formador');
         })->where('status', 'ativo');
 
         // Filtrar professores pela sede do secretário
@@ -228,7 +224,7 @@ class TurmaController extends Controller
                     'sede_id_turma' => $turma->sede_id,
                     'sede_id_autorizada' => $authSedeId
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você só pode atualizar turmas da sua sede.']);
+                return Redirect::back()->with('error', 'Você só pode atualizar turmas da sua sede.');
             }
 
             $today = Carbon::today()->toDateString();
@@ -258,8 +254,7 @@ class TurmaController extends Controller
                         'sede_id_autorizada' => $authSedeId
                     ]);
                     return Redirect::back()
-                        ->withErrors(['sede_id' => 'Você só pode atualizar turmas na sua sede.'])
-                        ->withInput();
+                        ->with('error', 'Você só pode atualizar turmas na sua sede.');
                 }
             } else {
                 $validated = $request->validate($validationRules);
@@ -277,8 +272,7 @@ class TurmaController extends Controller
                     'sede_id_autorizada' => $authSedeId
                 ]);
                 return Redirect::back()
-                    ->withErrors(['user_id' => 'O professor selecionado deve pertencer à sua sede.'])
-                    ->withInput();
+                    ->with('error', 'O professor selecionado deve pertencer à sua sede.');
             }
 
             $turmaData = [
@@ -297,16 +291,14 @@ class TurmaController extends Controller
             $turma->update($turmaData);
             Log::info('Turma atualizada com sucesso:', ['turma' => $turma->toArray()]);
 
-            return Redirect::route('admin.menu.turma.index')
-                ->with('success', 'Turma atualizada com sucesso!');
+            return Redirect::route('admin.menu.turma.index')->with('success', 'Turma foi atualizada com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao atualizar turma:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
             return Redirect::back()
-                ->withErrors(['error' => 'Erro ao atualizar a turma: ' . $e->getMessage()])
-                ->withInput();
+                ->with('error', 'Erro ao atualizar a turma: ' . $e->getMessage());
         }
     }
 
@@ -324,19 +316,18 @@ class TurmaController extends Controller
                     'sede_id_turma' => $turma->sede_id,
                     'sede_id_autorizada' => $authUser->sede_id
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você só pode excluir turmas da sua sede.']);
+                return Redirect::back()->with('error', 'Você só pode excluir turmas da sua sede.');
             }
 
-            $turma->delete();
-            return Redirect::route('admin.menu.turma.index')
-                ->with('success', 'Turma excluída com sucesso!');
+            $turma->forceDelete();
+            return Redirect::route('admin.menu.turma.index')->with('success', 'Turma foi deletada com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao excluir turma:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
             return Redirect::back()
-                ->withErrors(['error' => 'Erro ao excluir a turma: ' . $e->getMessage()]);
+                ->with('error', 'Erro ao excluir a turma: ' . $e->getMessage());
         }
     }
 }

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 use Mpdf\Mpdf;
+use App\Models\Actividade;
 
 
 class FrequenciaController extends Controller
@@ -43,6 +44,7 @@ class FrequenciaController extends Controller
 
         $frequencias = $query->get();
         $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
+        $actividades = Actividade::all();
         
         // Professores só podem ver suas próprias turmas
         if ($isProfessor) {
@@ -66,7 +68,7 @@ class FrequenciaController extends Controller
 
         $alunos = $alunos->get();
 
-        return view('admin.menu.frequencia.frequencia', compact('frequencias', 'turmas', 'sedes', 'alunos'));
+        return view('admin.menu.frequencia.frequencia', compact('frequencias', 'turmas', 'sedes', 'alunos', 'actividades'));
     }
 
     public function getAlunosPorTurma($turma_id)
@@ -283,13 +285,13 @@ class FrequenciaController extends Controller
 
             Log::info('Múltiplas frequências criadas com sucesso:', ['count' => $frequenciasCriadas]);
 
-            return Redirect::route('admin.menu.frequencia.index')->with('success', 'Presenças marcadas com sucesso!');
+            return Redirect::route('admin.menu.frequencia.index')->with('success', 'Presença de aluno marcada com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao marcar múltiplas frequências:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
-            return Redirect::back()->withErrors(['error' => 'Erro ao marcar presenças: ' . $e->getMessage()])->withInput();
+            return Redirect::back()->with('error', 'Erro ao marcar presença: ' . $e->getMessage())->withInput();
         }
     }
 

@@ -33,7 +33,7 @@ class SubmoduloController extends Controller
                 Log::warning('Secretário sem sede_id atribuído tentou visualizar submodulos:', [
                     'user_id' => $authUser->id
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+                return Redirect::back()->with('error', 'Você não está associado a nenhuma sede.');
             }
             $query->where('sede_id', $authUser->sede_id);
             Log::info('Filtrando submodulos para secretário:', [
@@ -111,8 +111,7 @@ class SubmoduloController extends Controller
                         'sede_id_autorizada' => $authSedeId
                     ]);
                     return Redirect::back()
-                        ->withErrors(['sede_id' => 'Você só pode criar submódulos na sua sede.'])
-                        ->withInput();
+                        ->with('error', 'Você só pode criar submódulos na sua sede.');
                 }
             }
 
@@ -131,16 +130,14 @@ class SubmoduloController extends Controller
             $submodulo = SubModulo::create($submoduloData);
             Log::info('Submodulo criado com sucesso:', ['submodulo' => $submodulo->toArray()]);
 
-            return Redirect::route('admin.menu.submodulo.index')
-                ->with('success', 'Submodulo ' . $submodulo->nome . ' criado com sucesso!');
+            return Redirect::route('admin.menu.submodulo.index')->with('success', 'Submódulo foi criado com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao criar submodulo:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
             return Redirect::back()
-                ->withErrors(['error' => 'Erro ao criar o submodulo: ' . $e->getMessage()])
-                ->withInput();
+                ->with('error', 'Erro ao criar o submodulo: ' . $e->getMessage());
         }
     }
 
@@ -157,7 +154,7 @@ class SubmoduloController extends Controller
                 'sede_id_submodulo' => $submodulo->sede_id,
                 'sede_id_autorizada' => $authUser->sede_id
             ]);
-            return Redirect::back()->withErrors(['error' => 'Você não tem permissão para editar este submodulo.']);
+            return Redirect::back()->with('error', 'Você não tem permissão para editar este submodulo.');
         }
 
         $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get() : Sede::where('status', 'ativo')->get();
@@ -183,7 +180,7 @@ class SubmoduloController extends Controller
                     'sede_id_submodulo' => $submodulo->sede_id,
                     'sede_id_autorizada' => $authSedeId
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você não tem permissão para editar este submodulo.']);
+                return Redirect::back()->with('error', 'Você não tem permissão para editar este submodulo.');
             }
 
             $validationRules = [
@@ -205,8 +202,7 @@ class SubmoduloController extends Controller
                         'sede_id_autorizada' => $authSedeId
                     ]);
                     return Redirect::back()
-                        ->withErrors(['sede_id' => 'Você só pode atualizar submódulos para sua sede.'])
-                        ->withInput();
+                        ->with('error', 'Você só pode atualizar submódulos para sua sede.');
                 }
             }
 
@@ -225,16 +221,14 @@ class SubmoduloController extends Controller
             $submodulo->update($submoduloData);
             Log::info('Submodulo atualizado com sucesso:', ['submodulo' => $submodulo->toArray()]);
 
-            return Redirect::route('admin.menu.submodulo.index')
-                ->with('success', 'Submodulo ' . $submodulo->nome . ' atualizado com sucesso!');
+            return Redirect::route('admin.menu.submodulo.index')->with('success', 'Submódulo foi atualizado com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao atualizar submodulo:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
             return Redirect::back()
-                ->withErrors(['error' => 'Erro ao atualizar o submodulo: ' . $e->getMessage()])
-                ->withInput();
+                ->with('error', 'Erro ao atualizar o submodulo: ' . $e->getMessage());
         }
     }
 
@@ -252,7 +246,7 @@ class SubmoduloController extends Controller
                     'sede_id_submodulo' => $submodulo->sede_id,
                     'sede_id_autorizada' => $authUser->sede_id
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você não tem permissão para excluir este submodulo.']);
+                return Redirect::back()->with('error', 'Você não tem permissão para excluir este submodulo.');
             }
 
             // Verificar se existem turmas associadas
@@ -261,7 +255,7 @@ class SubmoduloController extends Controller
                     'submodulo_id' => $submodulo->id,
                     'turmas_count' => $submodulo->turmas()->count()
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Não é possível excluir um submodulo que possui turmas associadas.']);
+                return Redirect::back()->with('error', 'Não é possível excluir um submodulo que possui turmas associadas.');
             }
 
             $nomeSubmodulo = $submodulo->nome;
@@ -272,15 +266,14 @@ class SubmoduloController extends Controller
                 'nome' => $nomeSubmodulo
             ]);
 
-            return Redirect::route('admin.menu.submodulo.index')
-                ->with('success', 'Submodulo ' . $nomeSubmodulo . ' excluído com sucesso!');
+            return Redirect::route('admin.menu.submodulo.index')->with('success', 'Submódulo foi deletado com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao excluir submodulo:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
             return Redirect::back()
-                ->withErrors(['error' => 'Erro ao excluir o submodulo: ' . $e->getMessage()]);
+                ->with('error', 'Erro ao excluir o submodulo: ' . $e->getMessage());
         }
     }
 }

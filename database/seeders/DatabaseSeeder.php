@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             ProvinciaSeeder::class,
             MunicipioSeeder::class,
             NivelAcessoSeeeder::class,
+            NivelAcademicoSeeder::class,
             SedeSeeder::class,
             UserSeeder::class,
             CursoSeeder::class,
@@ -30,7 +31,7 @@ class DatabaseSeeder extends Seeder
             SubmoduloSeeder::class,
             TurmaSeeder::class,
             MatriculaSeeder::class,
-
+            ActividadeSeeder::class,
         ]);
     }
 }

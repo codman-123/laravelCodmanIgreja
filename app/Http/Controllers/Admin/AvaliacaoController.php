@@ -120,8 +120,7 @@ class AvaliacaoController extends Controller
             ]);
             Log::info('Avaliação criada com sucesso:', ['avaliacao_id' => $avaliacao->id]);
 
-            return redirect()->route('admin.menu.avaliacao.index')
-                ->with('success_alert', ' Avaliação registrada com sucesso! Aluno: ' . $avaliacao->aluno->name . ', Nota: ' . $nota->valor . ', Data: ' . \Carbon\Carbon::parse($request->data)->format('d/m/Y'));
+            return redirect()->route('admin.menu.avaliacao.index')->with('success', 'Avaliação foi criada com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao criar avaliação:', [
                 'message' => $e->getMessage(),
@@ -247,8 +246,7 @@ class AvaliacaoController extends Controller
             ));
 
             Log::info('Avaliação atualizada com sucesso:', ['avaliacao_id' => $avaliacao->id]);
-            return redirect()->route('admin.menu.avaliacao.index')
-                ->with('success_alert', ' Avaliação atualizada com sucesso!');
+            return redirect()->route('admin.menu.avaliacao.index')->with('success', 'Avaliação foi atualizada com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao atualizar avaliação:', [
                 'message' => $e->getMessage(),
@@ -280,8 +278,7 @@ class AvaliacaoController extends Controller
             $avaliacao->delete();
 
             Log::info('Avaliação deletada com sucesso:', ['avaliacao_id' => $id]);
-            return redirect()->route('admin.menu.avaliacao.index')
-                ->with('success_alert', ' Avaliação removida com sucesso!');
+            return redirect()->route('admin.menu.avaliacao.index')->with('success', 'Avaliação foi deletada com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao deletar avaliação:', [
                 'message' => $e->getMessage(),

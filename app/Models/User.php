@@ -21,6 +21,7 @@ class User extends Authenticatable
         'status',
         'data_nascimento',
         'nivel_acesso_id',
+        'nivel_academico_id',
         'password',
         'foto_perfil',
         'sede_id'
@@ -33,6 +34,10 @@ class User extends Authenticatable
     public function matricula()
     {
         return $this->hasOne(Matricula::class, 'user_id');
+    }
+   public function nivel_academico()
+    {
+        return $this->belongsTo(NivelAcademico::class, 'nivel_academico_id');
     }
     public function municipio()
     {

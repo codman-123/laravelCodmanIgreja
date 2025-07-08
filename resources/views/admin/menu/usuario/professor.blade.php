@@ -9,11 +9,11 @@
 
     <div class="row mb-4">
         <div class="col-12">
-            <h2 class="text-success fw-bold">Professor</h2>
+            <h2 class="text-success fw-bold">Formador</h2>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="#">Professor</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Professor</li>
+                    <li class="breadcrumb-item"><a href="#">Formador</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Formador</li>
                 </ol>
             </nav>
         </div>

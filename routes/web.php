@@ -145,6 +145,13 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/turmas-por-categoria', [App\Http\Controllers\Admin\MatriculoController::class, 'getTurmasPorCategoria'])->name('turmas-por-categoria');
                 Route::post('/matricular-em-lote', [App\Http\Controllers\Admin\MatriculoController::class, 'matricularEmLote'])->name('matricular-em-lote');
             });
+
+            // Rotas de Frequencias de Atividades
+            Route::prefix('frequencia-actividade')->name('admin.menu.frequencia_actividade.')->group(function () {
+                Route::get('/', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'index'])->name('index');
+                Route::get('/usuarios', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'getUsuariosPorSede'])->name('usuarios-por-sede');
+                Route::post('/registrar', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'store'])->name('store');
+            });
         });
     });
 
@@ -174,4 +181,9 @@ Route::middleware(['auth'])->group(function () {
             });
         });
     });
+});
+
+Route::prefix('admin/menu/frequencia-actividade')->middleware(['auth'])->group(function () {
+    Route::get('/atividade/{id}/dados', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'getDadosActividade'])->name('admin.menu.frequencia_actividade.dados_atividade');
+    Route::get('/atividade/{id}/relatorio', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'gerarRelatorioPresencaAtividade'])->name('admin.menu.frequencia_actividade.relatorio');
 });

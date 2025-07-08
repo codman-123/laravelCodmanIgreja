@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Municipio;
+use App\Models\NivelAcademico;
 use App\Models\User;
 use App\Models\Sede;
 use App\Models\NivelAcesso;
@@ -30,7 +31,7 @@ class UserController extends Controller
                 Log::warning('Secretário sem sede_id atribuído tentou visualizar usuários:', [
                  'user_id' => $authUser->id
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+                return Redirect::back()->with('error', 'Você não está associado a nenhuma sede.');
             }
             $query->where('sede_id', $authUser->sede_id);
             Log::info('Filtrando usuários para secretário:', [
@@ -62,8 +63,9 @@ class UserController extends Controller
 
         $niveisAcesso = NivelAcesso::all();
         $sedes = Sede::all();
+        $niveisAcademicos = NivelAcademico::all();
         $municipios = Municipio::with('provincia')->get();
-        return view('admin.menu.usuario.usuario', compact('usuarios', 'niveisAcesso', 'municipios', 'sedes'));
+        return view('admin.menu.usuario.usuario', compact('usuarios', 'niveisAcesso', 'municipios', 'sedes','niveisAcademicos'));
     }
 
     public function create()
@@ -105,6 +107,7 @@ class UserController extends Controller
                 'email' => 'required|string|email|max:255|unique:users,email',
                 'municipio_id' => 'nullable|integer|exists:municipios,id',
                 'genero' => 'nullable|string|in:Masculino,Feminino',
+                'nivel_academico_id' => 'nullable|integer|exists:nivel_academicos,id',
                 'data_nascimento' => [
                     'required',
                     'date',
@@ -146,7 +149,7 @@ class UserController extends Controller
                         'sede_id_autorizada' => $authSedeId
                     ]);
                     return Redirect::back()
-                        ->withErrors(['sede_id' => 'Você só pode criar usuários na sua sede.'])
+                        ->with('error', 'Você só pode criar usuários na sua sede.')
                         ->withInput();
                 }
                 $sedeId = $authSedeId;
@@ -164,6 +167,7 @@ class UserController extends Controller
                 'sobrenome' => $validated['sobrenome'],
                 'email' => $validated['email'],
                 'municipio_id' => $validated['municipio_id'],
+                'nivel_academico_id' => $validated['nivel_academico_id'],
                 'genero' => $validated['genero'],
                 'data_nascimento' => date('Y-m-d', strtotime($validated['data_nascimento'])),
                 'telefone' => $validated['telefone'],
@@ -191,15 +195,14 @@ class UserController extends Controller
                 throw new \Exception('Falha ao criar usuário');
             }
 
-            return Redirect::route('admin.menu.usuario.index')
-                ->with('success', 'Usuário ' . $user->name . ' criado com sucesso!');
+            return Redirect::route('admin.menu.usuario.index')->with('success', 'Usuário foi criado com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao criar usuário:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
             return Redirect::back()
-                ->withErrors(['error' => 'Erro ao criar o usuário: ' . $e->getMessage()])
+                ->with('error', 'Erro ao criar o usuário: ' . $e->getMessage())
                 ->withInput();
         }
     }
@@ -208,8 +211,9 @@ class UserController extends Controller
     {
         $sedes = Sede::all();
         $niveisAcesso = NivelAcesso::all();
+        $niveisAcademicos = NivelAcademico::all();
         $municipios = Municipio::with('provincia')->get();
-        return view('components.usuario.usuario.atualizar_usuario', compact('usuario', 'niveisAcesso', 'municipios', 'sedes'));
+        return view('components.usuario.usuario.atualizar_usuario', compact('usuario', 'niveisAcesso', 'municipios', 'sedes', 'niveisAcademicos'));
     }
 
     public function update(Request $request, User $usuario)
@@ -223,6 +227,7 @@ class UserController extends Controller
                 'email' => 'required|string|email|max:255|unique:users,email,'.$usuario->id,
                 'municipio_id' => 'nullable|integer|exists:municipios,id',
                 'sede_id' => 'nullable|integer|exists:sedes,id',
+                'nivel_academico_id' => 'nullable|integer|exists:nivel_academicos,id',
                 'data_nascimento' => [
                     'nullable',
                     'date',
@@ -281,13 +286,13 @@ class UserController extends Controller
             $updatedUser = User::find($usuario->id);
             Log::info('Usuário atualizado com sucesso:', ['user' => $updatedUser->toArray()]);
 
-            return Redirect::route('admin.menu.usuario.index')->with('success', 'Usuário atualizado com sucesso!');
+            return Redirect::route('admin.menu.usuario.index')->with('success', 'Usuário foi atualizado com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao atualizar usuário:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);
-            return Redirect::back()->withErrors(['error' => 'Erro ao atualizar o usuário: ' . $e->getMessage()])->withInput();
+            return Redirect::back()->with('error', 'Erro ao atualizar o usuário: ' . $e->getMessage())->withInput();
         }
     }
 
@@ -295,9 +300,9 @@ class UserController extends Controller
     {
         try {
             $usuario->forceDelete();
-            return Redirect::route('admin.menu.usuario.index')->with('success', 'Usuário excluído com sucesso!');
+            return Redirect::route('admin.menu.usuario.index')->with('success', 'Usuário foi deletado com sucesso!');
         } catch (\Exception $e) {
-            return Redirect::back()->withErrors(['error' => 'Erro ao excluir o usuário: ' . $e->getMessage()]);
+            return Redirect::back()->with('error', 'Erro ao excluir o usuário: ' . $e->getMessage());
         }
     }
 
@@ -321,7 +326,7 @@ class UserController extends Controller
                 Log::warning('Secretário sem sede_id atribuído tentou visualizar professores:', [
                  'user_id' => $authUser->id
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+                return Redirect::back()->with('error', 'Você não está associado a nenhuma sede.');
             }
             $query->where('sede_id', $authUser->sede_id);
             Log::info('Filtrando professores para secretário:', [
@@ -367,7 +372,7 @@ class UserController extends Controller
                 Log::warning('Secretário sem sede_id atribuído tentou visualizar alunos:', [
                  'user_id' => $authUser->id
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+                return Redirect::back()->with('error', 'Você não está associado a nenhuma sede.');
             }
             $query->where('sede_id', $authUser->sede_id);
             Log::info('Filtrando alunos para secretário:', [
@@ -382,7 +387,7 @@ class UserController extends Controller
                 Log::warning('Professor sem sede_id atribuído tentou visualizar alunos:', [
                  'user_id' => $authUser->id
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+                return Redirect::back()->with('error', 'Você não está associado a nenhuma sede.');
             }
 
             // Buscar turmas do professor
@@ -392,7 +397,7 @@ class UserController extends Controller
                 Log::warning('Professor sem turmas atribuídas tentou visualizar alunos:', [
                  'user_id' => $authUser->id
                 ]);
-                return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma turma.']);
+                return Redirect::back()->with('error', 'Você não está associado a nenhuma turma.');
             }
 
             // Filtrar alunos que estão matriculados nas turmas do professor e na mesma sede
@@ -441,18 +446,18 @@ class UserController extends Controller
         
         // Verificar se é professor
         if ($authUser->nivel_acesso_id != 3) {
-            return Redirect::back()->withErrors(['error' => 'Acesso negado. Apenas professores podem acessar esta página.']);
+            return Redirect::back()->with('error', 'Acesso negado. Apenas professores podem acessar esta página.');
         }
 
         if (!$authUser->sede_id) {
-            return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma sede.']);
+            return Redirect::back()->with('error', 'Você não está associado a nenhuma sede.');
         }
 
         // Buscar turmas do professor
         $turmasProfessor = Turma::where('user_id', $authUser->id)->pluck('id');
         
         if ($turmasProfessor->isEmpty()) {
-            return Redirect::back()->withErrors(['error' => 'Você não está associado a nenhuma turma.']);
+            return Redirect::back()->with('error', 'Você não está associado a nenhuma turma.');
         }
 
         // Buscar alunos das turmas do professor

@@ -30,6 +30,7 @@ class UserSeeder extends Seeder
             'status' => 'ativo',
             'foto_perfil' => null,
             'remember_token' => null,
+            'nivel_academico_id' => null,
         ]);
 
         User::create([
@@ -48,6 +49,7 @@ class UserSeeder extends Seeder
             'status' => 'ativo',
             'foto_perfil' => null,
             'remember_token' => null,
+            'nivel_academico_id' => null,
         ]);
 
         User::create([
@@ -66,6 +68,7 @@ class UserSeeder extends Seeder
             'status' => 'ativo',
             'foto_perfil' => null,
             'remember_token' => null,
+            'nivel_academico_id' => null,
         ]);
         User::create([
             'name' => 'morgado',
@@ -83,6 +86,7 @@ class UserSeeder extends Seeder
             'status' => 'ativo',
             'foto_perfil' => null,
             'remember_token' => null,
+            'nivel_academico_id' => null,
         ]);
     }
 }

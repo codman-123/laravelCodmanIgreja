@@ -50,9 +50,9 @@ class MunicipioController extends Controller
 
             Municipio::create($validated);
 
-            return Redirect::route('admin.menu.municipio.index')->with('success', 'Município criado com sucesso!');
+            return Redirect::route('admin.menu.municipio.index')->with('success', 'Município foi criado com sucesso!');
         } catch (\Exception $e) {
-            return Redirect::back()->withErrors(['error' => 'Erro ao criar o município: ' . $e->getMessage()])->withInput();
+            return Redirect::back()->with('error', 'Erro ao criar o município: ' . $e->getMessage())->withInput();
         }
     }
 
@@ -72,15 +72,19 @@ class MunicipioController extends Controller
 
             $municipio->update($validated);
 
-            return Redirect::route('municipios.index')->with('success', 'Município atualizado com sucesso!');
+            return Redirect::route('admin.menu.municipio.index')->with('success', 'Município foi atualizado com sucesso!');
         } catch (\Exception $e) {
-            return Redirect::back()->withErrors(['error' => 'Erro ao atualizar o município: ' . $e->getMessage()])->withInput();
+            return Redirect::back()->with('error', 'Erro ao atualizar o município: ' . $e->getMessage())->withInput();
         }
     }
 
     public function destroy(Municipio $municipio)
     {
-        $municipio->delete();
-        return Redirect::route('municipios.index')->with('success', 'Município excluído com sucesso!');
+        try {
+            $municipio->forceDelete();
+            return Redirect::route('admin.menu.municipio.index')->with('success', 'Município foi deletado com sucesso!');
+        } catch (\Exception $e) {
+            return Redirect::back()->with('error', 'Erro ao excluir o município: ' . $e->getMessage());
+        }
     }
 }

@@ -32,12 +32,11 @@ class ActividadeController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(ActividadeRequest $request)
+    public function store(Request $request)
     {
         
         Actividade::create($request->all());
-        session()->flash("actividade.store","value");
-        return to_route('admin.menu.actividade.index');
+        return redirect()->route('admin.menu.actividade.index')->with('success', 'Atividade foi criada com sucesso!');
     }
 
     /**
@@ -70,14 +69,13 @@ class ActividadeController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(ActividadeUpdateRequest $request, string $id)
+    public function update(Request $request, string $id)
     {
         
         $actvidade = Actividade::find($id);
         $actvidade->update($request->all());
-        session()->flash("actividade.update","value");
+        return redirect()->route('admin.menu.actividade.index')->with('success', 'Atividade foi atualizada com sucesso!');
         
-        return to_route('admin.menu.actividade.index');
     }
 
     /**
@@ -85,9 +83,15 @@ class ActividadeController extends Controller
      */
     public function destroy(string $id)
     {
-        Actividade::destroy($id);
-        session()->flash("actividade.destroy","value");
-        
-        return to_route('admin.menu.actividade.index');
+        try {
+            $atividade = Actividade::find($id);
+            if ($atividade) {
+                $atividade->delete();
+                return redirect()->route('admin.menu.actividade.index')->with('success', 'Atividade foi deletada com sucesso!');
+            }
+            return redirect()->route('admin.menu.actividade.index')->with('error', 'Atividade não encontrada!');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Erro ao excluir a atividade: ' . $e->getMessage());
+        }
     }
 }
