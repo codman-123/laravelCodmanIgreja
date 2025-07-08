@@ -2,7 +2,7 @@
 @section('content')
 <div class="container mt-4">
     <h2 class="mb-4 text-success fw-bold">Nova Avaliação</h2>
-    <form id="formAvaliacao" method="POST" action="{{ route('admin.menu.avaliacao.store') }}">
+    <form id="formAvaliacao" method="POST" action="{{ route('admin.menu.avaliacao.storeMultiple') }}">
         @csrf
         <div class="row mb-3">
             <div class="col-md-4">
@@ -22,6 +22,12 @@
                         <option value="{{ $tipo->id }}">{{ $tipo->nome }}</option>
                     @endforeach
                 </select>
+            </div>
+        </div>
+        <!-- Tabela dinâmica de alunos da turma -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <div id="alunos-turma-table-container"></div>
             </div>
         </div>
         <div class="row mb-3">
@@ -53,7 +59,7 @@
             </div>
             <div class="col-md-6">
                 <label for="nota" class="form-label">Nota</label>
-                <input type="number" step="0.01" min="0" max="10" class="form-control" id="nota" name="nota" required>
+                <input type="number" step="0.01" min="0" max="20" class="form-control" id="nota" name="nota" required>
             </div>
         </div>
         <button type="submit" class="btn btn-success">Salvar</button>
@@ -62,42 +68,61 @@
 </div>
 
 <script>
+function renderAlunosTable(alunos) {
+    if (!alunos || alunos.length === 0) {
+        return '<div class="alert alert-warning">Nenhum aluno encontrado nesta turma.</div>';
+    }
+    let html = '<table class="table table-bordered"><thead><tr><th>Aluno</th><th>Nota</th></tr></thead><tbody>';
+    alunos.forEach(aluno => {
+        html += `<tr>
+            <td>
+                <input type='hidden' name='alunos_ids[]' value='${aluno.id}'>
+                ${aluno.name} ${aluno.sobrenome}
+            </td>
+            <td>
+                <input type='number' step='0.01' min='0' max='20' class='form-control nota-aluno' name='notas[${aluno.id}]' data-aluno-id='${aluno.id}' required>
+            </td>
+        </tr>`;
+    });
+    html += '</tbody></table>';
+    return html;
+}
+
 document.getElementById('turma_id').addEventListener('change', function() {
     const turmaId = this.value;
-    const alunoNomeInput = document.getElementById('aluno_nome');
-    const alunoNomeInput2 = document.getElementById('aluno_nome_2');
-    const alunoIdInput = document.getElementById('aluno_id');
-
+    const alunoNomeInput = document.getElementById('aluno_nome_2');
+    const notaInput = document.getElementById('nota');
+    alunoNomeInput.value = '';
+    notaInput.value = '';
     if (turmaId) {
-        // Buscar alunos da turma selecionada
         fetch(`/admin/menu/avaliacoes/turma/${turmaId}/alunos`)
             .then(response => response.json())
             .then(data => {
                 if (data.alunos && data.alunos.length > 0) {
-                    const aluno = data.alunos[0]; // Pegar o primeiro aluno
-                    const nomeCompleto = `${aluno.name} ${aluno.sobrenome}`;
-                    alunoNomeInput.value = nomeCompleto;
-                    alunoNomeInput2.value = nomeCompleto;
-                    alunoIdInput.value = aluno.id;
+                    alunoNomeInput.value = `${data.alunos[0].name} ${data.alunos[0].sobrenome}`;
                 } else {
-                    const mensagem = 'Nenhum aluno encontrado nesta turma';
-                    alunoNomeInput.value = mensagem;
-                    alunoNomeInput2.value = mensagem;
-                    alunoIdInput.value = '';
+                    alunoNomeInput.value = 'Nenhum aluno encontrado nesta turma';
                 }
             })
             .catch(error => {
-                console.error('Erro ao buscar alunos:', error);
-                const mensagem = 'Erro ao carregar alunos';
-                alunoNomeInput.value = mensagem;
-                alunoNomeInput2.value = mensagem;
-                alunoIdInput.value = '';
+                alunoNomeInput.value = 'Erro ao carregar alunos';
             });
     } else {
         alunoNomeInput.value = '';
-        alunoNomeInput2.value = '';
-        alunoIdInput.value = '';
+        notaInput.value = '';
+    }
+});
+// Cor dinâmica para o campo nota
+const notaInput = document.getElementById('nota');
+notaInput.addEventListener('input', function() {
+    if (this.value === '') {
+        this.style.backgroundColor = '';
+    } else if (parseFloat(this.value) > 10) {
+        this.style.backgroundColor = '#007bff22'; // azul claro
+    } else {
+        this.style.backgroundColor = '#ff000022'; // vermelho claro
     }
 });
 </script>
 @endsection
+

@@ -20,8 +20,7 @@ class AvaliacaoController extends Controller
     {
         $avaliacoes = Avaliacao::with(['nota', 'tipoAvaliacao', 'aluno', 'professor'])->get();
         $tiposAvaliacao = TipoAvaliacao::all(); // Obter tipos de avaliação
-        $professor = request()->user();
-        $turmas = $professor->turmas()->with(['submodulo.modulo'])->get();
+        $turmas = \App\Models\Turma::with(['submodulo.modulo'])->get();
         // Montar array de cursos a partir das turmas
         $cursos = $turmas->map(function($turma) {
             return $turma->submodulo && $turma->submodulo->modulo ? $turma->submodulo->modulo->curso_id : null;
@@ -37,8 +36,7 @@ class AvaliacaoController extends Controller
     public function create()
     {
         $tiposAvaliacao = TipoAvaliacao::all(); // Obter tipos de avaliação
-        $professor = request()->user();
-        $turmas = $professor->turmas()->with(['submodulo.modulo'])->get();
+        $turmas = \App\Models\Turma::with(['submodulo.modulo'])->get();
         // Montar array de cursos a partir das turmas
         $cursos = $turmas->map(function($turma) {
             return $turma->submodulo && $turma->submodulo->modulo ? $turma->submodulo->modulo->curso_id : null;
@@ -136,6 +134,47 @@ class AvaliacaoController extends Controller
     }
 
     /**
+     * Avaliação em massa (igual frequência em massa)
+     */
+    public function storeMultiple(Request $request)
+    {
+        $request->validate([
+            'turma_id' => 'required|exists:turmas,id',
+            'tipo_de_avaliacao' => 'required|exists:tipo_avaliacoes,id',
+            'data' => 'required|date',
+            'notas' => 'required|array|min:1',
+            'notas.*' => 'required|numeric|min:0|max:20',
+        ]);
+        $professor = request()->user();
+        $turma = \App\Models\Turma::findOrFail($request->turma_id);
+        $curso_id = $turma->submodulo && $turma->submodulo->modulo ? $turma->submodulo->modulo->curso_id : null;
+        $sede_id = $turma->sede_id;
+        $tipoAvaliacaoId = $request->tipo_de_avaliacao;
+        $dataAvaliacao = $request->data;
+        $status = $request->has('status') ? $request->status : true;
+        $descricao = $request->descricao;
+        $count = 0;
+        foreach ($request->notas as $aluno_id => $notaValor) {
+            if ($notaValor === null || $notaValor === '') continue;
+            $nota = \App\Models\Nota::create(['valor' => $notaValor]);
+            \App\Models\Avaliacao::create([
+                'nota_id' => $nota->id,
+                'descricao' => $descricao,
+                'data_avaliacao' => $dataAvaliacao,
+                'tipo_avaliacao_id' => $tipoAvaliacaoId,
+                'status' => $status,
+                'sede_id' => $sede_id,
+                'user_id' => $aluno_id,
+                'professor_id' => $professor->id,
+                'turma_id' => $turma->id,
+                'curso_id' => $curso_id,
+            ]);
+            $count++;
+        }
+        return redirect()->route('admin.menu.avaliacao.index')->with('success', "$count avaliações lançadas com sucesso!");
+    }
+
+    /**
      * Display the specified resource.
      */
     public function show($id)
@@ -169,8 +208,7 @@ class AvaliacaoController extends Controller
         }
 
         $tiposAvaliacao = TipoAvaliacao::all(); // Obter tipos de avaliação
-        $professor = request()->user();
-        $turmas = $professor->turmas()->with(['submodulo.modulo'])->get();
+        $turmas = \App\Models\Turma::with(['submodulo.modulo'])->get();
         // Montar array de cursos a partir das turmas
         $cursos = $turmas->map(function($turma) {
             return $turma->submodulo && $turma->submodulo->modulo ? $turma->submodulo->modulo->curso_id : null;
@@ -297,13 +335,9 @@ class AvaliacaoController extends Controller
     public function getAlunosPorTurma($turma_id)
     {
         try {
-            $professor = request()->user();
-
-            // Verificar se a turma pertence ao professor logado
-            $turma = $professor->turmas()->where('turmas.id', $turma_id)->first();
-
+            $turma = \App\Models\Turma::find($turma_id);
             if (!$turma) {
-                return response()->json(['error' => 'Turma não encontrada ou não pertence a este professor.'], 403);
+                return response()->json(['error' => 'Turma não encontrada.'], 404);
             }
 
             $alunos = User::where('nivel_acesso_id', 4)

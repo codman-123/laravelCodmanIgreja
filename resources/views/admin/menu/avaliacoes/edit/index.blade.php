@@ -17,9 +17,10 @@
                 </select>
             </div>
             <div class="col-md-4">
-                <label for="aluno_nome" class="form-label">Aluno</label>
-                <input type="text" class="form-control" id="aluno_nome" readonly value="{{ $avaliacao->aluno ? $avaliacao->aluno->name . ' ' . $avaliacao->aluno->sobrenome : '' }}">
-                <input type="hidden" id="aluno_id" name="aluno_id" required value="{{ $avaliacao->user_id }}">
+                <label for="aluno_id" class="form-label">Aluno</label>
+                <select class="form-select" id="aluno_id" name="aluno_id" required>
+                    <option value="" disabled>Selecione a turma primeiro</option>
+                </select>
             </div>
             <div class="col-md-4">
                 <label for="tipo_de_avaliacao" class="form-label">Tipo de Avaliação</label>
@@ -66,7 +67,7 @@
             </div>
             <div class="col-md-6">
                 <label for="nota" class="form-label">Nota</label>
-                <input type="number" step="0.01" min="0" max="10" class="form-control" id="nota" name="nota" required value="{{ $avaliacao->nota ? $avaliacao->nota->valor : '' }}">
+                <input type="number" step="0.01" min="0" max="20" class="form-control" id="nota" name="nota" required value="{{ $avaliacao->nota ? $avaliacao->nota->valor : '' }}">
             </div>
         </div>
 
@@ -76,41 +77,53 @@
 </div>
 
 <script>
-document.getElementById('turma_id').addEventListener('change', function() {
-    const turmaId = this.value;
-    const alunoNomeInput = document.getElementById('aluno_nome');
-    const alunoNomeInput2 = document.getElementById('aluno_nome_2');
-    const alunoIdInput = document.getElementById('aluno_id');
-
+function carregarAlunos(turmaId, alunoSelecionado = null) {
+    const alunoSelect = document.getElementById('aluno_id');
+    alunoSelect.innerHTML = '<option value="">Carregando...</option>';
     if (turmaId) {
-        // Buscar alunos da turma selecionada
         fetch(`/admin/menu/avaliacoes/turma/${turmaId}/alunos`)
             .then(response => response.json())
             .then(data => {
+                alunoSelect.innerHTML = '';
                 if (data.alunos && data.alunos.length > 0) {
-                    const aluno = data.alunos[0]; // Pegar o primeiro aluno
-                    const nomeCompleto = `${aluno.name} ${aluno.sobrenome}`;
-                    alunoNomeInput.value = nomeCompleto;
-                    alunoNomeInput2.value = nomeCompleto;
-                    alunoIdInput.value = aluno.id;
+                    alunoSelect.innerHTML = '<option value="" disabled>Selecione o aluno</option>';
+                    data.alunos.forEach(aluno => {
+                        alunoSelect.innerHTML += `<option value="${aluno.id}" ${alunoSelecionado == aluno.id ? 'selected' : ''}>${aluno.name} ${aluno.sobrenome}</option>`;
+                    });
                 } else {
-                    const mensagem = 'Nenhum aluno encontrado nesta turma';
-                    alunoNomeInput.value = mensagem;
-                    alunoNomeInput2.value = mensagem;
-                    alunoIdInput.value = '';
+                    alunoSelect.innerHTML = '<option value="">Nenhum aluno encontrado nesta turma</option>';
                 }
             })
             .catch(error => {
-                console.error('Erro ao buscar alunos:', error);
-                const mensagem = 'Erro ao carregar alunos';
-                alunoNomeInput.value = mensagem;
-                alunoNomeInput2.value = mensagem;
-                alunoIdInput.value = '';
+                alunoSelect.innerHTML = '<option value="">Erro ao carregar alunos</option>';
             });
     } else {
-        alunoNomeInput.value = '';
-        alunoNomeInput2.value = '';
-        alunoIdInput.value = '';
+        alunoSelect.innerHTML = '<option value="">Selecione a turma primeiro</option>';
+    }
+}
+
+document.getElementById('turma_id').addEventListener('change', function() {
+    carregarAlunos(this.value);
+});
+
+// Carregar alunos ao abrir a página se já houver turma selecionada
+window.addEventListener('DOMContentLoaded', function() {
+    const turmaId = document.getElementById('turma_id').value;
+    const alunoId = '{{ $avaliacao->user_id }}';
+    if (turmaId) {
+        carregarAlunos(turmaId, alunoId);
+    }
+});
+
+// Cor dinâmica para o campo nota
+const notaInput = document.getElementById('nota');
+notaInput.addEventListener('input', function() {
+    if (this.value === '') {
+        this.style.backgroundColor = '';
+    } else if (parseFloat(this.value) > 10) {
+        this.style.backgroundColor = '#007bff22'; // azul claro
+    } else {
+        this.style.backgroundColor = '#ff000022'; // vermelho claro
     }
 });
 </script>
