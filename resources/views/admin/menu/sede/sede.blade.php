@@ -109,13 +109,12 @@
     });
 </script>
 @if (session("sede.store"))
-
 <script>
    Swal.fire({
-   title: "Sede Criado Com Sucesso !",
-   icon: "success",
-   draggable: true,
-   timer: 1500
+      icon: 'success',
+      title: 'Sede Criado Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
    });
 </script>
 @endif
@@ -124,7 +123,7 @@
    <script>
        Swal.fire({
            icon: 'error',
-           title: 'Erro de Validação',
+           title: 'Erro',
            text: 'Verifique os Dados e Tente Novamente'
        });
    </script>
@@ -133,20 +132,20 @@
 @if (session("sede.update"))
    <script>
        Swal.fire({
-       title: "Sede Editado Com Sucesso!",
-       icon: "success",
-       draggable: true,
-       timer: 1500
+          icon: 'success',
+          title: 'Sede Editado Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
        });
    </script>
 @endif
 @if (session("sede.destroy"))
    <script>
        Swal.fire({
-       title: "Sede Eliminado Com Sucesso!",
-       icon: "success",
-       timer: 1500,
-       draggable: true
+          icon: 'success',
+          title: 'Sede Eliminado Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
        });
    </script>
 @endif

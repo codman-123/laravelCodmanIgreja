@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use App\Models\Turma;
 use Mpdf\Mpdf;
+use App\Models\Matricula;
 
 class FrequenciaActividadeController extends Controller
 {
@@ -31,9 +32,36 @@ class FrequenciaActividadeController extends Controller
     // AJAX: retorna alunos e professores da sede
     public function getUsuariosPorSede(Request $request)
     {
-        $sede_id = $request->input('sede_id');
-        $alunos = User::where('nivel_acesso_id', 4)->where('sede_id', $sede_id)->get(['id', 'name', 'sobrenome']);
-        $professores = User::where('nivel_acesso_id', 3)->where('sede_id', $sede_id)->get(['id', 'name', 'sobrenome']);
+        $authUser = auth()->user();
+        if ($authUser->nivel_acesso_id == 2) { // Secretário
+            $sede_id = $authUser->sede_id;
+        } else {
+            $sede_id = $request->input('sede_id');
+        }
+
+        $atividade_id = $request->input('actividade_id');
+        $presencas = collect();
+        if ($atividade_id) {
+            $presencas = \App\Models\Frequencia_actividade::where('actividade_id', $atividade_id)
+                ->pluck('user_id')->toArray();
+        }
+
+        $alunos = User::where('nivel_acesso_id', 4)
+            ->where('sede_id', $sede_id)
+            ->get(['id', 'name', 'sobrenome'])
+            ->map(function($aluno) use ($presencas) {
+                $aluno->tem_presenca = in_array($aluno->id, $presencas);
+                return $aluno;
+            });
+
+        $professores = User::where('nivel_acesso_id', 3)
+            ->where('sede_id', $sede_id)
+            ->get(['id', 'name', 'sobrenome'])
+            ->map(function($prof) use ($presencas) {
+                $prof->tem_presenca = in_array($prof->id, $presencas);
+                return $prof;
+            });
+
         return response()->json([
             'alunos' => $alunos,
             'professores' => $professores

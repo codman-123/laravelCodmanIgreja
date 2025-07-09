@@ -244,6 +244,14 @@ class MatriculoController extends Controller
             $matricula = Matricula::create($matriculaData);
             Log::info('Matrícula criada com sucesso:', ['matricula' => $matricula->toArray()]);
 
+            // Ativar o status do aluno ao ser matriculado
+            $aluno = User::find($matricula->user_id);
+            if ($aluno && $aluno->nivel_acesso_id == 4 && $aluno->status !== 'ativo') {
+                $aluno->status = 'ativo';
+                $aluno->save();
+                Log::info('Status do aluno ativado automaticamente após matrícula.', ['user_id' => $aluno->id]);
+            }
+
             return Redirect::route('admin.menu.matricula.index')
                 ->with('success', 'Aluno matriculado com sucesso na turma ' . $turma->nome . '!');
         } catch (\Exception $e) {

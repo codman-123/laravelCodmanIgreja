@@ -483,19 +483,21 @@ function realizarMatricula() {
 }
 
 function mostrarSucesso(mensagem) {
-    $('#resultadoMatricula').html(`
-        <div class="alert alert-success">
-            <i class="fas fa-check-circle"></i> ${mensagem}
-        </div>
-    `);
+    Swal.fire({
+        icon: 'success',
+        title: 'Sucesso!',
+        text: mensagem,
+        timer: 1500,
+        showConfirmButton: false
+    });
 }
 
 function mostrarErro(mensagem) {
-    $('#resultadoMatricula').html(`
-        <div class="alert alert-danger">
-            <i class="fas fa-exclamation-circle"></i> ${mensagem}
-        </div>
-    `);
+    Swal.fire({
+        icon: 'error',
+        title: 'Erro',
+        text: mensagem
+    });
 }
 </script>
 @endpush 

@@ -265,3 +265,45 @@
     }
 </style>
 @endpush
+
+@if (session("turma.store"))
+<script>
+   Swal.fire({
+      icon: 'success',
+      title: 'Turma Criada Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
+   });
+</script>
+@endif
+
+@if ($errors->any())
+   <script>
+       Swal.fire({
+           icon: 'error',
+           title: 'Erro',
+           text: 'Verifique os Dados e Tente Novamente'
+       });
+   </script>
+@endif
+
+@if (session("turma.update"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Turma Editada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif
+@if (session("turma.destroy"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Turma Eliminada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif

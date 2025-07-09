@@ -6,16 +6,6 @@
     <div class="container-fluid mt-4 mb-4">
         <h2 class="text-success fw-bold">Editar Usuário</h2>
 
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
         <form method="POST" action="{{ route('admin.menu.usuario.update', $usuario->id) }}">
             @csrf
             @method('PUT')

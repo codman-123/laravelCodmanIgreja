@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
       data: {
           labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
           datasets: [{
-              label: 'Membros',
+              label: 'Alunos',
               data: [1050, 1080, 1100, 1120, 1140, 1160, 1180, 1200, 1220, 1230, 1240, 1248],
               backgroundColor: 'rgba(25, 135, 84, 0.1)',
               borderColor: '#198754',
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function() {
               tension: 0.3,
               pointBackgroundColor: '#198754'
           }, {
-              label: 'Visitantes',
+              label: 'Formadores',
               data: [250, 280, 300, 320, 340, 360, 380, 400, 420, 430, 440, 450],
               backgroundColor: 'rgba(13, 110, 253, 0.1)',
               borderColor: '#0d6efd',

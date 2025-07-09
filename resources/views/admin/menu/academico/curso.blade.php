@@ -8,7 +8,6 @@
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
     @include('components.academico.curso.excluir.excluir')
     @include('components.academico.curso.modal_curso')
-
 </div>
 <!--  Modal de Visualização -->  
     <div class="modal fade" id="modalDescricaoCursos" tabindex="-1" aria-labelledby="deleteModalLabel2" aria-hidden="true">
@@ -43,69 +42,73 @@
 </div>
 
 
-<div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
 
-        @include('components.academico.curso.botao_curso')
+                @include('components.academico.curso.botao_curso')
 
-    </div>
+            </div>
 
-    <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-hover" id="myCursoTable">
-                <thead>
-                    <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Nome</th>
-                        <th scope="col">Descrição</th>
-                        <th scope="col">Horário de Inicio</th>
-                        <th scope="col">Horário de Fim</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Duração</th>
-                        <th scope="col">Sede</th>
-                        <th scope="col" class="text-center">Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($cursos as $curso )
-                    <tr>
-                        <td>{{ $curso->id}}</td>
-                        <td>{{ $curso->nome}}</td>
-                         <td>
-                            <button class="btn btn-primary" type="button" data-bs-toggle="modal" onclick="visualizarDescricao('descricao_curso','{{ $curso->descricao}}')"  data-bs-target="#modalDescricaoCursos">Ver Descrição</button>
-                        </td>
-                       
-                        <td>{{ $curso->horario_inicio}}</td>
-                        <td>{{ $curso->horario_fim}}</td>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="myCursoTable">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Nome</th>
+                                <th scope="col">Descrição</th>
+                                <th scope="col">Horário de Inicio</th>
+                                <th scope="col">Horário de Fim</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Duração</th>
+                                <th scope="col">Sede</th>
+                                <th scope="col" class="text-center">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($cursos as $curso )
+                            <tr>
+                                <td>{{ $curso->id}}</td>
+                                <td>{{ $curso->nome}}</td>
+                                 <td>
+                                    <button class="btn btn-primary" type="button" data-bs-toggle="modal" onclick="visualizarDescricao('descricao_curso','{{ $curso->descricao}}')"  data-bs-target="#modalDescricaoCursos">Ver Descrição</button>
+                                </td>
+                               
+                                <td>{{ $curso->horario_inicio}}</td>
+                                <td>{{ $curso->horario_fim}}</td>
 
-                        <td>
-                            <span class="badge bg-success">{{ $curso->status == "ativo" ? "Activo" : "Inactivo"}}</span>
-                        </td>
-                        <td>{{ $curso->duracao}}</td>
-                        <td>{{ $curso->sede->nome}}</td>
+                                <td>
+                                    <span class="badge bg-success">{{ $curso->status == "ativo" ? "Activo" : "Inactivo"}}</span>
+                                </td>
+                                <td>{{ $curso->duracao}}</td>
+                                <td>{{ $curso->sede->nome}}</td>
 
-                        <td class="d-flex justify-content-center align-items-center">
-                            <div class="dropdown action-dropdown">
-                                <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
-                                    <li>
-                                        <button onclick="onUpdateCurso(this)" value="{{ route('admin.menu.curso.edit',[$curso->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalCurso">
-                                            <i class="fas fa-edit me-2 text-primary"></i> Editar
+                                <td class="d-flex justify-content-center align-items-center">
+                                    <div class="dropdown action-dropdown">
+                                        <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="fas fa-ellipsis-v"></i>
                                         </button>
-                                    </li>
-                                    <li>
-                                        @include('components.academico.curso.excluir.botao_excluir',[ "url" => route('admin.menu.curso.destroy',[$curso->id]), "item" => $curso->nome])
+                                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
+                                            <li>
+                                                <button onclick="onUpdateCurso(this)" value="{{ route('admin.menu.curso.edit',[$curso->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalCurso">
+                                                    <i class="fas fa-edit me-2 text-primary"></i> Editar
+                                                </button>
+                                            </li>
+                                            <li>
+                                                @include('components.academico.curso.excluir.botao_excluir',[ "url" => route('admin.menu.curso.destroy',[$curso->id]), "item" => $curso->nome])
 
-                                    </li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -125,10 +128,10 @@
 @if (session("curso.store"))
 <script>
    Swal.fire({
-   title: "Curso Criado Com Sucesso !",
-   icon: "success",
-   draggable: true,
-   timer: 1500
+      icon: 'success',
+      title: 'Curso Criado Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
    });
 </script>
 @endif
@@ -137,7 +140,7 @@
    <script>
        Swal.fire({
            icon: 'error',
-           title: 'Erro de Validação',
+           title: 'Erro',
            text: 'Verifique os Dados e Tente Novamente'
        });
    </script>
@@ -146,20 +149,20 @@
 @if (session("curso.update"))
    <script>
        Swal.fire({
-       title: "Curso Editado Com Sucesso!",
-       icon: "success",
-       draggable: true,
-       timer: 1500
+          icon: 'success',
+          title: 'Curso Editado Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
        });
    </script>
 @endif
 @if (session("curso.destroy"))
    <script>
        Swal.fire({
-       title: "Curso Eliminado Com Sucesso!",
-       icon: "success",
-       timer: 1500,
-       draggable: true
+          icon: 'success',
+          title: 'Curso Eliminado Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
        });
    </script>
 @endif

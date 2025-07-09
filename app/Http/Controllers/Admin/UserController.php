@@ -172,7 +172,8 @@ class UserController extends Controller
                 'data_nascimento' => date('Y-m-d', strtotime($validated['data_nascimento'])),
                 'telefone' => $validated['telefone'],
                 'bi' => $validated['bi'],
-                'status' => $validated['status'],
+                // Forçar status inativo para alunos
+                'status' => $validated['nivel_acesso_id'] == 4 ? 'inativo' : $validated['status'],
                 'nivel_acesso_id' => $validated['nivel_acesso_id'],
                 'sede_id' => $sedeId,
                 'password' => Hash::make($validated['password'])
@@ -365,6 +366,11 @@ class UserController extends Controller
         $isSecretario = $authUser->nivel_acesso_id == 2;
         $isProfessor = $authUser->nivel_acesso_id == 3;
         $query = User::query()->where('nivel_acesso_id', 4);
+
+        // Exibir apenas alunos com matrícula ativa
+        $query->whereHas('matriculas', function ($q) {
+            $q->where('status', 'ativo');
+        });
 
         // Filtrar por sede se for secretário
         if ($isSecretario) {

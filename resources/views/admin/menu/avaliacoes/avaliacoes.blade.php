@@ -167,3 +167,45 @@
     
 </style>
 @endpush
+
+@if (session("avaliacao.store"))
+<script>
+   Swal.fire({
+      icon: 'success',
+      title: 'Avaliação Criada Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
+   });
+</script>
+@endif
+
+@if ($errors->any())
+   <script>
+       Swal.fire({
+           icon: 'error',
+           title: 'Erro',
+           text: 'Verifique os Dados e Tente Novamente'
+       });
+   </script>
+@endif
+
+@if (session("avaliacao.update"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Avaliação Editada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif
+@if (session("avaliacao.destroy"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Avaliação Eliminada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif

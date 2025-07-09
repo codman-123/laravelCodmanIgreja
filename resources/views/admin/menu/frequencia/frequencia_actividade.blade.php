@@ -58,21 +58,21 @@
                             @endforeach
                         </select>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-3 mb-3">
+                    <div class="col-md-4 mb-3">
                         <label for="data_inicio" class="form-label">Data Início</label>
                         <input type="date" class="form-control" id="data_inicio" name="data_inicio" required>
                     </div>
-                    <div class="col-md-3 mb-3">
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
                         <label for="data_fim" class="form-label">Data Fim</label>
                         <input type="date" class="form-control" id="data_fim" name="data_fim">
                     </div>
-                    <div class="col-md-3 mb-3">
+                    <div class="col-md-4 mb-3">
                         <label for="hora_inicio" class="form-label">Hora Início</label>
                         <input type="time" class="form-control" id="hora_inicio" name="hora_inicio">
                     </div>
-                    <div class="col-md-3 mb-3">
+                    <div class="col-md-4 mb-3">
                         <label for="hora_fim" class="form-label">Hora Fim</label>
                         <input type="time" class="form-control" id="hora_fim" name="hora_fim">
                     </div>
@@ -94,7 +94,7 @@
                                     </tr>
                                 </thead>
                                 <tbody id="alunos-atividade-tbody">
-                                    <tr><td colspan="3" class="text-center">Selecione uma sede</td></tr>
+                                    <tr><td colspan="3" class="text-center">Nenhum aluno encontrado</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -111,14 +111,15 @@
                                     </tr>
                                 </thead>
                                 <tbody id="professores-atividade-tbody">
-                                    <tr><td colspan="3" class="text-center">Selecione uma sede</td></tr>
+                                    <tr><td colspan="3" class="text-center">Nenhum professor encontrado</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 </div>
-                <div class="mt-3">
+                <div class="mt-3 d-flex gap-2">
                     <button type="submit" class="btn btn-success">Marcar Presenças</button>
+                    <button type="button" class="btn btn-primary" id="btn-gerar-relatorio-atividade" disabled>Gerar Relatório PDF</button>
                 </div>
             </form>
         @endif
@@ -126,14 +127,33 @@
 </div>
 @endSection
 
+@push('styles')
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+@endpush
+
 @push('scripts')
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
+$(document).ready(function() {
+    // Inicializar Select2 nos selects de atividade e sede (se existir)
+    if ($('#actividade_id').length) {
+        $('#actividade_id').select2({ width: '100%' });
+    }
+    if ($('#sede_id_atividade').length && $('#sede_id_atividade').is('select')) {
+        $('#sede_id_atividade').select2({ width: '100%' });
+    }
+});
 function carregarUsuariosAtividade() {
+    console.log('carregarUsuariosAtividade chamada');
     var sedeId = document.getElementById('sede_id_atividade').value;
-    if (!sedeId) return;
-    fetch('/admin/menu/frequencia-actividade/usuarios?sede_id=' + sedeId)
+    var atividadeId = document.getElementById('actividade_id').value;
+    console.log('sedeId:', sedeId, 'atividadeId:', atividadeId);
+    if (!sedeId || !atividadeId) return;
+    fetch('/admin/menu/frequencia-actividade/usuarios?sede_id=' + sedeId + '&actividade_id=' + atividadeId)
         .then(response => response.json())
         .then(data => {
+            console.log('Dados recebidos:', data);
             // Alunos
             let alunosTbody = document.getElementById('alunos-atividade-tbody');
             alunosTbody.innerHTML = '';
@@ -141,11 +161,12 @@ function carregarUsuariosAtividade() {
                 alunosTbody.innerHTML = '<tr><td colspan="3" class="text-center">Nenhum aluno encontrado</td></tr>';
             } else {
                 data.alunos.forEach(aluno => {
+                    let disabled = aluno.tem_presenca ? 'disabled class="disabled-checkbox" title="Presença já registrada para esta atividade"' : '';
                     alunosTbody.innerHTML += `<tr>
-                        <td><input type='checkbox' class='aluno-checkbox' name='alunos[]' value='${aluno.id}'></td>
-                        <td>${aluno.name} ${aluno.sobrenome}</td>
+                        <td><input type='checkbox' class='aluno-checkbox' name='alunos[]' value='${aluno.id}' ${disabled}></td>
+                        <td>${aluno.name} ${aluno.sobrenome} ${aluno.tem_presenca ? '<span class="tooltip-text">(Presença já registrada)</span>' : ''}</td>
                         <td>
-                            <select class='form-select form-select-sm' name='status_aluno[${aluno.id}]'>
+                            <select class='form-select form-select-sm' name='status_aluno[${aluno.id}]' ${disabled}>
                                 <option value="Presente">Presente</option>
                                 <option value="Ausente">Ausente</option>
                             </select>
@@ -160,11 +181,12 @@ function carregarUsuariosAtividade() {
                 professoresTbody.innerHTML = '<tr><td colspan="3" class="text-center">Nenhum professor encontrado</td></tr>';
             } else {
                 data.professores.forEach(prof => {
+                    let disabled = prof.tem_presenca ? 'disabled class="disabled-checkbox" title="Presença já registrada para esta atividade"' : '';
                     professoresTbody.innerHTML += `<tr>
-                        <td><input type='checkbox' class='prof-checkbox' name='professores[]' value='${prof.id}'></td>
-                        <td>${prof.name} ${prof.sobrenome}</td>
+                        <td><input type='checkbox' class='prof-checkbox' name='professores[]' value='${prof.id}' ${disabled}></td>
+                        <td>${prof.name} ${prof.sobrenome} ${prof.tem_presenca ? '<span class="tooltip-text">(Presença já registrada)</span>' : ''}</td>
                         <td>
-                            <select class='form-select form-select-sm' name='status_prof[${prof.id}]'>
+                            <select class='form-select form-select-sm' name='status_prof[${prof.id}]' ${disabled}>
                                 <option value="Presente">Presente</option>
                                 <option value="Ausente">Ausente</option>
                             </select>
@@ -182,12 +204,15 @@ document.addEventListener('DOMContentLoaded', function() {
     var dataFimInput = document.getElementById('data_fim');
     var horaInicioInput = document.getElementById('hora_inicio');
     var horaFimInput = document.getElementById('hora_fim');
+    var btnRelatorio = document.getElementById('btn-gerar-relatorio-atividade');
 
+    // Sempre carregar usuários ao carregar a página, mesmo para secretário
+    carregarUsuariosAtividade();
     if (sedeSelect) {
         sedeSelect.addEventListener('change', carregarUsuariosAtividade);
-        if (sedeSelect.value) carregarUsuariosAtividade();
-    } else {
-        carregarUsuariosAtividade();
+    }
+    if (actividadeSelect) {
+        actividadeSelect.addEventListener('change', carregarUsuariosAtividade);
     }
     // Select all checkboxes
     document.getElementById('select-all-alunos').addEventListener('change', function() {
@@ -251,6 +276,24 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         })
         .catch(() => Swal.fire({icon: 'error', title: 'Erro ao marcar presença de actvidade.'}));
+    });
+
+    // Ativar/Desativar botão de relatório
+    var atividadeSelect = document.getElementById('actividade_id');
+    var btnRelatorio = document.getElementById('btn-gerar-relatorio-atividade');
+    function toggleBtnRelatorio() {
+        btnRelatorio.disabled = !atividadeSelect.value;
+        btnRelatorio.setAttribute('data-atividade', atividadeSelect.value);
+    }
+    if (atividadeSelect) {
+        atividadeSelect.addEventListener('change', toggleBtnRelatorio);
+        toggleBtnRelatorio(); // garantir estado inicial
+    }
+    btnRelatorio.addEventListener('click', function() {
+        var atividadeId = this.getAttribute('data-atividade');
+        if (atividadeId) {
+            window.open('/admin/menu/frequencia-actividade/atividade/' + atividadeId + '/relatorio', '_blank');
+        }
     });
 });
 </script>

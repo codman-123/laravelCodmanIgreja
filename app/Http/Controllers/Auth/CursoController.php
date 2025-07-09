@@ -17,7 +17,13 @@ class CursoController extends Controller
      */
     public function index()
     {
-        $cursos = Curso::all();
+        $user = auth()->user();
+        $isSecretario = $user && $user->nivel_acesso_id == 2;
+        if ($isSecretario) {
+            $cursos = Curso::where('sede_id', $user->sede_id)->get();
+        } else {
+            $cursos = Curso::all();
+        }
         $sedes = Sede::all();
         return view('admin.menu.academico.curso',compact('cursos','sedes'));
     }
