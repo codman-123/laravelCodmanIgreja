@@ -20,15 +20,17 @@
         <!-- Sidebar -->
         <nav id="sidebar" class="active">
             <div class="sidebar-header">
-                <h3>Igreja Graça</h3>
-                <div class="logo-small">IG</div>
+                @php $user = auth()->user(); @endphp
+                @if($user->nivel_acesso_id == 4)
+                    <h3>Painel do Aluno</h3>
+                    <div class="logo-small">PA</div>
+                @else
+                    <h3>Igreja Graça</h3>
+                    <div class="logo-small">IG</div>
+                @endif
             </div>
 
             <ul class="list-unstyled components">
-                <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
-                    <a href="{{ route('admin.menu.index') }}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
-                </li>
-
                 @php $user = auth()->user(); @endphp
                 @if($user->nivel_acesso_id == 3)
                     <li>
@@ -52,6 +54,37 @@
                                 </a>
                             </li>
                         </ul>
+                    </li>
+                @elseif($user->nivel_acesso_id == 4)
+                    <li>
+                        <a href="{{ route('aluno.dashboard') }}">
+                            <i class="fas fa-tachometer-alt"></i> <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('aluno.perfil') }}">
+                            <i class="fas fa-user"></i> <span>Meu Perfil</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('aluno.disciplinas') }}">
+                            <i class="fas fa-book"></i> <span>Minhas Disciplinas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('aluno.avaliacoes') }}">
+                            <i class="fas fa-clipboard-check"></i> <span>Minhas Avaliações</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('aluno.frequencias') }}">
+                            <i class="fas fa-clipboard"></i> <span>Minhas Frequências</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('aluno.actividades') }}">
+                            <i class="fas fa-calendar"></i> <span>Atividades</span>
+                        </a>
                     </li>
                 @else
                     @cannot('professor', auth()->user())

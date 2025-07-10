@@ -50,5 +50,9 @@ class Avaliacao extends Model
         return $this->belongsTo(User::class, 'professor_id');
     }
 
+    public function submodulo(){
+        return $this->belongsTo(SubModulo::class);
+    }
+
 
 }

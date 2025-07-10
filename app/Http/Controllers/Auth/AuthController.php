@@ -21,15 +21,9 @@ class AuthController extends Controller
                 return redirect()->route('auth.login')->withErrors(['error' => 'Sua conta está inativa. Fale com o administrador.']);
             }
             view()->share('user', $user);
+            
+            // Todos os usuários vão para a mesma dashboard, mas com menus diferentes baseados no nível de acesso
             return redirect()->route('admin.menu.index', compact('user'));
-        } else if (Auth::guard('aluno')->attempt($credentials)) {
-            $user = Auth::guard('aluno')->user();
-            if ($user->status !== 'ativo') {
-                Auth::guard('aluno')->logout();
-                return redirect()->route('auth.login')->withErrors(['error' => 'Sua conta está inativa. Fale com o administrador.']);
-            }
-            view()->share('user', $user);
-            return redirect()->route('painelUser.DashUserInicio', compact('user'));
         } else {
             return redirect()->route('auth.login')->withErrors(['error' => 'Credenciais inválidas.']);
         }

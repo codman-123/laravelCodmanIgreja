@@ -188,3 +188,23 @@ Route::prefix('admin/menu/frequencia-actividade')->middleware(['auth'])->group(f
     Route::get('/atividade/{id}/dados', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'getDadosActividade'])->name('admin.menu.frequencia_actividade.dados_atividade');
     Route::get('/atividade/{id}/relatorio', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'gerarRelatorioPresencaAtividade'])->name('admin.menu.frequencia_actividade.relatorio');
 });
+
+// Rotas do Painel do Aluno (usando o layout do admin)
+Route::prefix('aluno')->middleware(['auth'])->name('aluno.')->group(function () {
+    Route::get('/dashboard', [App\Http\Controllers\Aluno\AlunoController::class, 'dashboard'])->name('dashboard');
+    Route::get('/perfil', [App\Http\Controllers\Aluno\AlunoController::class, 'perfil'])->name('perfil');
+    Route::post('/perfil/editar', [App\Http\Controllers\Aluno\AlunoController::class, 'editarPerfil'])->name('perfil.editar');
+    Route::get('/disciplinas', [App\Http\Controllers\Aluno\AlunoController::class, 'disciplinas'])->name('disciplinas');
+    Route::get('/avaliacoes', [App\Http\Controllers\Aluno\AlunoController::class, 'avaliacoes'])->name('avaliacoes');
+    Route::get('/frequencias', [App\Http\Controllers\Aluno\AlunoController::class, 'frequencias'])->name('frequencias');
+    Route::get('/actividades', [App\Http\Controllers\Aluno\AlunoController::class, 'actividades'])->name('actividades');
+});
+
+// Rotas de Notificações
+Route::middleware(['auth'])->prefix('notificacoes')->name('notificacoes.')->group(function () {
+    Route::get('/', [App\Http\Controllers\NotificacaoController::class, 'index'])->name('index');
+    Route::get('/get', [App\Http\Controllers\NotificacaoController::class, 'getNotificacoes'])->name('get');
+    Route::post('/marcar-lida/{id}', [App\Http\Controllers\NotificacaoController::class, 'marcarComoLida'])->name('marcar-lida');
+    Route::post('/marcar-todas-lidas', [App\Http\Controllers\NotificacaoController::class, 'marcarTodasComoLidas'])->name('marcar-todas-lidas');
+    Route::delete('/{id}', [App\Http\Controllers\NotificacaoController::class, 'destroy'])->name('destroy');
+});

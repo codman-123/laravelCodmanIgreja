@@ -71,6 +71,16 @@ class User extends Authenticatable
         return $this->hasMany(Matricula::class, 'user_id');
     }
 
+    public function notificacoes()
+    {
+        return $this->hasMany(Notificacao::class);
+    }
+
+    public function notificacoesNaoLidas()
+    {
+        return $this->hasMany(Notificacao::class)->naoLidas();
+    }
+
     protected $hidden = [
         'password',
         'remember_token',

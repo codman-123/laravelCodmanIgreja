@@ -12,6 +12,12 @@ class DashboardController extends Controller
     public function index()
     {
         $user = auth()->user();
+        
+        // Se for aluno, redirecionar para a dashboard específica do aluno
+        if ($user->nivel_acesso_id == 4) {
+            return redirect()->route('aluno.dashboard');
+        }
+        
         $isSecretario = $user->nivel_acesso_id == 2;
         if ($isSecretario) {
             $sedeId = $user->sede_id;

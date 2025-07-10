@@ -14,8 +14,8 @@ class Modulo extends Model
         "sede_id",
     ];
 
-    public function cursos(){
-        return $this->hasOne(Curso::class);
+    public function curso(){
+        return $this->belongsTo(Curso::class, 'curso_id');
     }
 
     public function sede(){

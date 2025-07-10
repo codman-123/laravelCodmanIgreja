@@ -34,8 +34,26 @@ class ActividadeController extends Controller
      */
     public function store(Request $request)
     {
-        
-        Actividade::create($request->all());
+        $atividade = Actividade::create($request->all());
+
+        // Notificar TODOS os usuários para teste
+        $usuarios = \App\Models\User::all();
+        foreach ($usuarios as $usuario) {
+            \App\Models\Notificacao::create([
+                'user_id' => $usuario->id,
+                'titulo' => 'Nova Atividade',
+                'mensagem' => "Nova atividade '{$atividade->nome}' programada para " . \Carbon\Carbon::parse($atividade->data_inicio)->format('d/m/Y H:i'),
+                'tipo' => 'info',
+                'icone' => 'fas fa-calendar',
+                'lida' => false,
+                'link' => route('aluno.actividades'),
+                'dados_extras' => [
+                    'actividade_id' => $atividade->id,
+                    'data_inicio' => $atividade->data_inicio,
+                    'local' => $atividade->local
+                ]
+            ]);
+        }
         return redirect()->route('admin.menu.actividade.index')->with('success', 'Atividade foi criada com sucesso!');
     }
 

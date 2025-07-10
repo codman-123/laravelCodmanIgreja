@@ -301,7 +301,7 @@ class FrequenciaController extends Controller
         $turma = Turma::with(['professor', 'alunos'])->findOrFail($turma_id);
         $presencas = Frequencia::where('turma_id', $turma_id)
             ->with('aluno')
-            ->orderBy('data', 'desc')
+            ->orderBy('created_at', 'desc')
             ->get();
         $professor = $turma->professor;
         $alunos = $turma->alunos;
