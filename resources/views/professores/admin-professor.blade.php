@@ -245,9 +245,6 @@
                 <li>
                     <a href="#"><i class="fas fa-file-alt"></i> <span>Relatórios</span></a>
                 </li>
-                <li>
-                    <a href="#"><i class="fas fa-user-cog"></i> <span>Meu Perfil</span></a>
-                </li>
             </ul>
         </nav>
 

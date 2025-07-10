@@ -158,6 +158,6 @@ Route::middleware(['auth'])->group(function () {
 
 
 Route::get('/professor', function () {
-    return view('professores.dashboard');
+    return view('secretario.dashboard');
 })->name('professor.dashboard');
 
