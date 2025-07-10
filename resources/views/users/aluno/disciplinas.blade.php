@@ -40,7 +40,7 @@
                 <h6 class="m-0 font-weight-bold text-primary">Disciplinas da Turma</h6>
             </div>
             <div class="card-body">
-                @if($submodulos->count() > 0)
+                @if($submodulo)
                     <div class="table-responsive">
                         <table class="table table-hover">
                             <thead>
@@ -53,19 +53,17 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach($submodulos as $index => $submodulo)
-                                    <tr>
-                                        <td>{{ $index + 1 }}</td>
-                                        <td>
-                                            <strong>{{ $submodulo->nome }}</strong>
-                                        </td>
-                                        <td>{{ $submodulo->descricao ?? 'Sem descrição' }}</td>
-                                        <td>{{ $submodulo->modulo->nome ?? 'N/A' }}</td>
-                                        <td>
-                                            <span class="badge bg-success">Ativa</span>
-                                        </td>
-                                    </tr>
-                                @endforeach
+                                <tr>
+                                    <td>1</td>
+                                    <td>
+                                        <strong>{{ $submodulo->nome }}</strong>
+                                    </td>
+                                    <td>{{ $submodulo->descricao ?? 'Sem descrição' }}</td>
+                                    <td>{{ $submodulo->modulo->nome ?? 'N/A' }}</td>
+                                    <td>
+                                        <span class="badge bg-success">Ativa</span>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>

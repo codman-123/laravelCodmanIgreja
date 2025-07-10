@@ -129,12 +129,6 @@
                         <i class="fas fa-book"></i> <span>Disciplinas</span>
                     </a>
                 </li>
-
-                <li class="{{ request()->is('aluno/perfil*') ? 'active' : '' }}">
-                    <a href="{{ route('aluno.perfil') }}">
-                        <i class="fas fa-user"></i> <span>Perfil</span>
-                    </a>
-                </li>
             </ul>
         </nav>
 
@@ -174,7 +168,11 @@
                             <div class="d-flex align-items-center" role="button" data-bs-toggle="dropdown"
                                 aria-expanded="false">
                                 <div class="profile-circle me-2">
-                                    {{ substr(auth()->user()->name, 0, 1) }}{{ substr(auth()->user()->sobrenome, 0, 1) }}
+                                    @if(auth()->user()->foto_perfil)
+                                        <img src="{{ asset('storage/' . auth()->user()->foto_perfil) }}" alt="Foto de Perfil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+                                    @else
+                                        {{ substr(auth()->user()->name, 0, 1) }}{{ substr(auth()->user()->sobrenome, 0, 1) }}
+                                    @endif
                                 </div>
                                 <span class="text-dark">{{ auth()->user()->name }}
                                     {{ auth()->user()->sobrenome }}</span>
@@ -196,37 +194,7 @@
 
             <!-- Main Content -->
             <div class="container-fluid p-4">
-                @if (session('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <i class="fas fa-check-circle me-2"></i>
-                        {{ session('success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                @endif
-
-                @if (session('error'))
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <i class="fas fa-exclamation-circle me-2"></i>
-                        {{ session('error') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                @endif
-
-                @if (session('warning'))
-                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                        <i class="fas fa-exclamation-triangle me-2"></i>
-                        {{ session('warning') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                @endif
-
-                @if (session('info'))
-                    <div class="alert alert-info alert-dismissible fade show" role="alert">
-                        <i class="fas fa-info-circle me-2"></i>
-                        {{ session('info') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                @endif
+                
 
                 @yield('content')
             </div>

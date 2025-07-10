@@ -103,6 +103,7 @@ class UserController extends Controller
 
             $validationRules = [
                 'name' => 'required|string|max:25',
+                'foto_perfil'=>'request|string|max:2048',
                 'sobrenome' => 'required|string|max:25',
                 'email' => 'required|string|email|max:255|unique:users,email',
                 'municipio_id' => 'nullable|integer|exists:municipios,id',
@@ -164,6 +165,7 @@ class UserController extends Controller
 
             $userData = [
                 'name' => $validated['name'],
+                'foto_perfil' => $validated['foto_perfil'],
                 'sobrenome' => $validated['sobrenome'],
                 'email' => $validated['email'],
                 'municipio_id' => $validated['municipio_id'],
@@ -225,6 +227,7 @@ class UserController extends Controller
             $validated = $request->validate([
                 'name' => 'required|string|max:25',
                 'sobrenome' => 'required|string|max:25',
+                'foto_perfil'=>'request|string|max:2048',
                 'email' => 'required|string|email|max:255|unique:users,email,'.$usuario->id,
                 'municipio_id' => 'nullable|integer|exists:municipios,id',
                 'sede_id' => 'nullable|integer|exists:sedes,id',

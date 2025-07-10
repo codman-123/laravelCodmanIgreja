@@ -81,21 +81,43 @@ class AlunoController extends Controller
     public function editarPerfil(Request $request)
     {
         $user = Auth::user();
-        
+
+        // Se for apenas upload de foto (nenhum outro campo além de _token e foto_perfil)
+        if ($request->hasFile('foto_perfil') && count($request->all()) <= 2) {
+            $request->validate([
+                'foto_perfil' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            ]);
+            $foto = $request->file('foto_perfil');
+            $path = $foto->store('fotos_perfil', 'public');
+            $user->update(['foto_perfil' => $path]);
+            return redirect()->route('aluno.perfil')->with('success', 'Foto de perfil atualizada com sucesso!');
+        }
+
+        // Validação normal do formulário completo
         $request->validate([
             'name' => 'required|string|max:255',
             'sobrenome' => 'required|string|max:255',
+            'foto_perfil' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'email' => 'required|email|unique:users,email,' . $user->id,
             'telefone' => 'required|string|max:20',
             'data_nascimento' => 'required|date',
             'genero' => 'required|in:Masculino,Feminino',
             'bi' => 'required|string|max:20',
+            'nivel_academico_id' => 'required|exists:nivel_academicos,id',
         ]);
         
-        $user->update($request->only([
+        $data = $request->only([
             'name', 'sobrenome', 'email', 'telefone', 
-            'data_nascimento', 'genero', 'bi'
-        ]));
+            'data_nascimento', 'genero', 'bi', 'nivel_academico_id'
+        ]);
+        
+        if ($request->hasFile('foto_perfil')) {
+            $foto = $request->file('foto_perfil');
+            $path = $foto->store('fotos_perfil', 'public');
+            $data['foto_perfil'] = $path;
+        }
+        
+        $user->update($data);
         
         return redirect()->route('aluno.perfil')->with('success', 'Perfil atualizado com sucesso!');
     }
@@ -109,10 +131,12 @@ class AlunoController extends Controller
             return redirect()->route('aluno.dashboard')->with('warning', 'Você não está matriculado em nenhuma turma.');
         }
         
-        $turma = Turma::find($matricula->turma_id);
-        $submodulos = SubModulo::where('turma_id', $matricula->turma_id)->get();
+        $turma = Turma::with('submodulo')->find($matricula->turma_id);
         
-        return view('users.aluno.disciplinas', compact('user', 'matricula', 'turma', 'submodulos'));
+        // Buscar o submodulo da turma do aluno
+        $submodulo = $turma->submodulo;
+        
+        return view('users.aluno.disciplinas', compact('user', 'matricula', 'turma', 'submodulo'));
     }
 
     public function avaliacoes()

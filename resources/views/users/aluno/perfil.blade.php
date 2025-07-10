@@ -109,8 +109,16 @@
                     </h6>
                 </div>
                 <div class="card-body text-center">
-                    <div class="profile-circle mx-auto mb-4" style="width: 180px; height: 180px; font-size: 64px; border: 4px solid #198754;">
-                        {{ substr($user->name, 0, 1) }}{{ substr($user->sobrenome, 0, 1) }}
+                    <div class="profile-circle mx-auto mb-4" id="profileCircle" style="width: 180px; height: 180px; font-size: 64px; border: 4px solid #198754; cursor:pointer; position:relative; overflow:hidden;">
+                        @if($user->foto_perfil)
+                            <img src="{{ asset('storage/' . $user->foto_perfil) }}" alt="Foto de Perfil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+                        @else
+                            {{ substr($user->name, 0, 1) }}{{ substr($user->sobrenome, 0, 1) }}
+                        @endif
+                        <form id="formFotoPerfil" action="{{ route('aluno.perfil.editar') }}" method="POST" enctype="multipart/form-data" style="display:none;">
+                            @csrf
+                            <input type="file" id="inputFotoPerfil" name="foto_perfil" accept="image/*" onchange="document.getElementById('formFotoPerfil').submit();">
+                        </form>
                     </div>
                     <h4 class="mb-2">{{ $user->name }} {{ $user->sobrenome }}</h4>
                     <p class="text-muted mb-3">{{ $user->email }}</p>
@@ -130,12 +138,13 @@
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="{{ route('aluno.perfil.editar') }}" method="POST">
+            <form action="{{ route('aluno.perfil.editar') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-body">
                     <div class="row">
+                        <!-- Remover campo de foto_perfil -->
                         <div class="col-md-6 mb-3">
-                            <label for="name" class="form-label">Nome *</label>
+                            <label for="name" class="form-label">Nome</label>
                             <input type="text" class="form-control @error('name') is-invalid @enderror" 
                                    id="name" name="name" value="{{ old('name', $user->name) }}" required>
                             @error('name')
@@ -143,7 +152,7 @@
                             @enderror
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="sobrenome" class="form-label">Sobrenome *</label>
+                            <label for="sobrenome" class="form-label">Sobrenome</label>
                             <input type="text" class="form-control @error('sobrenome') is-invalid @enderror" 
                                    id="sobrenome" name="sobrenome" value="{{ old('sobrenome', $user->sobrenome) }}" required>
                             @error('sobrenome')
@@ -151,7 +160,7 @@
                             @enderror
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="email" class="form-label">Email *</label>
+                            <label for="email" class="form-label">Email</label>
                             <input type="email" class="form-control @error('email') is-invalid @enderror" 
                                    id="email" name="email" value="{{ old('email', $user->email) }}" required>
                             @error('email')
@@ -159,7 +168,7 @@
                             @enderror
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="telefone" class="form-label">Telefone *</label>
+                            <label for="telefone" class="form-label">Telefone</label>
                             <input type="text" class="form-control @error('telefone') is-invalid @enderror" 
                                    id="telefone" name="telefone" value="{{ old('telefone', $user->telefone) }}" required>
                             @error('telefone')
@@ -167,7 +176,7 @@
                             @enderror
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="data_nascimento" class="form-label">Data de Nascimento *</label>
+                            <label for="data_nascimento" class="form-label">Data de Nascimento</label>
                             <input type="date" class="form-control @error('data_nascimento') is-invalid @enderror" 
                                    id="data_nascimento" name="data_nascimento" 
                                    value="{{ old('data_nascimento', $user->data_nascimento) }}" required>
@@ -176,7 +185,7 @@
                             @enderror
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="genero" class="form-label">Gênero *</label>
+                            <label for="genero" class="form-label">Gênero</label>
                             <select class="form-select @error('genero') is-invalid @enderror" id="genero" name="genero" required>
                                 <option value="">Selecione...</option>
                                 <option value="Masculino" {{ old('genero', $user->genero) === 'Masculino' ? 'selected' : '' }}>Masculino</option>
@@ -187,10 +196,23 @@
                             @enderror
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label for="bi" class="form-label">Bilhete de Identidade *</label>
+                            <label for="bi" class="form-label">Bilhete de Identidade</label>
                             <input type="text" class="form-control @error('bi') is-invalid @enderror" 
                                    id="bi" name="bi" value="{{ old('bi', $user->bi) }}" required>
                             @error('bi')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <!-- Novo campo: Nível Acadêmico -->
+                        <div class="col-md-6 mb-3">
+                            <label for="nivel_academico_id" class="form-label">Nível Acadêmico</label>
+                            <select class="form-select @error('nivel_academico_id') is-invalid @enderror" id="nivel_academico_id" name="nivel_academico_id" required>
+                                <option value="">Selecione...</option>
+                                @foreach(App\Models\NivelAcademico::all() as $nivel)
+                                    <option value="{{ $nivel->id }}" {{ old('nivel_academico_id', $user->nivel_academico_id) == $nivel->id ? 'selected' : '' }}>{{ $nivel->nome }}</option>
+                                @endforeach
+                            </select>
+                            @error('nivel_academico_id')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
@@ -230,3 +252,16 @@
 }
 </style>
 @endsection 
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var profileCircle = document.getElementById('profileCircle');
+        if(profileCircle) {
+            profileCircle.addEventListener('click', function() {
+                document.getElementById('inputFotoPerfil').click();
+            });
+        }
+    });
+</script>
+@endpush 

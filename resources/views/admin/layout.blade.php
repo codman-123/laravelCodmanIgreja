@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- VERSION: {{ time() }} -->
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
@@ -6,11 +7,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Painel Administrativo - Igreja')</title>
+    <title>@yield('title', 'Painel Administrativo - Igreja Graça')</title>
 
     <!-- Vite Assets -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
 
     @stack('styles')
 </head>
@@ -21,7 +25,7 @@
         <nav id="sidebar" class="active">
             <div class="sidebar-header">
                 @php $user = auth()->user(); @endphp
-                @if($user->nivel_acesso_id == 4)
+                @if ($user->nivel_acesso_id == 4)
                     <h3>Painel do Aluno</h3>
                     <div class="logo-small">PA</div>
                 @else
@@ -32,7 +36,7 @@
 
             <ul class="list-unstyled components">
                 @php $user = auth()->user(); @endphp
-                @if($user->nivel_acesso_id == 3)
+                @if ($user->nivel_acesso_id == 3)
                     <li>
                         <a href="{{ route('admin.menu.avaliacao.index') }}">
                             <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
@@ -44,7 +48,8 @@
                         </a>
                     </li>
                     <li>
-                        <a href="#ministeriosSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                        <a href="#ministeriosSubmenu" data-bs-toggle="collapse" aria-expanded="false"
+                            class="dropdown-toggle">
                             <i class="fas fa-users-cog"></i> <span>Usuários</span>
                         </a>
                         <ul class="collapse list-unstyled" id="ministeriosSubmenu">
@@ -55,6 +60,7 @@
                             </li>
                         </ul>
                     </li>
+
                 @elseif($user->nivel_acesso_id == 4)
                     <li>
                         <a href="{{ route('aluno.dashboard') }}">
@@ -81,16 +87,12 @@
                             <i class="fas fa-clipboard"></i> <span>Minhas Frequências</span>
                         </a>
                     </li>
-                    <li>
-                        <a href="{{ route('aluno.actividades') }}">
-                            <i class="fas fa-calendar"></i> <span>Atividades</span>
-                        </a>
-                    </li>
+                   
                 @else
                     @cannot('professor', auth()->user())
-                    <li>
-                        <a href="{{ route('admin.menu.usuario.index') }}"><i class="fas fa-users"></i> Utilizador</a>
-                    </li>
+                        <li>
+                            <a href="{{ route('admin.menu.usuario.index') }}"><i class="fas fa-users"></i> Utilizador</a>
+                        </li>
                     @endcannot
                     <li>
                         <a href="#cultoSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
@@ -108,7 +110,8 @@
                                     <a href="{{ route('admin.menu.turma.index') }}"><i class="fas fa-users"></i> Turmas</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('admin.menu.matricula.index') }}"><i class="fas fa-user-graduate"></i> Matrículas</a>
+                                    <a href="{{ route('admin.menu.matricula.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Matrículas</a>
                                 </li>
                             @endcannot
                         </ul>
@@ -294,7 +297,8 @@
                         <div class="dropdown">
                             <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
                                 id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <img src="{{ auth()->user()->foto_perfil ? asset(auth()->user()->foto_perfil) : 'https://ui-avatars.com/api/?name=' . urlencode(auth()->user()->name . ' ' . auth()->user()->sobrenome) . '&background=198754&color=fff' }}" alt="Perfil" class="rounded-circle me-2" width="40">
+                                <img src="{{ auth()->user()->foto_perfil ? asset(auth()->user()->foto_perfil) : 'https://ui-avatars.com/api/?name=' . urlencode(auth()->user()->name . ' ' . auth()->user()->sobrenome) . '&background=198754&color=fff' }}"
+                                    alt="Perfil" class="rounded-circle me-2" width="40">
                                 <span>{{ auth()->user()->name }} {{ auth()->user()->sobrenome }}</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
@@ -335,7 +339,7 @@
             });
 
             // SweetAlert2 para mensagens de sucesso
-            @if(session('success_alert'))
+            @if (session('success_alert'))
                 Swal.fire({
                     icon: 'success',
                     title: 'Sucesso!',
@@ -346,7 +350,7 @@
             @endif
 
             // SweetAlert2 para mensagens de erro
-            @if(session('error_alert'))
+            @if (session('error_alert'))
                 Swal.fire({
                     icon: 'error',
                     title: 'Erro!',
@@ -357,13 +361,13 @@
             @endif
 
             // SweetAlert2 para erros de validação
-            @if($errors->any())
+            @if ($errors->any())
                 Swal.fire({
                     icon: 'warning',
                     title: 'Atenção!',
                     html: `
                         <ul class="text-left">
-                            @foreach($errors->all() as $error)
+                            @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
                             @endforeach
                         </ul>
@@ -375,7 +379,7 @@
         });
 
         document.addEventListener('DOMContentLoaded', function() {
-            @if(session('success'))
+            @if (session('success'))
                 Swal.fire({
                     icon: 'success',
                     text: @json(session('success')),
@@ -383,7 +387,7 @@
                     showConfirmButton: false
                 });
             @endif
-            @if(session('error'))
+            @if (session('error'))
                 Swal.fire({
                     icon: 'error',
                     text: @json(session('error')),
