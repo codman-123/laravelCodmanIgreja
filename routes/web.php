@@ -166,3 +166,9 @@ Route::middleware(['auth'])->group(function () {
         });
     });
 });
+
+
+Route::get('/professor', function () {
+    return view('secretario.dashboard');
+})->name('professor.dashboard');
+
