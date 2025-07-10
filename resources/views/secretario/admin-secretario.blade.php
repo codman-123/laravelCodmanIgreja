@@ -24,32 +24,203 @@
         }
 
         /* Ajustes para o menu lateral */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
         #sidebar {
-            transition: all 0.3s;
+            width: 250px;
+            background: #198754;
+            color: #fff;
+            transition: all 0.3s ease;
+            height: 100vh;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            transform: translateX(0);
         }
 
-        #sidebar.active {
-            margin-left: -250px;
+        #sidebar.hidden {
+            transform: translateX(-100%);
         }
 
-        #sidebar .sidebar-header {
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        /* Ajuste para o conteúdo quando o menu é recolhido */
         #content {
-            transition: all 0.3s;
             width: 100%;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        @media (min-width: 769px) {
+            #content {
+                width: calc(100% - 250px);
+                margin-left: 250px;
+            }
+
+            #sidebar.hidden + #content {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+
+        /* Botão que acompanha a sidebar */
+        #sidebarCollapse {
+            position: fixed;
+            left: 260px;
+            top: 10px;
+            z-index: 1100;
+            transition: all 0.3s ease;
+            background: #198754;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        #sidebar.hidden + #content #sidebarCollapse {
+            left: 10px;
         }
 
         @media (max-width: 768px) {
-            #sidebar {
-                margin-left: -250px;
+            #sidebar:not(.hidden) {
+                transform: translateX(0);
             }
-            #sidebar.active {
-                margin-left: 0;
+
+            #sidebar.hidden {
+                transform: translateX(-100%);
             }
+
+            #sidebarCollapse {
+                left: 10px;
+            }
+
+            #sidebar:not(.hidden) + #content #sidebarCollapse {
+                left: 260px;
+            }
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            transition: all 0.3s;
+            height: 100%;
+            min-height: 150px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .navbar {
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            padding-left: 60px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            margin-bottom: 20px;
+            height: 100%;
+        }
+
+        .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid rgba(0,0,0,.125);
+            border-radius: 10px 10px 0 0 !important;
+        }
+
+        .container-fluid {
+            padding: 20px;
+            width: 100%;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 300px !important;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .sidebar-logo {
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .list-unstyled.components {
+            padding: 20px 0;
+            margin: 0;
+        }
+
+        .list-unstyled.components li {
+            padding: 10px 20px;
+            transition: all 0.3s;
+            list-style: none;
+        }
+
+        .list-unstyled.components li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .list-unstyled.components li:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .list-unstyled.components li.active {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .list-unstyled.components li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
         }
     </style>
 
@@ -249,41 +420,82 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-        $(document).ready(function() {
-            // Sidebar toggle
-            $('#sidebarCollapse').on('click', function() {
-                $('#sidebar').toggleClass('active');
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('sidebar');
+            const content = document.getElementById('content');
+            const sidebarCollapse = document.getElementById('sidebarCollapse');
 
-                // Muda o ícone do botão
-                if ($('#sidebar').hasClass('active')) {
-                    $(this).html('<i class="fas fa-bars"></i><span class="ms-2 d-none d-sm-inline">Menu</span>');
+            // Verifica o estado inicial
+            let isSidebarOpen = localStorage.getItem('sidebarState') !== 'closed';
+
+            // Aplica o estado inicial
+            if (!isSidebarOpen) {
+                sidebar.classList.add('hidden');
+            }
+
+            // Função para alternar a sidebar
+            function toggleSidebar() {
+                isSidebarOpen = !isSidebarOpen;
+
+                sidebar.classList.toggle('hidden');
+
+                // Salva o estado no localStorage
+                localStorage.setItem('sidebarState', isSidebarOpen ? 'open' : 'closed');
+
+                // Ajusta a posição do botão
+                adjustButtonPosition();
+            }
+
+            // Ajusta a posição do botão
+            function adjustButtonPosition() {
+                if (window.innerWidth > 768) {
+                    sidebarCollapse.style.left = sidebar.classList.contains('hidden') ? '10px' : '260px';
                 } else {
-                    $(this).html('<i class="fas fa-times"></i><span class="ms-2 d-none d-sm-inline">Fechar</span>');
+                    sidebarCollapse.style.left = sidebar.classList.contains('hidden') ? '10px' : '260px';
                 }
-            });
+            }
 
-            // Initialize select2
-            $('.select2').select2({
-                width: '100%',
-                placeholder: 'Selecione',
-                language: 'pt-BR'
-            });
+            // Evento de clique no botão
+            sidebarCollapse.addEventListener('click', toggleSidebar);
 
-            // Initialize dropdown submenus
-            $('.dropdown-toggle').on('click', function(e) {
-                if ($(this).attr('aria-expanded') === 'false') {
-                    e.preventDefault();
-                    $(this).attr('aria-expanded', 'true');
-                    $(this).next('.collapse').addClass('show');
+            // Comportamento responsivo
+            function checkResponsive() {
+                if (window.innerWidth <= 768) {
+                    // Mobile - fecha a sidebar por padrão
+                    if (isSidebarOpen) {
+                        toggleSidebar();
+                    }
+                } else {
+                    // Desktop - abre a sidebar por padrão
+                    if (!isSidebarOpen) {
+                        toggleSidebar();
+                    }
                 }
-            });
+            }
 
-            // Close other submenus when opening one
-            $('.dropdown-toggle').on('click', function() {
-                $('.dropdown-toggle').not(this).each(function() {
-                    $(this).attr('aria-expanded', 'false');
-                    $(this).next('.collapse').removeClass('show');
-                });
+            // Verifica na carga inicial
+            if (window.innerWidth <= 768) {
+                checkResponsive();
+            } else {
+                adjustButtonPosition();
+            }
+
+            // Verifica no redimensionamento
+            window.addEventListener('resize', function() {
+                if (window.innerWidth <= 768) {
+                    if (isSidebarOpen) {
+                        sidebar.classList.add('hidden');
+                        isSidebarOpen = false;
+                        localStorage.setItem('sidebarState', 'closed');
+                    }
+                } else {
+                    if (!isSidebarOpen) {
+                        sidebar.classList.remove('hidden');
+                        isSidebarOpen = true;
+                        localStorage.setItem('sidebarState', 'open');
+                    }
+                }
+                adjustButtonPosition();
             });
         });
     </script>
