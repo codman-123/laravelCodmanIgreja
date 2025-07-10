@@ -1,10 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
-use App\Models\Turma;
-use App\Models\User;
-
 
 Route::get('/', function () {
     return view('users.paginaPricipal.inicio');
@@ -81,6 +77,16 @@ Route::middleware(['auth'])->group(function () {
                 Route::put('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'update'])->name('update');
                 Route::delete('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('destroy');
             });
+
+            // Rotas de Documentos dos alunos
+            Route::prefix('alunos/documentos')->name('admin.menu.alunos.documentos.')->group(function () {
+                Route::get('/', [App\Http\Controllers\Admin\DocumentosAlunoController::class, 'index'])->name('index');
+                Route::post('/store', [App\Http\Controllers\Admin\DocumentosAlunoController::class, 'store'])->name('store');
+                Route::get('/{documento}', [App\Http\Controllers\Admin\DocumentosAlunoController::class, 'show'])->name('show');
+                Route::put('/{documento}', [App\Http\Controllers\Admin\DocumentosAlunoController::class, 'update'])->name('update');
+                Route::delete('/{documento}', [App\Http\Controllers\Admin\DocumentosAlunoController::class, 'destroy'])->name('destroy');
+            });
+
             // Rotas de Turmas
              Route::prefix('turmas')->name('admin.menu.turma.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\TurmaController::class, 'index'])->name('index');

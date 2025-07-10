@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Database\Query\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -25,7 +26,10 @@ class User extends Authenticatable
         'foto_perfil',
         'sede_id'
     ];
-
+    
+    public function documentos(){
+        return $this->hasMany(DocumentoAluno::class);
+    }
     public function nivel_acesso()
     {
         return $this->belongsTo(NivelAcesso::class, 'nivel_acesso_id');

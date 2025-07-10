@@ -54,6 +54,9 @@
                             <li>
                                 <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
                             </li>
+                            <li>
+                                <a href="{{ route('admin.menu.alunos.documentos.index')}}"><i class="fas fa-clipboard-list"></i> Documentos dos alunos</a>
+                            </li>
                              <li>
                                 <a href="{{ route('admin.menu.modulo.index')}}"><i class="fas fa-clipboard-list"></i>Módulos</a>
                             </li>

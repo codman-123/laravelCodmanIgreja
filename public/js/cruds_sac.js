@@ -188,3 +188,41 @@ async function onUpdateModulo(button,nome,descricao,status,sede_id,curso_id){
     });
 
 }
+
+
+
+function editarDocumento(documento,aluno,url){
+    const form = document.querySelector("#formCriacao");
+    form.querySelectorAll(".alunosOptions").forEach( (e) => {
+        console.log(e.value)
+        console.log(aluno)
+        
+        console.log("-----------")
+        if(e.value == aluno){
+            e.selected = true;
+
+        }
+    });
+    form.querySelectorAll(".documentosOptions").forEach( (e) => {
+        console.log(e.value)
+        console.log(documento)
+        console.log("-----------")
+        if(e.value == documento){
+            e.selected = true;
+        }
+    });
+
+    form.action = url;
+    const method = document.createElement("input");
+    method.setAttribute("name","_method");
+    method.setAttribute("value","PUT");
+    method.setAttribute("type","hidden");
+    form.appendChild(method);
+}
+function deletarDocumento(documento,aluno,url){
+    const paragraphExclusao = document.querySelector("#p_exclusao");
+    paragraphExclusao.innerText += `o ${documento} do aluno ${aluno}`;
+    const form = documento.querySelector("#formExclusao");
+    form.action=url;
+    alert(form);
+}

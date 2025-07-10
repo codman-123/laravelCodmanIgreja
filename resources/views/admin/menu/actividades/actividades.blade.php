@@ -107,6 +107,7 @@
         </div>
     </div>
 </div>
+
 <script src="{{ asset('js/cruds_sac.js')}}"></script>
 <script src="{{ asset('js/sweetalert2.js')}}"></script>
 <script src="{{ asset('js/dataTables/datatables.js')}}"></script>
