@@ -38,4 +38,13 @@ class DashboardController extends Controller
     {
         return view('admin.menu.edit', compact('id'));
     }
+
+    public function professor(){
+        return view('professores.dashboard');
+    }
+
+    public function secretario(){
+        return view('secretario.dashboard');
+    }
+
 }

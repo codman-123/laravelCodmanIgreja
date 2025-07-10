@@ -17,9 +17,17 @@ Route::middleware(['auth'])->group(function () {
 
     // Rotas do Admin
     Route::prefix('admin')->group(function () {
+
+        //Rotas da dashboard
+        Route::prefix('dashboard')->group(function(){
+            Route::get('/professor', [App\Http\Controllers\Auth\DashboardController::class, 'professor'])->name('admin.menu.professor');
+            Route::get('/secretario', [App\Http\Controllers\Auth\DashboardController::class, 'secretario'])->name('admin.menu.secretario');
+        
+        });
         // Rotas do Menu Admin
         Route::prefix('menu')->group(function () {
             Route::get('/', [App\Http\Controllers\Auth\DashboardController::class, 'index'])->name('admin.menu.index');
+     
             // Rotas de Avaliações
             Route::prefix('avaliacoes')->name('admin.menu.avaliacao.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\AvaliacaoController::class, 'index'])->name('index');
