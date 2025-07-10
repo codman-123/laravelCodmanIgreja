@@ -128,7 +128,7 @@ Route::middleware(['auth'])->group(function () {
         });
     });
 
-    //Routas para o usuario 
+    //Routas para o usuario
     Route::prefix('usuario')->group(function () {
         Route::prefix('menu')->group(function () {
             Route::prefix('homeUser')->name('homeUser.')->group(function () {
@@ -155,3 +155,9 @@ Route::middleware(['auth'])->group(function () {
         });
     });
 });
+
+
+Route::get('/professor', function () {
+    return view('professores.dashboard');
+})->name('professor.dashboard');
+
