@@ -34,8 +34,12 @@
         @else
             <form id="form-frequencia-actividade" method="POST" action="{{ route('admin.menu.frequencia_actividade.store') }}">
                 @csrf
-                <div class="row">
-                    <div class="col-md-4 mb-3">
+                <div class="row mb-3">
+                    <div class="col-md-3 mb-3">
+                        <label for="dia_semana" class="form-label">Dia da Semana</label>
+                        <input type="text" class="form-control" id="dia_semana" name="dia_semana" value="" readonly>
+                    </div>
+                    <div class="col-md-3 mb-3">
                         <label for="sede_id_atividade" class="form-label">Sede</label>
                         @if($user->nivel_acesso_id == 2)
                             <input type="text" class="form-control" value="{{ $user->sede->nome ?? 'N/A' }}" readonly>
@@ -49,7 +53,7 @@
                             </select>
                         @endif
                     </div>
-                    <div class="col-md-4 mb-3">
+                    <div class="col-md-3 mb-3">
                         <label for="actividade_id" class="form-label">Atividade</label>
                         <select class="form-select" id="actividade_id" name="actividade_id" required>
                             <option value="" selected>Selecione uma atividade</option>
@@ -58,28 +62,28 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-4 mb-3">
+                    <div class="col-md-3 mb-3">
                         <label for="data_inicio" class="form-label">Data Início</label>
-                        <input type="date" class="form-control" id="data_inicio" name="data_inicio" required>
+                        <input type="date" class="form-control" id="data_inicio" name="data_inicio" required readonly>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-4 mb-3">
+                <div class="row mb-3">
+                    <div class="col-md-3 mb-3">
                         <label for="data_fim" class="form-label">Data Fim</label>
-                        <input type="date" class="form-control" id="data_fim" name="data_fim">
+                        <input type="date" class="form-control" id="data_fim" name="data_fim" readonly>
                     </div>
-                    <div class="col-md-4 mb-3">
+                    <div class="col-md-3 mb-3">
                         <label for="hora_inicio" class="form-label">Hora Início</label>
-                        <input type="time" class="form-control" id="hora_inicio" name="hora_inicio">
+                        <input type="time" class="form-control" id="hora_inicio" name="hora_inicio" readonly>
                     </div>
-                    <div class="col-md-4 mb-3">
+                    <div class="col-md-3 mb-3">
                         <label for="hora_fim" class="form-label">Hora Fim</label>
-                        <input type="time" class="form-control" id="hora_fim" name="hora_fim">
+                        <input type="time" class="form-control" id="hora_fim" name="hora_fim" readonly>
                     </div>
-                </div>
-                <div class="mb-3">
-                    <label for="observacoes" class="form-label">Observações</label>
-                    <textarea class="form-control" id="observacoes" name="observacoes" rows="2"></textarea>
+                    <div class="col-md-3 mb-3">
+                        <label for="observacoes" class="form-label">Observações</label>
+                        <textarea class="form-control" id="observacoes" name="observacoes" rows="1"></textarea>
+                    </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
@@ -205,6 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var horaInicioInput = document.getElementById('hora_inicio');
     var horaFimInput = document.getElementById('hora_fim');
     var btnRelatorio = document.getElementById('btn-gerar-relatorio-atividade');
+    var diaSemanaInput = document.getElementById('dia_semana');
 
     // Sempre carregar usuários ao carregar a página, mesmo para secretário
     carregarUsuariosAtividade();
@@ -230,7 +235,17 @@ document.addEventListener('DOMContentLoaded', function() {
             fetch('/admin/menu/frequencia-actividade/atividade/' + id + '/dados')
                 .then(response => response.json())
                 .then(data => {
-                    if (data.data_inicio) dataInicioInput.value = data.data_inicio;
+                    if (data.data_inicio) {
+                        dataInicioInput.value = data.data_inicio;
+                        // Atualizar dia da semana automaticamente
+                        const dias = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+                        const d = new Date(data.data_inicio);
+                        if (!isNaN(d.getTime())) {
+                            diaSemanaInput.value = dias[d.getDay()];
+                        } else {
+                            diaSemanaInput.value = '';
+                        }
+                    }
                     if (data.data_fim) dataFimInput.value = data.data_fim;
                     if (data.horario_inicio) horaInicioInput.value = data.horario_inicio.substring(0,5);
                     if (data.horario_fim) horaFimInput.value = data.horario_fim.substring(0,5);
@@ -240,6 +255,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // SUBMIT: só envia status dos selecionados e mostra feedback
     document.getElementById('form-frequencia-actividade').addEventListener('submit', function(e) {
+        // Validação: só pode marcar presença no mesmo dia da atividade
+        var dataInicio = document.getElementById('data_inicio').value;
+        var hoje = new Date();
+        var hojeStr = hoje.toISOString().slice(0, 10);
+        if (dataInicio !== hojeStr) {
+            e.preventDefault();
+            Swal.fire({
+                icon: 'warning',
+                title: 'Data inválida',
+                text: 'Só é permitido marcar presença no próprio dia da atividade!'
+            });
+            return false;
+        }
         // Remover selects de status dos não selecionados
         document.querySelectorAll('.aluno-checkbox').forEach(cb => {
             if (!cb.checked) {

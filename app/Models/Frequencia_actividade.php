@@ -19,6 +19,7 @@ class Frequencia_actividade extends Model
         'data_fim',
         'status',
         'observacoes',
+        'dia_semana',
     ];
 
     public function user() { return $this->belongsTo(User::class); }

@@ -119,6 +119,7 @@ class FrequenciaActividadeController extends Controller
                     'data_fim' => $validated['data_fim'] ?? null,
                     'status' => $status,
                     'observacoes' => $validated['observacoes'] ?? null,
+                    'dia_semana' => \Carbon\Carbon::parse($validated['data_inicio'])->locale('pt_BR')->dayName,
                 ]);
                 $ids[] = $freq->id;
             }
@@ -136,6 +137,7 @@ class FrequenciaActividadeController extends Controller
                     'data_fim' => $validated['data_fim'] ?? null,
                     'status' => $status,
                     'observacoes' => $validated['observacoes'] ?? null,
+                    'dia_semana' => \Carbon\Carbon::parse($validated['data_inicio'])->locale('pt_BR')->dayName,
                 ]);
                 $ids[] = $freq->id;
             }

@@ -22,6 +22,7 @@ return new class extends Migration
             $table->date('data_fim')->nullable();
             $table->enum('status', ['Presente', 'Ausente'])->nullable();
             $table->text('observacoes')->nullable();
+            $table->string('dia_semana')->nullable();
             $table->timestamps();
         });
     }
