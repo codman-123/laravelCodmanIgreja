@@ -1,5 +1,6 @@
 @extends('admin.layout')
 @section('content')
+@php $user = auth()->user(); @endphp
 <div class="container mt-4">
     <h2 class="mb-4 text-success fw-bold">Nova Avaliação</h2>
     <form id="formAvaliacao" method="POST" action="{{ route('admin.menu.avaliacao.storeMultiple') }}">
@@ -25,7 +26,7 @@
             </div>
             <div class="col-md-4">
                 <label for="data" class="form-label">Data</label>
-                <input type="date" class="form-control" id="data" name="data" required>
+                <input type="date" class="form-control" id="data" name="data" value="{{ date('Y-m-d') }}" readonly required>
             </div>
         </div>
         
@@ -46,6 +47,19 @@
                 </div>
             </div>
         </div>
+
+        <!-- Esconder sede, município e província para secretário -->
+        @if($user->nivel_acesso_id != 2)
+            <div class="col-md-4">
+                <label for="sede_id" class="form-label">Sede</label>
+                <select class="form-select" id="sede_id" name="sede_id">
+                    @foreach($sedes as $sede)
+                        <option value="{{ $sede->id }}" {{ $user->sede_id == $sede->id ? 'selected' : '' }}>{{ $sede->nome }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <!-- município e província -->
+        @endif
 
         <div class="row mb-3">
             <div class="col-md-4">
@@ -191,7 +205,26 @@ document.getElementById('formAvaliacao').addEventListener('submit', function(e) 
         alert('Por favor, insira pelo menos uma nota.');
         return false;
     }
+
+    var dataAvaliacao = document.getElementById('data').value;
+    var hoje = new Date().toISOString().slice(0, 10);
+    if (dataAvaliacao !== hoje) {
+        e.preventDefault();
+        alert('Só é permitido avaliar na data de hoje!');
+        return false;
+    }
 });
 </script>
+@if(session('error_alert'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Atenção',
+                text: @json(session('error_alert')),
+            });
+        });
+    </script>
+@endif
 @endsection
 

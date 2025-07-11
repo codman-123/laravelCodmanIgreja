@@ -10,7 +10,7 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="nome" class="form-label">Nome *</label>
+                            <label for="nome" class="form-label">Nome </label>
                             <input type="text" class="form-control @error('nome') is-invalid @enderror" id="nome" name="nome" value="{{ old('nome') }}" required>
                             @error('nome')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -18,7 +18,7 @@
                         </div>
                         
                         <div class="col-md-6 mb-3">
-                            <label for="status" class="form-label">Status *</label>
+                            <label for="status" class="form-label">Status </label>
                             <select class="form-select @error('status') is-invalid @enderror" id="status" name="status" required>
                                 <option value="">Selecione...</option>
                                 <option value="ativo" {{ old('status') == 'ativo' ? 'selected' : '' }}>Ativo</option>
@@ -56,7 +56,7 @@
                         </div>
                         
                         <div class="col-md-6 mb-3">
-                            <label for="modulo_id" class="form-label">Módulo *</label>
+                            <label for="modulo_id" class="form-label">Módulo </label>
                             <select class="form-select @error('modulo_id') is-invalid @enderror" id="modulo_id" name="modulo_id" required>
                                 <option value="">Selecione um módulo...</option>
                                 @foreach($modulos as $modulo)
@@ -72,7 +72,7 @@
                     </div>
                     
                     <div class="mb-3">
-                        <label for="descricao" class="form-label">Descrição *</label>
+                        <label for="descricao" class="form-label">Descrição </label>
                         <textarea class="form-control @error('descricao') is-invalid @enderror" id="descricao" name="descricao" rows="3" required>{{ old('descricao') }}</textarea>
                         @error('descricao')
                             <div class="invalid-feedback">{{ $message }}</div>

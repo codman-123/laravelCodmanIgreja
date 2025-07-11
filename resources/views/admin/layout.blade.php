@@ -60,7 +60,6 @@
                             </li>
                         </ul>
                     </li>
-
                 @elseif($user->nivel_acesso_id == 4)
                     <li>
                         <a href="{{ route('aluno.dashboard') }}">
@@ -87,7 +86,6 @@
                             <i class="fas fa-clipboard"></i> <span>Minhas Frequências</span>
                         </a>
                     </li>
-                   
                 @else
                     @cannot('professor', auth()->user())
                         <li>
@@ -136,40 +134,34 @@
                             <i class="fas fa-clipboard"></i> <span>Frequência</span>
                         </a>
                     </li>
-                    @cannot('professor', auth()->user())
-                        <li>
-                            <a href="{{ route('admin.menu.provincia.index') }}">
-                                <i class="fas fa-map-marker-alt"></i> <span>Províncias</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('admin.menu.municipio.index') }}">
-                                <i class="fas fa-map-pin"></i> <span>Municípios</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('admin.menu.sede.index') }}">
-                                <i class="fas fa-map-pin"></i> <span>Sede</span>
-                            </a>
-                        </li>
-                    @endcannot
                     <li>
-                        <a href="#ministeriosSubmenu" data-bs-toggle="collapse" aria-expanded="false"
-                            class="dropdown-toggle">
-                            <i class="fas fa-users-cog"></i> <span>Usuários</span>
+                        <a href="{{ route('admin.menu.usuario.professores') }}">
+                            <i class="fas fa-chalkboard-teacher"></i> <span>Formadores</span>
                         </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.menu.usuario.alunos') }}">
+                            <i class="fas fa-child"></i> <span>Alunos</span>
+                        </a>
+                    </li>
+                    @if ($user->nivel_acesso_id == 1)
+                        <li>
+                            <a href="{{ route('admin.menu.provincia.index') }}"><i class="fas fa-map"></i>
+                                Províncias</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.menu.municipio.index') }}"><i class="fas fa-city"></i>
+                                Municípios</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.menu.sede.index') }}"><i class="fas fa-church"></i> Sedes</a>
+                        </li>
+                    @endif
+                    <li>
                         @cannot('professor', auth()->user())
                             <ul class="collapse list-unstyled" id="ministeriosSubmenu">
-                                <li>
-                                    <a href="{{ route('admin.menu.usuario.professores') }}">
-                                        <i class="fas fa-map-pin"></i> <span>Formadores</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="{{ route('admin.menu.usuario.alunos') }}">
-                                        <i class="fas fa-child"></i> Alunos
-                                    </a>
-                                </li>
+
+
                             </ul>
                         @else
                             <ul class="collapse list-unstyled" id="ministeriosSubmenu">

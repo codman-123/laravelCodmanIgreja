@@ -9,6 +9,7 @@ use App\Models\TipoAvaliacao;
 use App\Models\User; // Importando o modelo de usuário
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth; // Adicionado para obter o usuário logado
 use Illuminate\Support\Facades\Log;
 
 class AvaliacaoController extends Controller
@@ -23,7 +24,7 @@ class AvaliacaoController extends Controller
         // Debug temporário
         if($avaliacoes->count() > 0) {
             $primeira = $avaliacoes->first();
-            \Log::info('Debug Avaliação:', [
+            Log::info('Debug Avaliação:', [
                 'id' => $primeira->id,
                 'nota_id' => $primeira->nota_id,
                 'nota_valor' => $primeira->nota ? $primeira->nota->valor : 'NULL',
@@ -65,87 +66,36 @@ class AvaliacaoController extends Controller
      */
     public function store(Request $request)
     {
-       // dd($request->all());
-        $professor = request()->user();
-        // Validar se a turma pertence ao professor logado
-        $turma = $professor->turmas()->where('turmas.id', $request->turma_id)->with(['submodulo.modulo'])->first();
-        if (!$turma) {
-            return redirect()->back()->withErrors(['turma_id' => 'Turma inválida para este professor.'])->withInput();
-        }
-        // Obter o curso da turma
-        $curso_id = $turma->submodulo && $turma->submodulo->modulo ? $turma->submodulo->modulo->curso_id : null;
-        if (!$curso_id) {
-            return redirect()->back()->withErrors(['turma_id' => 'Não foi possível identificar o curso da turma selecionada.'])->withInput();
-        }
-
-        $validator = Validator::make($request->all(), [
-            'nota' => 'required|numeric|between:0,10',
-            'descricao' => 'nullable|string|max:255',
-            'tipo_de_avaliacao' => 'required|exists:tipo_avaliacoes,id',
-            'aluno_id' => [
-                'required',
-                'exists:users,id',
-                function (
-                    $attribute, $value, $fail) {
-                    $user = User::find($value);
-                    if (!$user || $user->nivel_acesso_id != 4) {
-                        $fail('O usuário selecionado não é um aluno válido.');
-                    }
-                },
-            ],
-            'data' => 'required|date|after_or_equal:today',
+        $user = Auth::user();
+        $validated = $request->validate([
+            'data_avaliacao' => 'required|date',
+            'tipo_avaliacao_id' => 'required|exists:tipo_avaliacoes,id',
             'turma_id' => 'required|exists:turmas,id',
+            'notas' => 'required|array',
         ]);
-
-        if ($validator->fails()) {
-            $errors = $validator->errors()->all();
-            Log::error('Erro de validação ao criar avaliação:', $errors);
-            return redirect()->back()
-                ->withErrors($validator)
-                ->withInput()
-                ->with('error_alert', ' Erro de validação: ' . implode(', ', $errors));
+        // Só pode avaliar na data de hoje
+        if ($validated['data_avaliacao'] !== date('Y-m-d')) {
+            return back()->with('error', 'Só é permitido avaliar na data de hoje!');
         }
-
-        try {
-            // Log dos dados recebidos
-            Log::info('Dados recebidos para criar avaliação:', $request->all());
-            Log::info('Professor ID:', ['id' => $professor->id]);
-            Log::info('Curso ID obtido:', ['curso_id' => $curso_id]);
-
-            // Criar a nota antes de criar a avaliação
-            Log::info('Criando nota...');
-            $nota = Nota::create(['valor' => $request->nota]);
-            Log::info('Nota criada:', ['nota_id' => $nota->id, 'valor' => $nota->valor]);
-
-            // Criar a avaliação associando a nota, aluno, professor logado, turma e curso
-            Log::info('Criando avaliação...');
-            $avaliacao = Avaliacao::create([
-                'nota_id' => $nota->id,
-                'descricao' => $request->descricao,
-                'data_avaliacao' => $request->data,
-                'tipo_avaliacao_id' => $request->tipo_de_avaliacao,
-                'status' => $request->has('status') ? $request->status : true,
-                'sede_id' => $professor->sede_id,
-                'user_id' => $request->aluno_id, // Aluno
-                'professor_id' => $professor->id, // Professor logado
-                'turma_id' => $request->turma_id,
-                'curso_id' => $curso_id,
+        foreach ($validated['notas'] as $aluno_id => $nota) {
+            // Impedir avaliação duplicada
+            $existe = Avaliacao::where('user_id', $aluno_id)
+                ->where('turma_id', $validated['turma_id'])
+                ->where('tipo_avaliacao_id', $validated['tipo_avaliacao_id'])
+                ->where('data_avaliacao', $validated['data_avaliacao'])
+                ->exists();
+            if ($existe) {
+                continue; // Ou retorne erro, se preferir
+            }
+            Avaliacao::create([
+                'user_id' => $aluno_id,
+                'turma_id' => $validated['turma_id'],
+                'tipo_avaliacao_id' => $validated['tipo_avaliacao_id'],
+                'data_avaliacao' => $validated['data_avaliacao'],
+                'nota' => $nota,
             ]);
-            Log::info('Avaliação criada com sucesso:', ['avaliacao_id' => $avaliacao->id]);
-
-            return redirect()->route('admin.menu.avaliacao.index')->with('success', 'Avaliação foi criada com sucesso!');
-        } catch (\Exception $e) {
-            Log::error('Erro ao criar avaliação:', [
-                'message' => $e->getMessage(),
-                'line' => $e->getLine(),
-                'file' => $e->getFile(),
-                'trace' => $e->getTraceAsString()
-            ]);
-            return redirect()->back()
-                ->withErrors(['error' => 'Erro ao criar avaliação: ' . $e->getMessage()])
-                ->withInput()
-                ->with('error_alert', ' Erro ao registrar avaliação: ' . $e->getMessage());
         }
+        return back()->with('success', 'Avaliação registrada com sucesso!');
     }
 
     /**
@@ -153,91 +103,72 @@ class AvaliacaoController extends Controller
      */
     public function storeMultiple(Request $request)
     {
-        try {
-            $request->validate([
-                'turma_id' => 'required|exists:turmas,id',
-                'tipo_de_avaliacao' => 'required|exists:tipo_avaliacoes,id',
-                'data' => 'required|date|after_or_equal:today',
-                'notas' => 'required|array|min:1',
-                'notas.*' => 'nullable|numeric|min:0|max:20',
+        $authUser = Auth::user();
+        $isSecretario = $authUser->nivel_acesso_id == 2;
+        $authSedeId = $authUser->sede_id;
+        $request->validate([
+            'turma_id' => 'required|exists:turmas,id',
+            'tipo_de_avaliacao' => 'required|exists:tipo_avaliacoes,id',
+            'data' => 'required|date',
+            'notas' => 'required|array|min:1',
+            'notas.*' => 'nullable|numeric|min:0|max:20',
+        ]);
+        if ($request->data !== date('Y-m-d')) {
+            return back()->with('error_alert', 'Só é permitido avaliar na data de hoje!')->withInput();
+        }
+        $turma = \App\Models\Turma::findOrFail($request->turma_id);
+        if ($isSecretario && $turma->sede_id != $authSedeId) {
+            return back()->with('error_alert', 'Você só pode avaliar turmas da sua sede.')->withInput();
+        }
+        $tipoAvaliacaoId = $request->tipo_de_avaliacao;
+        $dataAvaliacao = $request->data;
+        $descricao = $request->descricao ?? '';
+        $count = 0;
+        $alunosDuplicados = [];
+        foreach ($request->notas as $aluno_id => $notaValor) {
+            if ($notaValor === null || $notaValor === '') continue;
+            $existe = \App\Models\Avaliacao::where('user_id', $aluno_id)
+                ->where('turma_id', $turma->id)
+                ->where('tipo_avaliacao_id', $tipoAvaliacaoId)
+                ->where('data_avaliacao', $dataAvaliacao)
+                ->exists();
+            if ($existe) {
+                $aluno = \App\Models\User::find($aluno_id);
+                $alunosDuplicados[] = $aluno ? ($aluno->name . ' ' . $aluno->sobrenome) : 'ID ' . $aluno_id;
+                continue;
+            }
+            $aluno = \App\Models\User::where('id', $aluno_id)
+                ->where('nivel_acesso_id', 4)
+                ->where('status', 'ativo')
+                ->first();
+            if (!$aluno) continue;
+            $matricula = \App\Models\Matricula::where('user_id', $aluno_id)
+                ->where('turma_id', $turma->id)
+                ->where('status', 'ativo')
+                ->first();
+            if (!$matricula) continue;
+            $nota = \App\Models\Nota::create(['valor' => $notaValor]);
+            \App\Models\Avaliacao::create([
+                'nota_id' => $nota->id,
+                'descricao' => $descricao,
+                'data_avaliacao' => $dataAvaliacao,
+                'tipo_avaliacao_id' => $tipoAvaliacaoId,
+                'status' => true,
+                'sede_id' => $turma->sede_id,
+                'user_id' => $aluno_id,
+                'professor_id' => $authUser->id,
+                'turma_id' => $turma->id,
+                'curso_id' => $turma->submodulo && $turma->submodulo->modulo ? $turma->submodulo->modulo->curso_id : null,
             ]);
-
-            $professor = request()->user();
-            $turma = \App\Models\Turma::findOrFail($request->turma_id);
-            
-            // Verificar se o professor tem acesso à turma
-            if ($professor->nivel_acesso_id != 1 && $turma->user_id != $professor->id) {
-                return redirect()->back()->withErrors(['turma_id' => 'Você não tem permissão para avaliar esta turma.'])->withInput();
-            }
-
-            $curso_id = $turma->submodulo && $turma->submodulo->modulo ? $turma->submodulo->modulo->curso_id : null;
-            if (!$curso_id) {
-                return redirect()->back()->withErrors(['turma_id' => 'Não foi possível identificar o curso da turma selecionada.'])->withInput();
-            }
-
-            $sede_id = $turma->sede_id;
-            $tipoAvaliacaoId = $request->tipo_de_avaliacao;
-            $dataAvaliacao = $request->data;
-            $status = $request->has('status') ? $request->status : true;
-            $descricao = $request->descricao ?? '';
-            $count = 0;
-
-            foreach ($request->notas as $aluno_id => $notaValor) {
-                if ($notaValor === null || $notaValor === '') continue;
-                
-                // Verificar se o aluno existe e é válido
-                $aluno = User::where('id', $aluno_id)
-                    ->where('nivel_acesso_id', 4)
-                    ->where('status', 'ativo')
-                    ->first();
-                
-                if (!$aluno) continue;
-
-                // Verificar se o aluno está matriculado na turma
-                $matricula = \App\Models\Matricula::where('user_id', $aluno_id)
-                    ->where('turma_id', $turma->id)
-                    ->where('status', 'ativo')
-                    ->first();
-                
-                if (!$matricula) continue;
-
-                // Criar a nota
-                $nota = \App\Models\Nota::create(['valor' => $notaValor]);
-                
-                // Criar a avaliação
-                \App\Models\Avaliacao::create([
-                    'nota_id' => $nota->id,
-                    'descricao' => $descricao,
-                    'data_avaliacao' => $dataAvaliacao,
-                    'tipo_avaliacao_id' => $tipoAvaliacaoId,
-                    'status' => $status,
-                    'sede_id' => $sede_id,
-                    'user_id' => $aluno_id,
-                    'professor_id' => $professor->id,
-                    'turma_id' => $turma->id,
-                    'curso_id' => $curso_id,
-                ]);
-                
-                $count++;
-            }
-
-            if ($count > 0) {
-                return redirect()->route('admin.menu.avaliacao.index')->with('success', "$count avaliações lançadas com sucesso!");
-            } else {
-                return redirect()->back()->withErrors(['error' => 'Nenhuma avaliação foi criada. Verifique se os alunos estão matriculados na turma.'])->withInput();
-            }
-
-        } catch (\Exception $e) {
-            Log::error('Erro ao criar avaliações em massa:', [
-                'message' => $e->getMessage(),
-                'line' => $e->getLine(),
-                'file' => $e->getFile(),
-                'trace' => $e->getTraceAsString()
-            ]);
-            
-            return redirect()->back()
-                ->withErrors(['error' => 'Erro ao criar avaliações: ' . $e->getMessage()])
-                ->withInput();
+            $count++;
+        }
+        if (count($alunosDuplicados) > 0) {
+            return back()->with('error_alert', 'Os seguintes alunos já foram avaliados neste tipo hoje: ' . implode(', ', $alunosDuplicados))->withInput();
+        }
+        if ($count > 0) {
+            return redirect()->route('admin.menu.avaliacao.index')->with('success', "$count avaliações lançadas com sucesso!");
+        } else {
+            return back()->with('error_alert', 'Nenhuma avaliação foi criada. Verifique se os alunos estão matriculados na turma ou se já foram avaliados hoje.')->withInput();
         }
     }
 
@@ -379,11 +310,16 @@ class AvaliacaoController extends Controller
                     ->with('error_alert', ' Avaliação não encontrada.');
             }
 
-            $avaliacao->nota->delete(); // Deletar a nota associada
+            // Primeiro deleta a avaliação
+            $nota = $avaliacao->nota;
             $avaliacao->delete();
+            // Depois deleta a nota, se existir
+            if ($nota) {
+                $nota->delete();
+            }
 
             Log::info('Avaliação deletada com sucesso:', ['avaliacao_id' => $id]);
-            return redirect()->route('admin.menu.avaliacao.index')->with('success', 'Avaliação foi deletada com sucesso!');
+            return redirect()->route('admin.menu.avaliacao.index')->with('success_alert', 'Avaliação foi deletada com sucesso!');
         } catch (\Exception $e) {
             Log::error('Erro ao deletar avaliação:', [
                 'message' => $e->getMessage(),

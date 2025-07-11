@@ -201,3 +201,28 @@
     }
 </style>
 @endpush
+
+@if(session('success_alert'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                icon: 'success',
+                title: 'Sucesso',
+                text: @json(session('success_alert')),
+                timer: 2000,
+                showConfirmButton: false
+            });
+        });
+    </script>
+@endif
+@if(session('error_alert'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro',
+                text: @json(session('error_alert')),
+            });
+        });
+    </script>
+@endif
