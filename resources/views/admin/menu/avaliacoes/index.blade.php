@@ -25,8 +25,10 @@
             <!-- Seletor de tipo de pesquisa -->
             <select class="form-select form-select-sm me-2" id="searchType">
                 <option value="id">ID</option>
+                <option value="aluno">Aluno</option>
                 <option value="turma">Turma</option>
-                <option value="tipo">Tipo</option>
+                <option value="disciplina">Disciplina</option>
+                <option value="tipo">Tipo de Avaliação</option>
             </select>
 
             <!-- Botão para pesquisa -->
@@ -45,9 +47,11 @@
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
+                        <th scope="col">Aluno</th>
                         <th scope="col">Turma</th>
+                        <th scope="col">Disciplina</th>
                         <th scope="col">Tipo de Avaliação</th>
-                        <th scope="col">Descrição</th>
+                        <th scope="col">Nota</th>
                         <th scope="col">Data</th>
                         <th scope="col" class="text-center">Ações</th>
                     </tr>
@@ -56,15 +60,38 @@
                     @foreach ($avaliacoes as $avaliacao)
                         <tr style="cursor: pointer;" onclick="window.location.href='{{ route('admin.menu.avaliacao.show', $avaliacao->id) }}'">
                             <td>{{ $avaliacao->id }}</td>
-                            <td>{{ $avaliacao->turma->nome ?? 'N/A' }}</td>
-                            <td>{{ $avaliacao->tipoAvaliacao->nome ?? 'N/A' }}</td>
                             <td>
-                                @if($avaliacao->descricao)
-                                    <span class="text-truncate d-inline-block" style="max-width: 200px;" title="{{ $avaliacao->descricao }}">
-                                        {{ Str::limit($avaliacao->descricao, 50) }}
-                                    </span>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">
+                                        {{ substr($avaliacao->aluno->name ?? 'A', 0, 1) }}{{ substr($avaliacao->aluno->sobrenome ?? '', 0, 1) }}
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">{{ $avaliacao->aluno->name ?? 'N/A' }} {{ $avaliacao->aluno->sobrenome ?? '' }}</div>
+                                        <small class="text-muted">{{ $avaliacao->aluno->email ?? '' }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">{{ $avaliacao->turma->nome ?? 'N/A' }}</span>
+                            </td>
+                            <td>
+                                @if($avaliacao->turma && $avaliacao->turma->submodulo)
+                                    <span class="badge disciplina-badge">{{ $avaliacao->turma->submodulo->nome }}</span>
                                 @else
-                                    <span class="text-muted">Nenhuma descrição</span>
+                                    <span class="text-muted">N/A</span>
+                                @endif
+                            </td>
+                            <td>
+                                <span class="badge bg-warning text-dark">{{ $avaliacao->tipoAvaliacao->nome ?? 'N/A' }}</span>
+                            </td>
+                            <td>
+                                @if($avaliacao->nota)
+                                    <span class="nota-valor {{ $avaliacao->nota->valor >= 10 ? 'text-success' : 'text-danger' }}">
+                                        {{ $avaliacao->nota->valor }}
+                                    </span>
+                                    <small class="text-muted">/ 20</small>
+                                @else
+                                    <span class="text-muted">N/A</span>
                                 @endif
                             </td>
                             <td>{{ $avaliacao->data_avaliacao ? \Carbon\Carbon::parse($avaliacao->data_avaliacao)->format('d/m/Y') : 'N/A' }}</td>
@@ -145,6 +172,32 @@
     .badge {
         font-weight: 500;
         padding: 0.35em 0.65em;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .nota-valor {
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .nota-valor.text-success {
+        color: #198754 !important;
+    }
+
+    .nota-valor.text-danger {
+        color: #dc3545 !important;
+    }
+
+    .aluno-info {
+        min-width: 200px;
+    }
+
+    .disciplina-badge {
+        background-color: #17a2b8 !important;
+        color: white !important;
     }
 </style>
 @endpush

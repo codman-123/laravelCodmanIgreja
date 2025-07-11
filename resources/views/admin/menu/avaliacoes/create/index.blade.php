@@ -23,18 +23,31 @@
                     @endforeach
                 </select>
             </div>
-        </div>
-        <!-- Tabela dinâmica de alunos da turma -->
-        <div class="row mb-3">
-            <div class="col-12">
-                <div id="alunos-turma-table-container"></div>
-            </div>
-        </div>
-        <div class="row mb-3">
             <div class="col-md-4">
                 <label for="data" class="form-label">Data</label>
                 <input type="date" class="form-control" id="data" name="data" required>
             </div>
+        </div>
+        
+        <div class="row mb-3">
+            <div class="col-12">
+                <label for="descricao" class="form-label">Descrição</label>
+                <textarea class="form-control" id="descricao" name="descricao" maxlength="255" rows="3" placeholder="Descrição da avaliação (opcional)"></textarea>
+            </div>
+        </div>
+
+        <!-- Tabela dinâmica de alunos da turma -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <div id="alunos-turma-table-container">
+                    <div class="alert alert-info">
+                        Selecione uma turma para ver os alunos e inserir as notas.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-3">
             <div class="col-md-4">
                 <label for="status" class="form-label">Status</label>
                 <select class="form-select" id="status" name="status">
@@ -42,85 +55,141 @@
                     <option value="0">Inativo</option>
                 </select>
             </div>
-            <div class="col-md-4">
-                <!-- Campo vazio -->
-            </div>
         </div>
+
         <div class="row mb-3">
             <div class="col-12">
-                <label for="descricao" class="form-label">Descrição</label>
-                <textarea class="form-control" id="descricao" name="descricao" maxlength="255" rows="4"></textarea>
+                <button type="submit" class="btn btn-success" id="btnSubmit" disabled>
+                    <i class="fas fa-save me-2"></i>Salvar Avaliações
+                </button>
+                <a href="{{ route('admin.menu.avaliacao.index') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Cancelar
+                </a>
             </div>
         </div>
-        <div class="row mb-3">
-            <div class="col-md-6">
-                <label for="aluno_nome_2" class="form-label">Aluno</label>
-                <input type="text" class="form-control" id="aluno_nome_2" readonly>
-            </div>
-            <div class="col-md-6">
-                <label for="nota" class="form-label">Nota</label>
-                <input type="number" step="0.01" min="0" max="20" class="form-control" id="nota" name="nota" required>
-            </div>
-        </div>
-        <button type="submit" class="btn btn-success">Salvar</button>
-        <a href="{{ route('admin.menu.avaliacao.index') }}" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
 
 <script>
 function renderAlunosTable(alunos) {
     if (!alunos || alunos.length === 0) {
-        return '<div class="alert alert-warning">Nenhum aluno encontrado nesta turma.</div>';
+        return '<div class="alert alert-warning"><i class="fas fa-exclamation-triangle me-2"></i>Nenhum aluno encontrado nesta turma.</div>';
     }
-    let html = '<table class="table table-bordered"><thead><tr><th>Aluno</th><th>Nota</th></tr></thead><tbody>';
+    
+    let html = `
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-users me-2"></i>Alunos da Turma (${alunos.length})</h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="60%">Aluno</th>
+                            <th width="40%">Nota (0-20)</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+    
     alunos.forEach(aluno => {
         html += `<tr>
             <td>
                 <input type='hidden' name='alunos_ids[]' value='${aluno.id}'>
-                ${aluno.name} ${aluno.sobrenome}
+                <strong>${aluno.name} ${aluno.sobrenome}</strong>
             </td>
             <td>
-                <input type='number' step='0.01' min='0' max='20' class='form-control nota-aluno' name='notas[${aluno.id}]' data-aluno-id='${aluno.id}' required>
+                <input type='number' step='0.01' min='0' max='20' class='form-control nota-aluno' 
+                       name='notas[${aluno.id}]' data-aluno-id='${aluno.id}' 
+                       placeholder='0.00' required>
             </td>
         </tr>`;
     });
-    html += '</tbody></table>';
+    
+    html += '</tbody></table></div></div>';
     return html;
 }
 
 document.getElementById('turma_id').addEventListener('change', function() {
     const turmaId = this.value;
-    const alunoNomeInput = document.getElementById('aluno_nome_2');
-    const notaInput = document.getElementById('nota');
-    alunoNomeInput.value = '';
-    notaInput.value = '';
+    const container = document.getElementById('alunos-turma-table-container');
+    const btnSubmit = document.getElementById('btnSubmit');
+    
     if (turmaId) {
+        container.innerHTML = '<div class="text-center"><i class="fas fa-spinner fa-spin fa-2x text-primary"></i><p class="mt-2">Carregando alunos...</p></div>';
+        
         fetch(`/admin/menu/avaliacoes/turma/${turmaId}/alunos`)
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erro ao carregar alunos');
+                }
+                return response.json();
+            })
             .then(data => {
                 if (data.alunos && data.alunos.length > 0) {
-                    alunoNomeInput.value = `${data.alunos[0].name} ${data.alunos[0].sobrenome}`;
+                    container.innerHTML = renderAlunosTable(data.alunos);
+                    btnSubmit.disabled = false;
+                    
+                    // Adicionar validação de notas
+                    document.querySelectorAll('.nota-aluno').forEach(input => {
+                        input.addEventListener('input', function() {
+                            const valor = parseFloat(this.value);
+                            if (this.value === '') {
+                                this.style.backgroundColor = '';
+                                this.style.borderColor = '';
+                            } else if (valor >= 0 && valor <= 20) {
+                                if (valor >= 10) {
+                                    this.style.backgroundColor = '#d4edda';
+                                    this.style.borderColor = '#28a745';
+                                } else {
+                                    this.style.backgroundColor = '#f8d7da';
+                                    this.style.borderColor = '#dc3545';
+                                }
+                            } else {
+                                this.style.backgroundColor = '#fff3cd';
+                                this.style.borderColor = '#ffc107';
+                            }
+                        });
+                    });
                 } else {
-                    alunoNomeInput.value = 'Nenhum aluno encontrado nesta turma';
+                    container.innerHTML = '<div class="alert alert-warning"><i class="fas fa-exclamation-triangle me-2"></i>Nenhum aluno encontrado nesta turma.</div>';
+                    btnSubmit.disabled = true;
                 }
             })
             .catch(error => {
-                alunoNomeInput.value = 'Erro ao carregar alunos';
+                container.innerHTML = `<div class="alert alert-danger"><i class="fas fa-times-circle me-2"></i>Erro ao carregar alunos: ${error.message}</div>`;
+                btnSubmit.disabled = true;
             });
     } else {
-        alunoNomeInput.value = '';
-        notaInput.value = '';
+        container.innerHTML = '<div class="alert alert-info"><i class="fas fa-info-circle me-2"></i>Selecione uma turma para ver os alunos e inserir as notas.</div>';
+        btnSubmit.disabled = true;
     }
 });
-// Cor dinâmica para o campo nota
-const notaInput = document.getElementById('nota');
-notaInput.addEventListener('input', function() {
-    if (this.value === '') {
-        this.style.backgroundColor = '';
-    } else if (parseFloat(this.value) > 10) {
-        this.style.backgroundColor = '#007bff22'; // azul claro
-    } else {
-        this.style.backgroundColor = '#ff000022'; // vermelho claro
+
+// Validação do formulário
+document.getElementById('formAvaliacao').addEventListener('submit', function(e) {
+    const turmaId = document.getElementById('turma_id').value;
+    const tipoAvaliacao = document.getElementById('tipo_de_avaliacao').value;
+    const data = document.getElementById('data').value;
+    
+    if (!turmaId || !tipoAvaliacao || !data) {
+        e.preventDefault();
+        alert('Por favor, preencha todos os campos obrigatórios.');
+        return false;
+    }
+    
+    const notas = document.querySelectorAll('.nota-aluno');
+    let notasPreenchidas = 0;
+    
+    notas.forEach(nota => {
+        if (nota.value !== '') {
+            notasPreenchidas++;
+        }
+    });
+    
+    if (notasPreenchidas === 0) {
+        e.preventDefault();
+        alert('Por favor, insira pelo menos uma nota.');
+        return false;
     }
 });
 </script>

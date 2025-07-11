@@ -60,4 +60,8 @@ class Turma extends Model
         return $this->belongsToMany(User::class, 'matriculas', 'turma_id', 'user_id')
             ->wherePivot('status', 'active');
     }
+    public function curso(){
+        return $this->belongsTo(Curso::class, 'curso_id');
+    }
+
 }

@@ -29,10 +29,7 @@
                     @endphp
                     {{ $proximaAtividade ? \Carbon\Carbon::parse($proximaAtividade->data_inicio)->format('d/m/Y') : 'Nenhuma' }}
                 </div>
-                <div class="col-md-3">
-                    <strong>Status:</strong> 
-                    <span class="badge bg-success">Ativo</span>
-                </div>
+                
             </div>
         </div>
     </div>

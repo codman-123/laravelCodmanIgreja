@@ -130,13 +130,17 @@ class AlunoController extends Controller
         if (!$matricula) {
             return redirect()->route('aluno.dashboard')->with('warning', 'Você não está matriculado em nenhuma turma.');
         }
-        
+        $curso = null;
+        if ($matricula && $matricula->turma) {
+            $turma = $matricula->turma;
+            if ($turma->submodulo && $turma->submodulo->modulo) {
+                $curso = $turma->submodulo->modulo->curso;
+            }
+        }
         $turma = Turma::with('submodulo')->find($matricula->turma_id);
-        
         // Buscar o submodulo da turma do aluno
         $submodulo = $turma->submodulo;
-        
-        return view('users.aluno.disciplinas', compact('user', 'matricula', 'turma', 'submodulo'));
+        return view('users.aluno.disciplinas', compact('user', 'matricula', 'turma', 'submodulo', 'curso'));
     }
 
     public function avaliacoes()
@@ -150,7 +154,7 @@ class AlunoController extends Controller
         
         // Buscar avaliações da turma do aluno
         $avaliacoes = Avaliacao::where('turma_id', $matricula->turma_id)
-            ->with(['tipoAvaliacao', 'submodulo'])
+            ->with(['tipoAvaliacao', 'nota', 'turma.submodulo'])
             ->orderBy('data_avaliacao', 'desc')
             ->get();
         
@@ -202,12 +206,18 @@ class AlunoController extends Controller
     public function actividades()
     {
         $user = Auth::user();
-        
-        // Buscar atividades da sede do aluno
-        $actividades = Actividade::where('sede_id', $user->sede_id)
-            ->orderBy('data_inicio', 'desc')
+        // Buscar atividades da sede do aluno que ainda não passaram da data_fim
+        $actividades = \App\Models\Actividade::where('sede_id', $user->sede_id)
+            ->where(function($query) {
+                $query->whereNull('data_fim')
+                      ->where('data_inicio', '>=', now())
+                  ->orWhere(function($q) {
+                      $q->whereNotNull('data_fim')
+                        ->where('data_fim', '>=', now());
+                  });
+            })
+            ->orderBy('data_inicio', 'asc')
             ->get();
-        
         return view('users.aluno.actividades', compact('user', 'actividades'));
     }
 } 

@@ -83,9 +83,17 @@
                     <a href="{{ route('aluno.actividades') }}" class="btn btn-sm btn-outline-primary">Ver Todas</a>
                 </div>
                 <div class="card-body">
-                    @if($actividades->count() > 0)
+                    @php
+                        $atividadesFuturas = $actividades->filter(function($a) {
+                            if ($a->data_fim) {
+                                return \Carbon\Carbon::parse($a->data_fim)->gte(now());
+                            }
+                            return \Carbon\Carbon::parse($a->data_inicio)->gte(now());
+                        });
+                    @endphp
+                    @if($atividadesFuturas->count() > 0)
                         <div class="row g-3">
-                            @foreach($actividades->take(6) as $actividade)
+                            @foreach($atividadesFuturas->take(6) as $actividade)
                                 <div class="col-md-6 col-lg-4">
                                     <div class="card border-0 shadow-sm h-100 animated-card">
                                         <div class="card-body">
@@ -117,8 +125,8 @@
                     @else
                         <div class="text-center py-4">
                             <i class="fas fa-calendar fa-3x text-muted mb-3"></i>
-                            <h5 class="text-muted">Nenhuma atividade encontrada</h5>
-                            <p class="text-muted">Ainda não há atividades cadastradas para sua sede.</p>
+                            <h5 class="text-muted">Nenhuma atividade futura encontrada</h5>
+                            <p class="text-muted">Ainda não há atividades futuras cadastradas para sua sede.</p>
                         </div>
                     @endif
                 </div>

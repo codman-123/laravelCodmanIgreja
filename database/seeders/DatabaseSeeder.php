@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
             TurmaSeeder::class,
             MatriculaSeeder::class,
             ActividadeSeeder::class,
+            TipoAvaliacaoSeeder::class,
         ]);
     }
 }

@@ -30,10 +30,7 @@
                         @endphp
                         {{ $proximaAvaliacao ? \Carbon\Carbon::parse($proximaAvaliacao->data)->format('d/m/Y') : 'Nenhuma' }}
                     </div>
-                    <div class="col-md-3">
-                        <strong>Status:</strong> 
-                        <span class="badge bg-success">Ativo</span>
-                    </div>
+                    
                 </div>
             </div>
         </div>
@@ -49,10 +46,11 @@
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th>#</th>
-                                    <th>Título</th>
+                                    <th>ID</th>
+                                    <th>Descrição</th>
                                     <th>Disciplina</th>
                                     <th>Tipo</th>
+                                    <th>Nota</th>
                                     <th>Data</th>
                                     <th>Hora</th>
                                     <th>Status</th>
@@ -61,15 +59,17 @@
                             <tbody>
                                 @foreach($avaliacoes as $index => $avaliacao)
                                     <tr>
-                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ $avaliacao->id }}</td>
+                                        <td>{{ $avaliacao->descricao }}</td>
+                                        <td>{{ $avaliacao->turma->submodulo->nome ?? 'N/A' }}</td>
+                                        <td>{{ $avaliacao->tipoAvaliacao->nome ?? 'N/A' }}</td>
                                         <td>
-                                            <strong>{{ $avaliacao->titulo }}</strong>
-                                            @if($avaliacao->descricao)
-                                                <br><small class="text-muted">{{ $avaliacao->descricao }}</small>
+                                            @if($avaliacao->nota)
+                                                <span class="fw-bold">{{ $avaliacao->nota->valor }}</span>
+                                            @else
+                                                <span class="text-muted">N/A</span>
                                             @endif
                                         </td>
-                                        <td>{{ $avaliacao->submodulo->nome ?? 'N/A' }}</td>
-                                        <td>{{ $avaliacao->tipoAvaliacao->nome ?? 'N/A' }}</td>
                                         <td>{{ \Carbon\Carbon::parse($avaliacao->data)->format('d/m/Y') }}</td>
                                         <td>{{ \Carbon\Carbon::parse($avaliacao->hora)->format('H:i') }}</td>
                                         <td>
@@ -117,7 +117,7 @@
                                     <div class="card-body">
                                         <h6 class="card-title">{{ $avaliacao->titulo }}</h6>
                                         <p class="card-text">
-                                            <strong>Disciplina:</strong> {{ $avaliacao->submodulo->nome ?? 'N/A' }}<br>
+                                            <strong>Disciplina:</strong> {{ $avaliacao->turma->submodulo->nome ?? 'N/A' }}<br>
                                             <strong>Data:</strong> {{ \Carbon\Carbon::parse($avaliacao->data)->format('d/m/Y') }}<br>
                                             <strong>Hora:</strong> {{ \Carbon\Carbon::parse($avaliacao->hora)->format('H:i') }}
                                         </p>

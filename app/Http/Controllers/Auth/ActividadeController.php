@@ -8,6 +8,7 @@ use App\Http\Requests\ActividadeUpdateRequest;
 use App\Models\Actividade;
 use App\Models\Sede;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ActividadeController extends Controller
 {
@@ -34,6 +35,10 @@ class ActividadeController extends Controller
      */
     public function store(Request $request)
     {
+        $user = Auth::user();
+        if ($user->nivel_acesso_id == 2 && $request->sede_id != $user->sede_id) {
+            return redirect()->back()->withErrors(['sede_id' => 'Você só pode criar atividades para sua própria sede.'])->withInput();
+        }
         $atividade = Actividade::create($request->all());
 
         // Notificar TODOS os usuários para teste

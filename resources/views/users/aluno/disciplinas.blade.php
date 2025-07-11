@@ -21,14 +21,7 @@
                         <strong>Turma:</strong> {{ $turma->nome }}
                     </div>
                     <div class="col-md-3">
-                        <strong>Curso:</strong> {{ $turma->curso->nome ?? 'N/A' }}
-                    </div>
-                    <div class="col-md-3">
-                        <strong>Capacidade:</strong> {{ $turma->capacidade ?? 'N/A' }}
-                    </div>
-                    <div class="col-md-3">
-                        <strong>Status:</strong> 
-                        <span class="badge bg-success">Ativa</span>
+                        <strong>Curso:</strong> {{ $curso->nome ?? 'N/A' }}
                     </div>
                 </div>
             </div>
@@ -45,7 +38,7 @@
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th>#</th>
+                                    <th>ID</th>
                                     <th>Disciplina</th>
                                     <th>Descrição</th>
                                     <th>Módulo</th>

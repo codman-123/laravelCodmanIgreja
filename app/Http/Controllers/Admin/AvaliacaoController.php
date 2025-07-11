@@ -18,7 +18,21 @@ class AvaliacaoController extends Controller
      */
     public function index()
     {
-        $avaliacoes = Avaliacao::with(['nota', 'tipoAvaliacao', 'aluno', 'professor'])->get();
+        $avaliacoes = Avaliacao::with(['nota', 'tipoAvaliacao', 'aluno', 'professor', 'turma.submodulo.modulo'])->get();
+        
+        // Debug temporário
+        if($avaliacoes->count() > 0) {
+            $primeira = $avaliacoes->first();
+            \Log::info('Debug Avaliação:', [
+                'id' => $primeira->id,
+                'nota_id' => $primeira->nota_id,
+                'nota_valor' => $primeira->nota ? $primeira->nota->valor : 'NULL',
+                'turma_id' => $primeira->turma_id,
+                'turma_nome' => $primeira->turma ? $primeira->turma->nome : 'NULL',
+                'submodulo_nome' => $primeira->turma && $primeira->turma->submodulo ? $primeira->turma->submodulo->nome : 'NULL'
+            ]);
+        }
+        
         $tiposAvaliacao = TipoAvaliacao::all(); // Obter tipos de avaliação
         $turmas = \App\Models\Turma::with(['submodulo.modulo'])->get();
         // Montar array de cursos a partir das turmas
@@ -71,14 +85,15 @@ class AvaliacaoController extends Controller
             'aluno_id' => [
                 'required',
                 'exists:users,id',
-                function ($attribute, $value, $fail) {
+                function (
+                    $attribute, $value, $fail) {
                     $user = User::find($value);
                     if (!$user || $user->nivel_acesso_id != 4) {
                         $fail('O usuário selecionado não é um aluno válido.');
                     }
                 },
             ],
-            'data' => 'required|date',
+            'data' => 'required|date|after_or_equal:today',
             'turma_id' => 'required|exists:turmas,id',
         ]);
 
@@ -138,40 +153,92 @@ class AvaliacaoController extends Controller
      */
     public function storeMultiple(Request $request)
     {
-        $request->validate([
-            'turma_id' => 'required|exists:turmas,id',
-            'tipo_de_avaliacao' => 'required|exists:tipo_avaliacoes,id',
-            'data' => 'required|date',
-            'notas' => 'required|array|min:1',
-            'notas.*' => 'required|numeric|min:0|max:20',
-        ]);
-        $professor = request()->user();
-        $turma = \App\Models\Turma::findOrFail($request->turma_id);
-        $curso_id = $turma->submodulo && $turma->submodulo->modulo ? $turma->submodulo->modulo->curso_id : null;
-        $sede_id = $turma->sede_id;
-        $tipoAvaliacaoId = $request->tipo_de_avaliacao;
-        $dataAvaliacao = $request->data;
-        $status = $request->has('status') ? $request->status : true;
-        $descricao = $request->descricao;
-        $count = 0;
-        foreach ($request->notas as $aluno_id => $notaValor) {
-            if ($notaValor === null || $notaValor === '') continue;
-            $nota = \App\Models\Nota::create(['valor' => $notaValor]);
-            \App\Models\Avaliacao::create([
-                'nota_id' => $nota->id,
-                'descricao' => $descricao,
-                'data_avaliacao' => $dataAvaliacao,
-                'tipo_avaliacao_id' => $tipoAvaliacaoId,
-                'status' => $status,
-                'sede_id' => $sede_id,
-                'user_id' => $aluno_id,
-                'professor_id' => $professor->id,
-                'turma_id' => $turma->id,
-                'curso_id' => $curso_id,
+        try {
+            $request->validate([
+                'turma_id' => 'required|exists:turmas,id',
+                'tipo_de_avaliacao' => 'required|exists:tipo_avaliacoes,id',
+                'data' => 'required|date|after_or_equal:today',
+                'notas' => 'required|array|min:1',
+                'notas.*' => 'nullable|numeric|min:0|max:20',
             ]);
-            $count++;
+
+            $professor = request()->user();
+            $turma = \App\Models\Turma::findOrFail($request->turma_id);
+            
+            // Verificar se o professor tem acesso à turma
+            if ($professor->nivel_acesso_id != 1 && $turma->user_id != $professor->id) {
+                return redirect()->back()->withErrors(['turma_id' => 'Você não tem permissão para avaliar esta turma.'])->withInput();
+            }
+
+            $curso_id = $turma->submodulo && $turma->submodulo->modulo ? $turma->submodulo->modulo->curso_id : null;
+            if (!$curso_id) {
+                return redirect()->back()->withErrors(['turma_id' => 'Não foi possível identificar o curso da turma selecionada.'])->withInput();
+            }
+
+            $sede_id = $turma->sede_id;
+            $tipoAvaliacaoId = $request->tipo_de_avaliacao;
+            $dataAvaliacao = $request->data;
+            $status = $request->has('status') ? $request->status : true;
+            $descricao = $request->descricao ?? '';
+            $count = 0;
+
+            foreach ($request->notas as $aluno_id => $notaValor) {
+                if ($notaValor === null || $notaValor === '') continue;
+                
+                // Verificar se o aluno existe e é válido
+                $aluno = User::where('id', $aluno_id)
+                    ->where('nivel_acesso_id', 4)
+                    ->where('status', 'ativo')
+                    ->first();
+                
+                if (!$aluno) continue;
+
+                // Verificar se o aluno está matriculado na turma
+                $matricula = \App\Models\Matricula::where('user_id', $aluno_id)
+                    ->where('turma_id', $turma->id)
+                    ->where('status', 'ativo')
+                    ->first();
+                
+                if (!$matricula) continue;
+
+                // Criar a nota
+                $nota = \App\Models\Nota::create(['valor' => $notaValor]);
+                
+                // Criar a avaliação
+                \App\Models\Avaliacao::create([
+                    'nota_id' => $nota->id,
+                    'descricao' => $descricao,
+                    'data_avaliacao' => $dataAvaliacao,
+                    'tipo_avaliacao_id' => $tipoAvaliacaoId,
+                    'status' => $status,
+                    'sede_id' => $sede_id,
+                    'user_id' => $aluno_id,
+                    'professor_id' => $professor->id,
+                    'turma_id' => $turma->id,
+                    'curso_id' => $curso_id,
+                ]);
+                
+                $count++;
+            }
+
+            if ($count > 0) {
+                return redirect()->route('admin.menu.avaliacao.index')->with('success', "$count avaliações lançadas com sucesso!");
+            } else {
+                return redirect()->back()->withErrors(['error' => 'Nenhuma avaliação foi criada. Verifique se os alunos estão matriculados na turma.'])->withInput();
+            }
+
+        } catch (\Exception $e) {
+            Log::error('Erro ao criar avaliações em massa:', [
+                'message' => $e->getMessage(),
+                'line' => $e->getLine(),
+                'file' => $e->getFile(),
+                'trace' => $e->getTraceAsString()
+            ]);
+            
+            return redirect()->back()
+                ->withErrors(['error' => 'Erro ao criar avaliações: ' . $e->getMessage()])
+                ->withInput();
         }
-        return redirect()->route('admin.menu.avaliacao.index')->with('success', "$count avaliações lançadas com sucesso!");
     }
 
     /**
