@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Aluno;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use App\Models\User;
 use App\Models\Matricula;
 use App\Models\Avaliacao;
@@ -81,14 +82,21 @@ class AlunoController extends Controller
     public function editarPerfil(Request $request)
     {
         $user = Auth::user();
+        
+        // Log para debug
+        \Log::info('Dados recebidos no editarPerfil:', $request->all());
+        \Log::info('Arquivo recebido:', ['tem_arquivo' => $request->hasFile('foto_perfil') ? 'Sim' : 'Não']);
 
         // Se for apenas upload de foto (nenhum outro campo além de _token e foto_perfil)
         if ($request->hasFile('foto_perfil') && count($request->all()) <= 2) {
+            \Log::info('Processando apenas upload de foto');
             $request->validate([
                 'foto_perfil' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             ]);
             $foto = $request->file('foto_perfil');
+            \Log::info('Arquivo válido:', ['name' => $foto->getClientOriginalName(), 'size' => $foto->getSize()]);
             $path = $foto->store('fotos_perfil', 'public');
+            \Log::info('Arquivo salvo em:', ['path' => $path]);
             $user->update(['foto_perfil' => $path]);
             return redirect()->route('aluno.perfil')->with('success', 'Foto de perfil atualizada com sucesso!');
         }

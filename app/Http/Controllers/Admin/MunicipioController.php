@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Municipio;
 use App\Models\Provincia;
+use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 
@@ -15,25 +16,71 @@ class MunicipioController extends Controller
     {
 
         $provincias = Provincia::all();
-        $query = Municipio::query();
-        if ($request->has('provincia_id') && $request->provincia_id) {
-            $query->where('provincia_id', $request->provincia_id);
-        }
-        if ($request->has('search') && $request->search) {
-            $search = $request->search;
-            $searchType = $request->input('search_type', 'name');
+        if ($request->ajax()) {
+            $query = Municipio::query()->with('provincia');
 
-            if ($searchType === 'id') {
-                $query->where('id', $search);
-            } else {
-                $query->where('nome', 'like', '%' . $search . '%');
+            // Filtro de busca
+            $search = $request->input('search.value') ?? $request->input('search');
+            $searchType = $request->input('search_type', 'name');
+            $provinciaId = $request->input('provincia_id');
+
+            if ($search) {
+                if ($searchType === 'id') {
+                    $query->where('id', $search);
+                } else {
+                    $query->where('nome', 'like', '%' . $search . '%');
+                }
             }
+
+            if ($provinciaId) {
+                $query->where('provincia_id', $provinciaId);
+            }
+
+            return DataTables::of($query)
+                ->addColumn('provincia_nome', fn($municipio) => $municipio->provincia->nome ?? 'N/A')
+                ->addColumn('actions', fn($municipio) => view('components.municipio.actions', ['municipio' => $municipio])->render())
+                ->rawColumns(['actions'])
+                ->make(true);
         }
-        $municipios = $query->with('provincia')->get();
+
+        // Retorno padrão para carregamento inicial da página
+        $municipios = Municipio::with('provincia')->get();
 
         return view('admin.menu.municipio.index', compact('provincias', 'municipios'));
     }
 
+    public function search(Request $request)
+    {
+        if ($request->ajax()) {
+            $query = Municipio::query()->with('provincia');
+
+            // Filtros de busca
+            $search = $request->input('search.value');
+            $searchType = $request->input('search_type', 'name');
+
+            if ($search) {
+                if ($searchType === 'id') {
+                    $query->where('id', $search);
+                } else {
+                    $query->where('nome', 'like', '%' . $search . '%');
+                }
+            }
+
+            return DataTables::of($query)
+                ->addColumn('provincia_nome', function ($municipio) {
+                    return $municipio->provincia->nome ?? 'N/A';
+                })
+                ->addColumn('actions', function ($municipio) {
+                    return view('components.municipio.actions', ['municipio' => $municipio])->render();
+                })
+                ->rawColumns(['actions'])
+                ->make(true);
+        }
+
+        // Retorno padrão para carregamento inicial da página
+        $municipios = Municipio::with('provincia')->get();
+        return view('sua.view', compact('municipios'));
+    }
     public function create()
     {
         $provincias = Provincia::all();

@@ -18,8 +18,9 @@
                 <h5 class="modal-title" id="deleteModalLabel2">Descrição</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
-                <p id="descricao_curso"></p>
+            
+            <div class="modal-body row" id="modal_body">
+                <p id="descricao_curso" class="col-10"></p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
@@ -51,33 +52,29 @@
 
             </div>
 
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-hover" id="myCursoTable">
-                        <thead>
-                            <tr>
-                                <th scope="col">ID</th>
-                                <th scope="col">Nome</th>
-                                <th scope="col">Descrição</th>
-                                <th scope="col">Horário de Inicio</th>
-                                <th scope="col">Horário de Fim</th>
-                                <th scope="col">Status</th>
-                                <th scope="col">Duração</th>
-                                <th scope="col">Sede</th>
-                                <th scope="col" class="text-center">Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($cursos as $curso )
-                            <tr>
-                                <td>{{ $curso->id}}</td>
-                                <td>{{ $curso->nome}}</td>
-                                 <td>
-                                    <button class="btn btn-primary" type="button" data-bs-toggle="modal" onclick="visualizarDescricao('descricao_curso','{{ $curso->descricao}}')"  data-bs-target="#modalDescricaoCursos">Ver Descrição</button>
-                                </td>
-                               
-                                <td>{{ $curso->horario_inicio}}</td>
-                                <td>{{ $curso->horario_fim}}</td>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover" id="myCursoTable">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Horário de Inicio</th>
+                        <th scope="col">Horário de Fim</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Duração</th>
+                        <th scope="col">Sede</th>
+                        <th scope="col" class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($cursos as $curso )
+                    <tr>
+                        <td>{{ $curso->id}}</td>
+                        <td>{{ $curso->nome}}</td>
+                        
+                        <td>{{ $curso->horario_inicio}}</td>
+                        <td>{{ $curso->horario_fim}}</td>
 
                                 <td>
                                     <span class="badge bg-success">{{ $curso->status == "ativo" ? "Activo" : "Inactivo"}}</span>
@@ -85,19 +82,22 @@
                                 <td>{{ $curso->duracao}}</td>
                                 <td>{{ $curso->sede->nome}}</td>
 
-                                <td class="d-flex justify-content-center align-items-center">
-                                    <div class="dropdown action-dropdown">
-                                        <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                                            <i class="fas fa-ellipsis-v"></i>
+                        <td class="d-flex justify-content-center align-items-center">
+                            <div class="dropdown action-dropdown">
+                                <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
+                                    <li>
+                                        <button onclick="onUpdateCurso(this,'{{ $curso->status}}','{{ $curso->sede_id}}')" value="{{ route('admin.menu.curso.edit',[$curso->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalCurso">
+                                            <i class="fas fa-edit me-2 text-primary"></i> Editar
                                         </button>
-                                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
-                                            <li>
-                                                <button onclick="onUpdateCurso(this)" value="{{ route('admin.menu.curso.edit',[$curso->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalCurso">
-                                                    <i class="fas fa-edit me-2 text-primary"></i> Editar
-                                                </button>
-                                            </li>
-                                            <li>
-                                                @include('components.academico.curso.excluir.botao_excluir',[ "url" => route('admin.menu.curso.destroy',[$curso->id]), "item" => $curso->nome])
+                                    </li>
+                                    <li>
+                                        <button  class="dropdown-item" type="button" data-bs-toggle="modal" onclick="visualizarDescricao('descricao_curso','{{ $curso->descricao}}','{{ $curso->capa}}')"  data-bs-target="#modalDescricaoCursos">Descrição</button>
+                                    </li>
+                                    <li>
+                                        @include('components.academico.curso.excluir.botao_excluir',[ "url" => route('admin.menu.curso.destroy',[$curso->id]), "item" => $curso->nome])
 
                                             </li>
                                         </ul>

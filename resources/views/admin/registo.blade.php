@@ -315,11 +315,20 @@
                             <input class="form-check-input" type="checkbox" id="rememberMe" name="remember">
                             <label class="form-check-label" for="rememberMe">Lembrar-me</label>
                         </div>
-                        <a href="#" class="text-decoration-none" style="color: var(--primary-green);">Esqueceu a
+                        <a href="{{ route('auth.password.request') }}" class="text-decoration-none" style="color: var(--primary-green);">Esqueceu a
                             senha?</a>
                     </div>
                     <button type="submit" class="btn btn-green w-100 mb-3">Entrar</button>
                 </form>
+                
+                <!-- Social Login -->
+                <div class="social-login mt-4">
+                    <div class="social-login-text mb-2">ou entre com</div>
+                    <a href="{{ route('auth.google') }}" class="btn btn-light d-flex align-items-center justify-content-center w-100" style="border: 1px solid #ddd; gap: 10px; font-weight: 500; font-size: 1.1em; padding: 0.6em 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+                        <i class="fab fa-google" style="font-size: 1.5em; color: #4285F4;"></i>
+                        <span style="flex:1; text-align:center; color: #444;">Entrar com a Google</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>

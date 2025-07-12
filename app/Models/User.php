@@ -14,6 +14,7 @@ class User extends Authenticatable
         'name',
         'sobrenome',
         'email',
+        'google_id',
         'telefone',
         'municipio_id',
         'genero',
@@ -24,7 +25,8 @@ class User extends Authenticatable
         'nivel_academico_id',
         'password',
         'foto_perfil',
-        'sede_id'
+        'sede_id',
+        'email_verified_at'
     ];
 
     public function nivel_acesso()

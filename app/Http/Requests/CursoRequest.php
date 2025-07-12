@@ -23,6 +23,7 @@ class CursoRequest extends FormRequest
     {
         return [
             "nome" => "bail|required|unique:cursos,nome,$this->nome",
+            "capa" => "bail|required|mimes:png,jpg,jpeg|image",
             "descricao" => "bail|required",
             "horario_inicio" => "bail|required", 
             "horario_fim" => "bail|required", 

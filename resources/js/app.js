@@ -1,8 +1,12 @@
 // resources/js/app.js
 
-import 'bootstrap';
+import $ from 'jquery';
+window.$ = window.jQuery = $;
 import * as bootstrap from 'bootstrap';
 window.bootstrap = bootstrap;
+import 'select2';
+import 'select2/dist/css/select2.min.css';
+import 'datatables.net-bs5';
 
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import Chart from 'chart.js/auto';
@@ -14,6 +18,9 @@ import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
 
+import Swal from 'sweetalert2';
+window.Swal = Swal;
+
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize tooltips
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
@@ -22,9 +29,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Toggle Sidebar
-    document.getElementById('sidebarCollapse').addEventListener('click', function() {
-        document.getElementById('sidebar').classList.toggle('active');
-    });
+    // Proteção para addEventListener
+    const btnSidebar = document.getElementById('sidebarCollapse');
+    if (btnSidebar) {
+        btnSidebar.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+    }
 
     // Initialize dropdowns
     var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));

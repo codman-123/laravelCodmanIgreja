@@ -10,7 +10,7 @@ class Modulo extends Model
         "nome",
         "status",
         "curso_id",
-        "descriacao",
+        "descricao",
         "sede_id",
     ];
 

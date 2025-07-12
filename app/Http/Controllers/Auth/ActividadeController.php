@@ -17,8 +17,15 @@ class ActividadeController extends Controller
      */
     public function index()
     {
-        $actividades = Actividade::all();
-        $sedes = Sede::all();
+        $user = auth()->user();
+        $isSecretario = $user && $user->nivel_acesso_id == 2;
+        if ($isSecretario) {
+            $actividades = Actividade::where('sede_id', $user->sede_id)->get();
+            $sedes = Sede::where('id', $user->sede_id)->get();
+        } else {
+            $actividades = Actividade::all();
+            $sedes = Sede::all();
+        }
         return view('admin.menu.actividades.actividades',compact('sedes','actividades'));
     }
 

@@ -263,5 +263,22 @@
             });
         }
     });
+
+    @if (session('success'))
+        Swal.fire({
+            icon: 'success',
+            text: @json(session('success')),
+            timer: 2500,
+            showConfirmButton: false
+        });
+    @endif
+    @if (session('error'))
+        Swal.fire({
+            icon: 'error',
+            text: @json(session('error')),
+            timer: 3500,
+            showConfirmButton: false
+        });
+    @endif
 </script>
 @endpush 
