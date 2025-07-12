@@ -25,7 +25,7 @@
         <nav id="sidebar" class="active">
             <div class="sidebar-header">
                 @php $user = auth()->user(); @endphp
-                @if ($user->nivel_acesso_id == 4)
+                @if ($user && $user->nivel_acesso_id == 4)
                     <h3>Painel do Aluno</h3>
                     <div class="logo-small">PA</div>
                 @else
@@ -36,7 +36,7 @@
 
             <ul class="list-unstyled components">
                 @php $user = auth()->user(); @endphp
-                @if ($user->nivel_acesso_id == 3)
+                @if ($user && $user->nivel_acesso_id == 3)
                     <li>
                         <a href="{{ route('admin.menu.avaliacao.index') }}">
                             <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
@@ -60,7 +60,7 @@
                             </li>
                         </ul>
                     </li>
-                @elseif($user->nivel_acesso_id == 4)
+                @elseif($user && $user->nivel_acesso_id == 4)
                     <li>
                         <a href="{{ route('aluno.dashboard') }}">
                             <i class="fas fa-tachometer-alt"></i> <span>Dashboard</span>
@@ -144,7 +144,7 @@
                             <i class="fas fa-child"></i> <span>Alunos</span>
                         </a>
                     </li>
-                    @if ($user->nivel_acesso_id == 1)
+                    @if ($user && $user->nivel_acesso_id == 1)
                         <li>
                             <a href="{{ route('admin.menu.provincia.index') }}"><i class="fas fa-map"></i>
                                 Províncias</a>
@@ -289,9 +289,13 @@
                         <div class="dropdown">
                             <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
                                 id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <img src="{{ auth()->user()->foto_perfil ? asset(auth()->user()->foto_perfil) : 'https://ui-avatars.com/api/?name=' . urlencode(auth()->user()->name . ' ' . auth()->user()->sobrenome) . '&background=198754&color=fff' }}"
+                                <img src="{{ auth()->check() && auth()->user()->foto_perfil ? asset(auth()->user()->foto_perfil) : 'https://ui-avatars.com/api/?name=' . urlencode(auth()->check() ? (auth()->user()->name . ' ' . auth()->user()->sobrenome) : 'Visitante') . '&background=198754&color=fff' }}"
                                     alt="Perfil" class="rounded-circle me-2" width="40">
-                                <span>{{ auth()->user()->name }} {{ auth()->user()->sobrenome }}</span>
+                                <span>
+                                    @if(auth()->check())
+                                        {{ auth()->user()->name }} {{ auth()->user()->sobrenome }}
+                                    @endif
+                                </span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
                                 <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu
