@@ -1,7 +1,12 @@
-@extends('admin.layout')
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }
+@endphp
 
-@section('title', 'Dashboard - Avaliações')
-
+@extends($extends)
+@section('title', 'Dashboard - Actividades')
 @section('content')
 <link style="display: none" rel="stylesheet" href="{{ asset('js/dataTables/datatables.min.css')}}">
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
@@ -42,8 +47,10 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-
-        @include('components.actividades.botao_actividades')
+        @cannot('professor')
+            
+            @include('components.actividades.botao_actividades')
+        @endcannot
 
     </div>
     <div class="card-body">
@@ -63,7 +70,10 @@
                         <th scope="col">Local</th>
                         <th scope="col">Sede</th>
                         <th scope="col">Status</th>
-                        <th scope="col" class="text-center">Ações</th>
+                        @cannot('professor')
+                            
+                            <th scope="col" class="text-center">Ações</th>
+                        @endcannot
                     </tr>
                 </thead>
                 <tbody>
@@ -82,7 +92,8 @@
                         <td>{{ $actividade->local}}</td>
                         <td>{{ $actividade->sede->nome}}</td>
                         <td>{{ $actividade->status  ? "Ativo" : "Inativo"}}</td>
-                        <td class="d-flex justify-content-center align-items-center">
+                        @cannot('professor')
+                            <td class="d-flex justify-content-center align-items-center">
                             <div class="dropdown action-dropdown">
                                 <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="fas fa-ellipsis-v"></i>
@@ -99,6 +110,7 @@
                                 </ul>
                             </div>
                         </td>
+                        @endcannot
                     </tr>
                     @endforeach
 

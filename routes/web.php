@@ -165,7 +165,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserInicio'])->name('DashUserInicio');
                 Route::get('/DashUserActividades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserActividades'])->name('DashUserActividades');
                 Route::get('/DashUserCursos', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserCursos'])->name('DashUserCursos');
-                Route::get('/DashUserDetalhesCurso', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserDetalhesCurso'])->name('DashUserDetalhesCurso');
+                Route::get('/DashUserDetalhesCurso/{curso}', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserDetalhesCurso'])->name('DashUserDetalhesCurso');
                 Route::get('/DashUserdetalhes', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserdetalhes'])->name('DashUserdetalhes');
                 Route::get('/detalhesActidades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'detalhesActidades'])->name('detalhesActidades');
                 Route::get('/etitarPerfil', [App\Http\Controllers\UserHome\DashboardUserController::class, 'etitarPerfil'])->name('etitarPerfil');

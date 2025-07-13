@@ -1,4 +1,11 @@
-@extends('admin.layout')
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }
+@endphp
+
+@extends($extends)
 
 @section('title', 'Dashboard - Acadêmico - Documentos - alunos')
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

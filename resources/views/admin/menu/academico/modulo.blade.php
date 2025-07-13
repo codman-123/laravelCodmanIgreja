@@ -1,4 +1,11 @@
-@extends('admin.layout')
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }
+@endphp
+
+@extends($extends)
 
 @section('title', 'Dashboard - Acadêmico - Modulo')
 

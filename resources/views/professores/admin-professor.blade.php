@@ -237,7 +237,7 @@
                     <a href="#"><i class="fas fa-clipboard-check"></i> <span>Avaliações</span></a>
                 </li>
                 <li>
-                    <a href="#"><i class="fas fa-clipboard"></i> <span>Atividades</span></a>
+                    <a href="{{ route('admin.menu.actividade.index')}}"><i class="fas fa-clipboard"></i> <span>Atividades</span></a>
                 </li>
                 <li>
                     <a href="#"><i class="fas fa-clipboard-list"></i> <span>Frequência</span></a>

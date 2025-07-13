@@ -11,7 +11,6 @@
     <!-- Vite Assets -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-
     @stack('styles')
 </head>
 
@@ -25,7 +24,7 @@
 
             <ul class="list-unstyled components">
                 <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
-                    <a href=""><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                    <a href="{{ route('admin.menu.index')}}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
                 </li>
 
                 <li>
@@ -289,9 +288,10 @@
 
     <!-- Additional Scripts -->
     @stack('scripts')
-
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
         $(document).ready(function() {
             $('.select2').select2({
@@ -301,7 +301,6 @@
             });
         });
     </script>
-
 </body>
 
 </html>

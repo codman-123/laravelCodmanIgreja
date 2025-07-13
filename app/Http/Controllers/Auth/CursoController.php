@@ -9,6 +9,7 @@ use App\Models\Curso;
 use App\Models\Sede;
 use App\Models\Status;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class CursoController extends Controller
@@ -18,8 +19,12 @@ class CursoController extends Controller
      */
     public function index()
     {
-        $cursos = Curso::all();
+        $auth_user = Auth::user();
         $sedes = Sede::all();
+        if($auth_user->nivel_acesso_id == 1){
+            $cursos = Curso::all();
+        }
+        $cursos = Curso::whereSedeId($auth_user->sede_id)->get();
         return view('admin.menu.academico.curso',compact('cursos','sedes'));
     }
 
@@ -39,6 +44,9 @@ class CursoController extends Controller
         $requestAll = $request->all();
         $path = $request->capa->store('cursos/capas','public'); 
         $requestAll["capa"] = $path;
+        if(Auth::user()->nivel_acesso_id !== 1){
+            $requestAll["sede_id"] = Auth::user()->sede_id;
+        }
         Curso::create($requestAll);
         session()->flash("curso.store","value");
         return to_route('admin.menu.curso.index');

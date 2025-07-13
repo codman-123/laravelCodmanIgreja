@@ -238,7 +238,7 @@
 
             <ul class="list-unstyled components">
                 <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
-                    <a href=""><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                    <a href="{{ route('admin.menu.secretario')}}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
                 </li>
 
                 <li>
@@ -253,7 +253,7 @@
                     </a>
                     <ul class="collapse list-unstyled" id="cultoSubmenu">
                             <li>
-                                <a href="#"><i class="fas fa-book"></i> Cursos</a>
+                                <a href="{{ route('admin.menu.curso.index')}}"><i class="fas fa-book"></i> Cursos</a>
                             </li>
                             <li>
                                 <a href="#"><i class="fas fa-chalkboard-teacher"></i> Disciplinas</a>
@@ -274,7 +274,7 @@
                 </li>
 
                     <li>
-                        <a href="#">
+                        <a href="{{ route('admin.menu.actividade.index')}}">
                             <i class="fas fa-clipboard"></i> <span>Atividades</span>
                         </a>
                     </li>
@@ -302,13 +302,11 @@
                             <i class="fas fa-map-pin"></i> <span>Municípios</span>
                         </a>
                     </li>
-
-                    <li>
-                        <a href="#">
+                     <li>
+                        <a href="{{ route('admin.menu.sede.show',[auth()->user()->id])}}">
                             <i class="fas fa-map-pin"></i> <span>Sede</span>
                         </a>
                     </li>
-
                 <li>
                     <a href="#ministeriosSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                         <i class="fas fa-users-cog"></i> <span>Usuários</span>
@@ -418,6 +416,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

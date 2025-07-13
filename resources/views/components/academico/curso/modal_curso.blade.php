@@ -41,7 +41,7 @@
                 @error('horario_inicio')
                 <p class="erro">{{ $message}}</p>
                 @enderror
-                <label for="horarioCurso" class="form-label">Horário</label>
+                <label for="horarioCurso" class="form-label">Horário de Início</label>
                 <input type="time" min="07:00" max="18:00" class="form-control" id="horario_inicio" name="horario_inicio" required>
               </div>
 
@@ -50,17 +50,17 @@
                 @error('horario_fim')
                 <p class="erro">{{ $message}}</p>
                 @enderror
-                <label for="horarioCurso" class="form-label">Horário</label>
+                <label for="horarioCurso" class="form-label">Horário de Fim </label>
                 <input type="time" min="07:00" max="18:00" class="form-control" id="horario_fim" name="horario_fim" required>
               </div>
               <div class="col-md-4 mb-3">
                 <label for="duracaoCurso" class="form-label">Duração (meses)</label>
-                <input type="text" class="form-control" id="duracao" name="duracao" required>
+                <input type="number" min="1"  class="form-control" id="duracao" name="duracao" required>
               </div>
           </div>
 
           <div class="row">
-            <div class="mb-3 col-md-6">
+            <div class="mb-3 {{ auth()->user()->nivel_acesso_id != 1 ? 'col-md-12' : 'col-md-6'}}">
               @error('status')
                 <p class="erro">{{ $message}}</p>
               @enderror
@@ -74,7 +74,8 @@
               </select>
             </div>
           </div>
-          <div class="mb-3 col-md-6">
+          @cannot('secretario')
+            <div class="mb-3 col-md-6">
             @error('sede_id')
             <p class="erro">{{ $message}}</p>
             @enderror
@@ -87,6 +88,7 @@
               @endforeach
             </select>
           </div>
+          @endcannot
          
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>

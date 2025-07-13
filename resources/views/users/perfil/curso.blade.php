@@ -19,146 +19,49 @@
 
             <!-- Cursos Inscritos -->
             <div class="row">
-                <!-- Curso 1 -->
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 border-success">
-                        <div class="card-header bg-success text-white">
-                            <h5 class="mb-0">Formação Bíblica</h5>
-                        </div>
-                        <div class="card-body">
-                            <div class="text-center mb-3">
-                                <i class="fas fa-bible fa-3x text-success mb-2"></i>
-                                <p class="text-muted">Estudo aprofundado das Sagradas Escrituras</p>
+               @forelse ($cursos as $curso )
+                     <!-- Curso  -->
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 border-success">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">{{$curso->nome}}</h5>
                             </div>
-                            <ul class="list-group list-group-flush mb-3">
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Progresso
-                                    <span class="badge bg-success rounded-pill">65%</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Início
-                                    <span>15/03/2024</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Término previsto
-                                    <span>15/09/2024</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="card-footer bg-transparent">
-                            <div class="d-grid gap-2">
-                                <a href="#" class="btn btn-outline-success">Continuar Curso</a>
-                                <a href="{{ route('painelUser.DashUserDetalhesCurso') }}" class="btn btn-link text-success">Ver Detalhes</a>
+                            <div class="card-body">
+                                <div class="text-center mb-3">
+                                    <i class="fas fa-bible fa-3x text-success mb-2"></i>
+                                    <p class="text-muted">{{$curso->descricao}}</p>
+                                </div>
+                                <ul class="list-group list-group-flush mb-3">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Progresso
+                                        <span class="badge bg-success rounded-pill">65%</span>
+                                    </li>
+                                     <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Duração
+                                        <span class="badge bg-success rounded-pill">{{$curso->duracao}}</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Horário de Início
+                                        <span>{{\Carbon\Carbon::parse($curso->horario_inico)->format('H:i')}}</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Horário de Término
+                                        <span>{{\Carbon\Carbon::parse($curso->horario_fim)->format('H:i')}}</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <div class="d-grid gap-2">
+                                    <a href="#" class="btn btn-outline-success">Continuar Curso</a>
+                                    <a href="{{ route('painelUser.DashUserDetalhesCurso',[$curso->id]) }}" class="btn btn-link text-success">Ver Detalhes</a>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Curso 2 -->
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 border-success">
-                        <div class="card-header bg-success text-white">
-                            <h5 class="mb-0">Liturgia e Sacramentos</h5>
-                        </div>
-                        <div class="card-body">
-                            <div class="text-center mb-3">
-                                <i class="fas fa-church fa-3x text-success mb-2"></i>
-                                <p class="text-muted">Compreendendo a celebração da fé</p>
-                            </div>
-                            <ul class="list-group list-group-flush mb-3">
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Progresso
-                                    <span class="badge bg-success rounded-pill">30%</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Início
-                                    <span>01/04/2024</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Término previsto
-                                    <span>01/10/2024</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="card-footer bg-transparent">
-                            <div class="d-grid gap-2">
-                                <a href="#" class="btn btn-outline-success">Continuar Curso</a>
-                                <a href="{{ route('painelUser.DashUserDetalhesCurso') }}" class="btn btn-link text-success">Ver Detalhes</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Curso 3 -->
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 border-success">
-                        <div class="card-header bg-success text-white">
-                            <h5 class="mb-0">Doutrina Social da Igreja</h5>
-                        </div>
-                        <div class="card-body">
-                            <div class="text-center mb-3">
-                                <i class="fas fa-hands-helping fa-3x text-success mb-2"></i>
-                                <p class="text-muted">Fé em ação na sociedade</p>
-                            </div>
-                            <ul class="list-group list-group-flush mb-3">
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Progresso
-                                    <span class="badge bg-success rounded-pill">15%</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Início
-                                    <span>10/05/2024</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Término previsto
-                                    <span>10/11/2024</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="card-footer bg-transparent">
-                            <div class="d-grid gap-2">
-                                <a href="#" class="btn btn-outline-success">Continuar Curso</a>
-                                <a href="{{ route('painelUser.DashUserDetalhesCurso') }}" class="btn btn-link text-success">Ver Detalhes</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Curso Concluído -->
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 border-success">
-                        <div class="card-header bg-secondary text-white">
-                            <h5 class="mb-0">Introdução à Teologia</h5>
-                            <span class="badge bg-success">Concluído</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="text-center mb-3">
-                                <i class="fas fa-pray fa-3x text-success mb-2"></i>
-                                <p class="text-muted">Fundamentos da reflexão sobre a fé</p>
-                            </div>
-                            <ul class="list-group list-group-flush mb-3">
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Progresso
-                                    <span class="badge bg-success rounded-pill">100%</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Conclusão
-                                    <span>20/02/2024</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Nota final
-                                    <span class="badge bg-success">9.5</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="card-footer bg-transparent">
-                            <div class="d-grid gap-2">
-                                <a href="#" class="btn btn-success">Emitir Certificado</a>
-                                <a href="{{ route('painelUser.DashUserDetalhesCurso') }}" class="btn btn-link text-success">Ver Detalhes</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+               @empty
+                   <p class="lead text-center ">Sem Cursos Disponíveis</p>
+               @endforelse
             </div>
         </main>
     </div>

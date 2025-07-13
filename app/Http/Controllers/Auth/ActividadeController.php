@@ -8,6 +8,7 @@ use App\Http\Requests\ActividadeUpdateRequest;
 use App\Models\Actividade;
 use App\Models\Sede;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ActividadeController extends Controller
 {
@@ -16,7 +17,11 @@ class ActividadeController extends Controller
      */
     public function index()
     {
-        $actividades = Actividade::all();
+        $auth_user = Auth::user();
+        if($auth_user->nivel_acesso_id == 1){
+            $actividades = Actividade::all();
+        }
+        $actividades = Actividade::whereSedeId($auth_user->sede_id)->get();
         $sedes = Sede::all();
         return view('admin.menu.actividades.actividades',compact('sedes','actividades'));
     }
@@ -34,8 +39,12 @@ class ActividadeController extends Controller
      */
     public function store(ActividadeRequest $request)
     {
-        
-        Actividade::create($request->all());
+        $auth_user = Auth::user();
+        $requestAll = $request->all();
+        if($auth_user->nivel_acesso_id !== 1){
+            $requestAll["sede_id"] = $auth_user->sede_id;
+        }
+        Actividade::create($requestAll);
         session()->flash("actividade.store","value");
         return to_route('admin.menu.actividade.index');
     }

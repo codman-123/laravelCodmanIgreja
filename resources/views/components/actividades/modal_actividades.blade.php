@@ -76,14 +76,15 @@
             <div class="row">
 
 
-              <div class="col-md-6 mb-3">
+              <div class="{{ auth()->user()->nivel_acesso_id != 1 ? 'col-md-12' : 'col-md-6'}} mb-3">
                 @error("local")
                 <p class="erro">{{$message}}</p>
               @enderror
                 <label for="horarioCurso" class="form-label">Local</label>
                 <input type="text" class="form-control" id="local" name="local" required>
               </div>
-              <div class="col-md-6 mb-3">
+              @cannot('secretario')
+                 <div class="col-md-6 mb-3">
                 @error('sede_id')
                 <p class="erro">{{ $message}}</p>
                 @enderror
@@ -97,6 +98,7 @@
                 </select>
               </div>
 
+              @endcannot
             </div>
 
           </div>

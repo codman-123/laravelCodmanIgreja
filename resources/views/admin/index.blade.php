@@ -23,7 +23,7 @@
                 <div>
                     <h6 class="text-muted">Total de Alunos</h6>
                     <h3>{{ $totalEstudantes }}</h3>
-                    <p class="text-success"><i class="fas fa-arrow-up me-1"></i> 12 novos este mês</p>
+                    <p class="text-success"><i class="fas fa-arrow-up me-1"></i> {{$totalEstudantesDoMesActual}} novos este mês</p>
                 </div>
                 
             </div>
@@ -46,7 +46,7 @@
                 <div>
                     <h6 class="text-muted">Total de Usuários</h6>
                     <h3>{{ $totalUsuarios }}</h3>
-                    <p class="text-success"><i class="fas fa-arrow-up me-1"></i> 12.3% do mês passado</p>
+                    <p class="text-success"><i class="fas fa-arrow-up me-1"></i>{{$totalUsuariosDoMesActual}}  Novos usuários neste Mês</p>
                 </div>
                 
             </div>
@@ -58,7 +58,7 @@
                 <div>
                     <h6 class="text-muted">Total de Turmas</h6>
                     <h3>{{ $totalTurmas }}</h3>
-                    <p class="text-success"><i class="fas fa-arrow-up me-1"></i> 2 novas este mês</p>
+                    <p class="text-success"><i class="fas fa-arrow-up me-1"></i> {{$totalTurmasDoMesActual}}  novas Turmas este mês</p>
                 </div>
             </div>
         </div>
@@ -70,7 +70,7 @@
     <div class="col-md-8 mb-3">
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">Crescimento do Departamento de Jovens</h5>
+                <h5 class="card-title">Crescimento de usuários ao Longo do Ano </h5>
             </div>
             <div class="card-body">
                 <canvas id="churchGrowthChart" height="300"></canvas>
@@ -80,7 +80,7 @@
     <div class="col-md-4 mb-3">
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">Distribuição por Recursos</h5>
+                <h5 class="card-title">Actividades Do Ano </h5>
             </div>
             <div class="card-body">
                 <canvas id="ministryDistributionChart" height="300"></canvas>
@@ -88,34 +88,34 @@
         </div>
     </div>
 </div>
+
 @endsection
+
 
 @push('scripts')
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Church Growth Chart
-    var growthCtx = document.getElementById('churchGrowthChart').getContext('2d');
-    var growthChart = new Chart(growthCtx, {
+    const usuariosPorMeses = @json($usuariosPorMeses);
+    const actividadesPorMeses = @json($actividadesPorMeses);
+    
+    let usuarios = [];
+    for (let index = 0; index < usuariosPorMeses.length; index++) {
+        usuarios[index] = usuariosPorMeses[index].total;
+    }
+
+    let actividades = [];
+    for (let index = 0; index < actividadesPorMeses.length; index++) {
+        actividades[index] = actividadesPorMeses[index].total;
+    }
+    let growthCtx = document.getElementById('churchGrowthChart').getContext('2d');
+    let growthChart = new Chart(growthCtx, {
         type: 'line',
         data: {
-            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+            labels: [],
             datasets: [{
                 label: 'Membros',
-                data: [1050, 1080, 1100, 1120, 1140, 1160, 1180, 1200, 1220, 1230, 1240, 1248],
-                backgroundColor: 'rgba(25, 135, 84, 0.1)',
-                borderColor: '#198754',
-                borderWidth: 2,
-                tension: 0.3,
-                pointBackgroundColor: '#198754'
-            }, {
-                label: 'Visitantes',
-                data: [250, 280, 300, 320, 340, 360, 380, 400, 420, 430, 440, 450],
-                backgroundColor: 'rgba(13, 110, 253, 0.1)',
-                borderColor: '#0d6efd',
-                borderWidth: 2,
-                tension: 0.3,
-                pointBackgroundColor: '#0d6efd'
+                data: [],
             }]
         },
         options: {
@@ -130,19 +130,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     intersect: false,
                 }
             },
-            scales: {
-                y: {
-                    beginAtZero: false,
-                    grid: {
-                        drawBorder: false
-                    }
-                },
-                x: {
-                    grid: {
-                        display: false
-                    }
-                }
-            }
+           
         }
     });
 
@@ -151,18 +139,10 @@ document.addEventListener('DOMContentLoaded', function() {
     var ministryChart = new Chart(ministryCtx, {
         type: 'doughnut',
         data: {
-            labels: ['Alunos', 'Professores', '', 'Sub-admin', 'avaliações', 'Documentos'],
+            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
             datasets: [{
-                data: [25, 20, 18, 15, 12, 10],
-                backgroundColor: [
-                    '#198754',
-                    '#0d6efd',
-                    '#ffc107',
-                    '#6f42c1',
-                    '#fd7e14',
-                    '#20c997'
-                ],
-                borderWidth: 0
+                label: "Número de Actividades Por Mês",
+                data: actividades,
             }]
         },
         options: {
