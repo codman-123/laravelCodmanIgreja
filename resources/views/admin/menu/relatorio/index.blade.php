@@ -94,7 +94,7 @@
     <div class="col-12">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-success text-white">
-                <h5 class="mb-0" id="report-title">Relatório de Usuários</h5>
+                <h5 class="mb-0" id="report-title text-white">Relatório de Usuários</h5>
             </div>
             <div class="card-body">
                 <!-- Alunos -->

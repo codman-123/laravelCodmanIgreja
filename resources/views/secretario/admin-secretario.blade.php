@@ -280,7 +280,7 @@
                     </li>
 
                 <li>
-                    <a href="#">
+                    <a href="{{ route('admin.relatorios.indexSecretario') }}">
                         <i class="fas fa-file-alt"></i> <span>Relatórios</span>
                     </a>
                 </li>
