@@ -8,6 +8,27 @@
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
     @include('components.academico.curso.excluir.excluir')
     @include('components.academico.curso.modal_curso')
+
+</div>
+<!--  Modal de Visualização -->  
+    <div class="modal fade" id="modalDescricaoCursos" tabindex="-1" aria-labelledby="deleteModalLabel2" aria-hidden="true">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel2">Descrição</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <div class="modal-body row" id="modal_body">
+                <p id="descricao_curso" class="col-10"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+        </form>
+    </div>
 </div>
 
 <div class="row mb-4">
@@ -37,7 +58,6 @@
                     <tr>
                         <th scope="col">ID</th>
                         <th scope="col">Nome</th>
-                        <th scope="col">Descrição</th>
                         <th scope="col">Horário de Inicio</th>
                         <th scope="col">Horário de Fim</th>
                         <th scope="col">Status</th>
@@ -51,12 +71,12 @@
                     <tr>
                         <td>{{ $curso->id}}</td>
                         <td>{{ $curso->nome}}</td>
-                        <td>{{ $curso->descricao}}</td>
+                        
                         <td>{{ $curso->horario_inicio}}</td>
                         <td>{{ $curso->horario_fim}}</td>
 
                         <td>
-                            <span class="badge bg-success">{{ $curso->status ? "Activo" : "Inactivo"}}</span>
+                            <span class="badge bg-success">{{ $curso->status == "ativo" ? "Activo" : "Inactivo"}}</span>
                         </td>
                         <td>{{ $curso->duracao}}</td>
                         <td>{{ $curso->sede->nome}}</td>
@@ -68,9 +88,12 @@
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
                                     <li>
-                                        <button onclick="onUpdateCurso(this)" value="{{ route('admin.menu.curso.edit',[$curso->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalCurso">
+                                        <button onclick="onUpdateCurso(this,'{{ $curso->status}}','{{ $curso->sede_id}}')" value="{{ route('admin.menu.curso.edit',[$curso->id])}}" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalCurso">
                                             <i class="fas fa-edit me-2 text-primary"></i> Editar
                                         </button>
+                                    </li>
+                                    <li>
+                                        <button  class="dropdown-item" type="button" data-bs-toggle="modal" onclick="visualizarDescricao('descricao_curso','{{ $curso->descricao}}','{{ $curso->capa}}')"  data-bs-target="#modalDescricaoCursos">Descrição</button>
                                     </li>
                                     <li>
                                         @include('components.academico.curso.excluir.botao_excluir',[ "url" => route('admin.menu.curso.destroy',[$curso->id]), "item" => $curso->nome])

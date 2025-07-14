@@ -15,8 +15,6 @@ class AvaliacaoController extends Controller
     public function index()
     {
         $avaliacoes = Avaliacao::all();
-        $disciplinas = \App\Models\Disciplina::all();
-        $alunos = \App\Models\Aluno::all();
         $professores = \App\Models\User::all();
         return view('admin.menu.avaliacoes.index', compact('avaliacoes', 'disciplinas', 'alunos', 'professores'));
     }
@@ -26,8 +24,6 @@ class AvaliacaoController extends Controller
      */
     public function create()
     {
-        $disciplinas = \App\Models\Disciplina::all();
-        $alunos = \App\Models\Aluno::all();
         $professores = \App\Models\User::all();
 
         return view('admin.menu.avaliacoes.create.index', compact('disciplinas', 'alunos', 'professores'));

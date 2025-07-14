@@ -3,7 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\Curso;
+use App\Models\Frequencia;
+use App\Models\Matricula;
 use App\Models\Status;
+use App\Models\Turma;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -26,6 +29,12 @@ class DatabaseSeeder extends Seeder
             CursoSeeder::class,
             ModuloSeeder::class,
             SubmoduloSeeder::class,
+            TurmaSeeder::class,
+            MatriculaSeeder::class,
+            ActividadesTableSeeder::class,
+            AvaliacoesTableSeeder::class,
+            FrequenciasTableSeeder::class,
+
         ]);
     }
 }

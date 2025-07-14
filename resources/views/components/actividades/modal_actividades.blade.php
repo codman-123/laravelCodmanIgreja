@@ -42,6 +42,25 @@
 
             </div>
             <div class="mb-3">
+
+              @error("horario_inicio")
+                <p class="erro">{{$message}}</p>
+              @enderror
+              <label for="descricaoCurso" class="form-label">Horário de inicio</label>
+              <input type="time"  class="form-control" id="horario_inicio" name="horario_inicio"/>
+
+            </div>
+            <div class="mb-3">
+
+              @error("horario_fim")
+                <p class="erro">{{$message}}</p>
+              @enderror
+              <label for="descricaoCurso" class="form-label">Horário de fim</label>
+              <input type="time" class="form-control" id="horario_fim" name="horario_fim"/>
+
+            </div>
+
+            <div class="mb-3">
               @error('status')
                   <p class="erro">{{ $message}}</p>
                @enderror
@@ -69,7 +88,7 @@
                 <p class="erro">{{ $message}}</p>
                 @enderror
                 <label for="statusCurso" class="form-label">Sede</label>
-                <select class="form-select"  id="statusCurso" name="sede_id" required>
+                <select class="form-select"   name="sede_id" required>
 
                     <option disabled selected>Sede</option>
                   @foreach ($sedes as $sede )

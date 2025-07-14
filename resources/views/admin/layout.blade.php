@@ -54,6 +54,9 @@
                             <li>
                                 <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
                             </li>
+                             <li>
+                                <a href="{{ route('admin.menu.modulo.index')}}"><i class="fas fa-clipboard-list"></i>Módulos</a>
+                            </li>
                         @endcannot
                     </ul>
                 </li>
@@ -73,7 +76,7 @@
                     </li>
                 @endcannot
                 <li>
-                    <a href="">
+                    <a href="{{ route('admin.relatorios.index') }}">
                         <i class="fas fa-file-alt"></i> <span>Relatórios</span>
                     </a>
                 </li>
@@ -118,13 +121,26 @@
                                 <a href="#"><i class="fas fa-user-shield"></i> Sub-admin</a>
                             </li>
                             <li>
-                                <a href="#"><i class="fas fa-user-tie"></i> Professores</a>
+                                <a href="{{ route('admin.menu.usuario.professores') }}">
+                                    <i class="fas fa-map-pin"></i> <span>Professor</span>
+                                </a>
+
                             </li>
                             <li>
-                                <a href="#"><i class="fas fa-child"></i> Alunos</a>
+                                <a href="{{ route('admin.menu.usuario.alunos') }}">
+                                    <i class="fas fa-child"></i> Alunos
+                                </a>
                             </li>
                             <li>
                                 <a href="#"><i class="fas fa-child"></i> Nível De Acesso</a>
+                            </li>
+                        </ul>
+                    @else
+                        <ul class="collapse list-unstyled" id="ministeriosSubmenu">
+                            <li>
+                                <a href="{{ route('admin.menu.usuario.meus-alunos') }}">
+                                    <i class="fas fa-users"></i> <span>Meus Alunos</span>
+                                </a>
                             </li>
                         </ul>
                     @endcannot
@@ -244,8 +260,8 @@
                         <div class="dropdown">
                             <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
                                 id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <img src="" alt="Admin" class="rounded-circle me-2" width="40">
-                                <span>Pastor João</span>
+                                <img src="{{  auth()->user()->foto_perfil == null ? asset('unknow.jpg')  : asset('storage/'.auth()->user()->foto_perfil ) }}" alt="Admin" class="rounded-circle me-2" width="40">
+                                <span>{{ auth()->user()->name}}</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
                                 <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu
@@ -253,7 +269,8 @@
                                 <li>
                                     <hr class="dropdown-divider">
                                 </li>
-                                <li><a class="dropdown-item" href="{{ route('auth.logout') }}"><i class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
+                                <li><a class="dropdown-item" href="{{ route('auth.logout') }}"><i
+                                            class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
                             </ul>
                         </div>
                     </div>

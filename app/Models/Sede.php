@@ -23,7 +23,9 @@ class Sede extends Model
     public function provincia(){
         return $this->belongsTo(Provincia::class, 'provincia_id');
     }
-
+    public function modulos(){
+        return $this->hasMany(Modulo::class);
+    }
     public function cursos(){
         return $this->hasMany(Curso::class);
     }
@@ -38,4 +40,8 @@ class Sede extends Model
     public function actividades(){
         return $this->hasMany(Actividade::class);
     }
+
+    protected $casts = [
+        'data_fundacao' => 'date',
+    ];
 }

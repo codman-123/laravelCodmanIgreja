@@ -65,6 +65,8 @@
                         <th scope="col">Submódulo</th>
                         <th scope="col">Sede</th>
                         <th scope="col">Capacidade</th>
+                        <th scope="col">data Início</th>
+                        <th scope="col">data fim</th>
                         <th scope="col">Horário Início</th>
                         <th scope="col">Horário Fim</th>
                         <th scope="col">Status</th>
@@ -76,10 +78,12 @@
                         <tr>
                             <td>{{ $turma->id }}</td>
                             <td>{{ $turma->nome }}</td>
-                            <td>{{ $turma->professor->nome ?? 'N/A' }} {{ $turma->professor->sobrenome ?? 'N/A' }}</td>
+                            <td>{{ $turma->professor->name ?? 'N/A' }} {{ $turma->professor->sobrenome ?? 'N/A' }}</td>
                             <td>{{ $turma->submodulo->nome ?? 'N/A' }}</td>
                             <td>{{ $turma->sede->nome ?? 'N/A' }}</td>
                             <td>{{ $turma->capacidade }}</td>
+                            <td>{{ $turma->data_inicio }}</td>
+                            <td>{{ $turma->data_fim }}</td>
                             <td>{{ $turma->horario_inicio }}</td>
                             <td>{{ $turma->horario_fim }}</td>
                             <td>{{ $turma->status }}</td>

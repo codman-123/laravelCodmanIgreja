@@ -61,11 +61,11 @@
           <div class="row">
 
             <div class="col-md-6 mb-3">
-              @error('tipo')
+              @error('tipo_de_sede')
               <p class="erro">{{ $message}}</p>
               @enderror
               <label for="horarioCurso" class="form-label">Tipo</label>
-              <input type="text" class="form-control" id="tipo" name="tipo" required>
+              <input type="text" class="form-control" id="tipo" name="tipo_de_sede" required>
             </div>
 
             <div class="col-md-6 mb-3">
@@ -75,8 +75,8 @@
               <label for="statusCurso" class="form-label">Status</label>
               <select class="form-select" id="statusCurso" name="status" required>
                 <option value="" id=""  disabled selected>Status</option>
-                  <option value="{{ 1 }}" class="statusOptions">Activa</option>
-                  <option value="{{ 0 }}" class="statusOptions">Inactiva</option>
+                  <option value="{{ "ativo" }}" class="statusOptions">Activa</option>
+                  <option value="{{ "inativo" }}" class="statusOptions">Inactiva</option>
                
               </select>
             </div>
