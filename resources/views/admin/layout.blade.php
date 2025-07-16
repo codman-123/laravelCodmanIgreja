@@ -78,7 +78,7 @@
                     </li>
                 @endcannot
                 <li>
-                    <a href="">
+                    <a href="{{ route('admin.relatorios.index') }}">
                         <i class="fas fa-file-alt"></i> <span>Relatórios</span>
                     </a>
                 </li>

@@ -40,4 +40,8 @@ class Sede extends Model
     public function actividades(){
         return $this->hasMany(Actividade::class);
     }
+
+    protected $casts = [
+        'data_fundacao' => 'date',
+    ];
 }
