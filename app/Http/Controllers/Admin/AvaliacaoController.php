@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Avaliacao;
 use App\Models\Nota;
+use App\Models\Sede;
 use App\Models\TipoAvaliacao;
 use App\Models\User; // Importando o modelo de usuário
 use Illuminate\Http\Request;
@@ -42,6 +43,7 @@ class AvaliacaoController extends Controller
         })->filter()->unique()->values();
         // Buscar os cursos completos
         $cursos = \App\Models\Curso::whereIn('id', $cursos)->get();
+        
         return view('admin.menu.avaliacoes.index', compact('avaliacoes', 'tiposAvaliacao', 'turmas', 'cursos'));
     }
 
@@ -58,7 +60,8 @@ class AvaliacaoController extends Controller
         })->filter()->unique()->values();
         // Buscar os cursos completos
         $cursos = \App\Models\Curso::whereIn('id', $cursos)->get();
-        return view('admin.menu.avaliacoes.create.index', compact('tiposAvaliacao', 'turmas', 'cursos'));
+        $sedes = Sede::all();
+        return view('admin.menu.avaliacoes.create.index', compact("sedes",'tiposAvaliacao', 'turmas', 'cursos'));
     }
 
     /**
