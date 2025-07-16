@@ -17,9 +17,17 @@ class ModuloController extends Controller
      */
     public function index()
     {
-        $modulos = Modulo::all();
-        $sedes = Sede::all();
-        $cursos = Curso::all();
+        $user = auth()->user();
+        $isSecretario = $user && $user->nivel_acesso_id == 2;
+        if ($isSecretario) {
+            $modulos = Modulo::where('sede_id', $user->sede_id)->get();
+            $cursos = Curso::where('sede_id', $user->sede_id)->get();
+            $sedes = Sede::where('id', $user->sede_id)->get();
+        } else {
+            $modulos = Modulo::all();
+            $cursos = Curso::all();
+            $sedes = Sede::all();
+        }
         return view('admin.menu.academico.modulo',compact('cursos','sedes','modulos'));
     }
 

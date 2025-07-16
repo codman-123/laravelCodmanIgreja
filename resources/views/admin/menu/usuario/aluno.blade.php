@@ -10,7 +10,7 @@
 
 <div class="row mb-4">
     <div class="col-12">
-        <h2 class="text-success fw-bold">Aluno</h2>
+        <h2 class="text-success fw-bold">Alunos</h2>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="#">Aluno</a></li>
@@ -51,6 +51,7 @@
                             <th scope="col">Nome</th>
                             <th scope="col">Sobrenome</th>
                             <th scope="col">BI</th>
+                            <th scope="col">Nivel Academico</th>
                             <th scope="col">Data de Nascimento</th>
                             <th scope="col">Telefone</th>
                             <th scope="col">Email</th>
@@ -67,6 +68,7 @@
                                 <td>{{ $aluno->name }}</td>
                                 <td>{{ $aluno->sobrenome }}</td>
                                 <td>{{ $aluno->bi }}</td>
+                                <td>{{ $aluno->nivel_academico->nome ?? 'N/A' }}</td>
                                 <td>{{ $aluno->data_nascimento ? \Carbon\Carbon::parse($aluno->data_nascimento)->format('d/m/Y') : 'N/A' }}</td>
                                 <td>{{ $aluno->telefone }}</td>
                                 <td>{{ $aluno->email }}</td>

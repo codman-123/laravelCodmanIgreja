@@ -125,6 +125,68 @@
         </div>
     </div>
 </div>
+
+<form id="form-avaliacao" method="POST" action="{{ route('admin.menu.avaliacoes.store') }}">
+    @csrf
+    <div class="row mb-3">
+        <div class="col-md-3 mb-3">
+            <label for="data_avaliacao" class="form-label">Data da Avaliação</label>
+            <input type="date" class="form-control" id="data_avaliacao" name="data_avaliacao" value="{{ date('Y-m-d') }}" readonly required>
+        </div>
+        <!-- Esconder sede, município e província para secretário -->
+        @if($user->nivel_acesso_id != 2)
+            <div class="col-md-3 mb-3">
+                <label for="sede_id" class="form-label">Sede</label>
+                <select class="form-select" id="sede_id" name="sede_id">
+                    @foreach($sedes as $sede)
+                        <option value="{{ $sede->id }}" {{ $user->sede_id == $sede->id ? 'selected' : '' }}>{{ $sede->nome }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <!-- município e província -->
+        @endif
+        <!-- ... outros campos ... -->
+    </div>
+    <!-- Listagem de alunos igual à frequência -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Nome do Aluno</th>
+                        <th>Nota</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="alunos-avaliacao-tbody">
+                    @foreach($alunos as $aluno)
+                        <tr>
+                            <td>{{ $aluno->name }} {{ $aluno->sobrenome }}</td>
+                            <td><input type="number" name="notas[{{ $aluno->id }}]" min="0" max="20" step="0.1" class="form-control" required></td>
+                            <td><button type="submit" class="btn btn-primary btn-sm">Avaliar</button></td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+</form>
+<script>
+document.getElementById('form-avaliacao').addEventListener('submit', function(e) {
+    // Validação: só pode avaliar na data de hoje
+    var dataAvaliacao = document.getElementById('data_avaliacao').value;
+    var hoje = new Date().toISOString().slice(0, 10);
+    if (dataAvaliacao !== hoje) {
+        e.preventDefault();
+        Swal.fire({
+            icon: 'warning',
+            title: 'Data inválida',
+            text: 'Só é permitido avaliar na data de hoje!'
+        });
+        return false;
+    }
+});
+</script>
 @endsection
 
 @push('styles')
@@ -167,3 +229,45 @@
     
 </style>
 @endpush
+
+@if (session("avaliacao.store"))
+<script>
+   Swal.fire({
+      icon: 'success',
+      title: 'Avaliação Criada Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
+   });
+</script>
+@endif
+
+@if ($errors->any())
+   <script>
+       Swal.fire({
+           icon: 'error',
+           title: 'Erro',
+           text: 'Verifique os Dados e Tente Novamente'
+       });
+   </script>
+@endif
+
+@if (session("avaliacao.update"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Avaliação Editada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif
+@if (session("avaliacao.destroy"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Avaliação Eliminada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif

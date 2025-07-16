@@ -1,14 +1,11 @@
 // resources/js/app.js
 
-import 'bootstrap';
-import * as bootstrap from 'bootstrap';
-import 'datatables.net-bs5';
-import 'bootstrap/dist/js/bootstrap.bundle.min';
-window.bootstrap = bootstrap;
-
 import $ from 'jquery';
-window.jQuery = window.$ = $;
-import 'bootstrap/dist/js/bootstrap.bundle.min';
+window.$ = window.jQuery = $;
+import * as bootstrap from 'bootstrap';
+window.bootstrap = bootstrap;
+import 'select2';
+import 'select2/dist/css/select2.min.css';
 import 'datatables.net-bs5';
 
 import '@fortawesome/fontawesome-free/css/all.min.css';
@@ -21,6 +18,9 @@ import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
 
+import Swal from 'sweetalert2';
+window.Swal = Swal;
+
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize tooltips
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
@@ -29,9 +29,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Toggle Sidebar
-    document.getElementById('sidebarCollapse').addEventListener('click', function() {
-        document.getElementById('sidebar').classList.toggle('active');
-    });
+    // Proteção para addEventListener
+    const btnSidebar = document.getElementById('sidebarCollapse');
+    if (btnSidebar) {
+        btnSidebar.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+    }
 
     // Initialize dropdowns
     var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));
@@ -102,7 +106,7 @@ function initCharts() {
         data: {
             labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
             datasets: [{
-                label: 'Membros',
+                label: 'Alunos',
                 data: [1050, 1080, 1100, 1120, 1140, 1160, 1180, 1200, 1220, 1230, 1240, 1248],
                 backgroundColor: 'rgba(25, 135, 84, 0.1)',
                 borderColor: '#198754',
@@ -110,7 +114,7 @@ function initCharts() {
                 tension: 0.3,
                 pointBackgroundColor: '#198754'
             }, {
-                label: 'Visitantes',
+                label: 'Formadores',
                 data: [250, 280, 300, 320, 340, 360, 380, 400, 420, 430, 440, 450],
                 backgroundColor: 'rgba(13, 110, 253, 0.1)',
                 borderColor: '#0d6efd',

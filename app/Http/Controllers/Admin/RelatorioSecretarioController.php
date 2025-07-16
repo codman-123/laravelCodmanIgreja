@@ -32,7 +32,7 @@ class RelatorioSecretarioController extends Controller
         $niveisAcesso = NivelAcesso::all();
 
         // Carregar apenas as sedes do município do usuário
-        $sedes = Sede::where('municipio_id', $user->municipio_id)->get();
+        $sedes = Sede::where('provincia_id', $user->municipio->provincia->id)->get();
 
         // Carregar turmas relacionadas às sedes do município
         $turmas = Turma::whereIn('sede_id', $sedes->pluck('id'))

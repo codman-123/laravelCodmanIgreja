@@ -121,6 +121,7 @@
             <a class="navbar-brand" href="#">
                 <img src="https://tailwindui.com/plus/img/logos/mark.svg?color=indigo&shade=600" alt="Logo"
                     height="32">
+                <span class="ms-2 fw-bold text-success">Igreja Graça</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>

@@ -21,6 +21,7 @@ return new class extends Migration
             $table->foreignId('municipio_id')->nullable()->constrained('municipios');
             $table->string('telefone');
             $table->foreignId('nivel_acesso_id')->references('id')->on("nivel_acessos");
+            $table->foreignId('nivel_academico_id')->nullable()->references('id')->on('nivel_academicos');
             $table->foreignId("sede_id")->references("id")->on("sedes");
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();

@@ -31,7 +31,7 @@ class ProvinciaController extends Controller
 
               Provincia::create($validated);
 
-              return Redirect::route('admin.menu.provincia.index')->with('success', 'Província criada com sucesso!');
+              return Redirect::route('admin.menu.provincia.index')->with('success', 'Província foi criada com sucesso!');
           } catch (\Exception $e) {
               return Redirect::back()->withErrors(['error' => 'Erro ao criar a província: ' . $e->getMessage()])->withInput();
           }
@@ -52,7 +52,7 @@ class ProvinciaController extends Controller
 
               $provincia->update($validated);
 
-              return Redirect::route('admin.menu.provincia.index')->with('success', 'Província atualizada com sucesso!');
+              return Redirect::route('admin.menu.provincia.index')->with('success', 'Província foi atualizada com sucesso!');
           } catch (\Exception $e) {
               return Redirect::back()->withErrors(['error' => 'Erro ao atualizar a província: ' . $e->getMessage()])->withInput();
           }
@@ -60,7 +60,11 @@ class ProvinciaController extends Controller
 
       public function destroy(Provincia $provincia)
       {
-          $provincia->delete();
-          return Redirect::route('admin.menu.provincia.index')->with('success', 'Província excluída com sucesso!');
+          try {
+              $provincia->forceDelete();
+              return Redirect::route('admin.menu.provincia.index')->with('success', 'Província foi deletada com sucesso!');
+          } catch (\Exception $e) {
+              return Redirect::back()->with('error', 'Erro ao excluir a província: ' . $e->getMessage());
+          }
       }
 }
