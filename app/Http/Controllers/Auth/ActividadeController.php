@@ -17,12 +17,15 @@ class ActividadeController extends Controller
      */
     public function index()
     {
-        $auth_user = Auth::user();
-        if($auth_user->nivel_acesso_id == 1){
+        $user = auth()->user();
+        $isSecretario = $user && $user->nivel_acesso_id == 2;
+        if ($isSecretario) {
+            $actividades = Actividade::where('sede_id', $user->sede_id)->get();
+            $sedes = Sede::where('id', $user->sede_id)->get();
+        } else {
             $actividades = Actividade::all();
+            $sedes = Sede::all();
         }
-        $actividades = Actividade::whereSedeId($auth_user->sede_id)->get();
-        $sedes = Sede::all();
         return view('admin.menu.actividades.actividades',compact('sedes','actividades'));
     }
 
@@ -37,16 +40,33 @@ class ActividadeController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(ActividadeRequest $request)
+    public function store(Request $request)
     {
-        $auth_user = Auth::user();
-        $requestAll = $request->all();
-        if($auth_user->nivel_acesso_id !== 1){
-            $requestAll["sede_id"] = $auth_user->sede_id;
+        $user = Auth::user();
+        if ($user->nivel_acesso_id == 2 && $request->sede_id != $user->sede_id) {
+            return redirect()->back()->withErrors(['sede_id' => 'Você só pode criar atividades para sua própria sede.'])->withInput();
         }
-        Actividade::create($requestAll);
-        session()->flash("actividade.store","value");
-        return to_route('admin.menu.actividade.index');
+        $atividade = Actividade::create($request->all());
+
+        // Notificar TODOS os usuários para teste
+        $usuarios = \App\Models\User::all();
+        foreach ($usuarios as $usuario) {
+            \App\Models\Notificacao::create([
+                'user_id' => $usuario->id,
+                'titulo' => 'Nova Atividade',
+                'mensagem' => "Nova atividade '{$atividade->nome}' programada para " . \Carbon\Carbon::parse($atividade->data_inicio)->format('d/m/Y H:i'),
+                'tipo' => 'info',
+                'icone' => 'fas fa-calendar',
+                'lida' => false,
+                'link' => route('aluno.actividades'),
+                'dados_extras' => [
+                    'actividade_id' => $atividade->id,
+                    'data_inicio' => $atividade->data_inicio,
+                    'local' => $atividade->local
+                ]
+            ]);
+        }
+        return redirect()->route('admin.menu.actividade.index')->with('success', 'Atividade foi criada com sucesso!');
     }
 
     /**
@@ -79,14 +99,13 @@ class ActividadeController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(ActividadeUpdateRequest $request, string $id)
+    public function update(Request $request, string $id)
     {
         
         $actvidade = Actividade::find($id);
         $actvidade->update($request->all());
-        session()->flash("actividade.update","value");
+        return redirect()->route('admin.menu.actividade.index')->with('success', 'Atividade foi atualizada com sucesso!');
         
-        return to_route('admin.menu.actividade.index');
     }
 
     /**
@@ -94,9 +113,15 @@ class ActividadeController extends Controller
      */
     public function destroy(string $id)
     {
-        Actividade::destroy($id);
-        session()->flash("actividade.destroy","value");
-        
-        return to_route('admin.menu.actividade.index');
+        try {
+            $atividade = Actividade::find($id);
+            if ($atividade) {
+                $atividade->delete();
+                return redirect()->route('admin.menu.actividade.index')->with('success', 'Atividade foi deletada com sucesso!');
+            }
+            return redirect()->route('admin.menu.actividade.index')->with('error', 'Atividade não encontrada!');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Erro ao excluir a atividade: ' . $e->getMessage());
+        }
     }
 }

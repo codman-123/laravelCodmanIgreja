@@ -50,12 +50,14 @@
 </div>
 
 
-<div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
 
-        @include('components.academico.curso.botao_curso')
+                @include('components.academico.curso.botao_curso')
 
-    </div>
+            </div>
 
     <div class="card-body">
         <div class="table-responsive">
@@ -81,11 +83,11 @@
                         <td>{{ $curso->horario_inicio}}</td>
                         <td>{{ $curso->horario_fim}}</td>
 
-                        <td>
-                            <span class="badge bg-success">{{ $curso->status == "ativo" ? "Activo" : "Inactivo"}}</span>
-                        </td>
-                        <td>{{ $curso->duracao}}</td>
-                        <td>{{ $curso->sede->nome}}</td>
+                                <td>
+                                    <span class="badge bg-success">{{ $curso->status == "ativo" ? "Activo" : "Inactivo"}}</span>
+                                </td>
+                                <td>{{ $curso->duracao}}</td>
+                                <td>{{ $curso->sede->nome}}</td>
 
                         <td class="d-flex justify-content-center align-items-center">
                             <div class="dropdown action-dropdown">
@@ -104,14 +106,16 @@
                                     <li>
                                         @include('components.academico.curso.excluir.botao_excluir',[ "url" => route('admin.menu.curso.destroy',[$curso->id]), "item" => $curso->nome])
 
-                                    </li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -127,10 +131,10 @@
 @if (session("curso.store"))
 <script>
    Swal.fire({
-   title: "Curso Criado Com Sucesso !",
-   icon: "success",
-   draggable: true,
-   timer: 1500
+      icon: 'success',
+      title: 'Curso Criado Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
    });
 </script>
 @endif
@@ -139,7 +143,7 @@
    <script>
        Swal.fire({
            icon: 'error',
-           title: 'Erro de Validação',
+           title: 'Erro',
            text: 'Verifique os Dados e Tente Novamente'
        });
    </script>
@@ -148,20 +152,20 @@
 @if (session("curso.update"))
    <script>
        Swal.fire({
-       title: "Curso Editado Com Sucesso!",
-       icon: "success",
-       draggable: true,
-       timer: 1500
+          icon: 'success',
+          title: 'Curso Editado Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
        });
    </script>
 @endif
 @if (session("curso.destroy"))
    <script>
        Swal.fire({
-       title: "Curso Eliminado Com Sucesso!",
-       icon: "success",
-       timer: 1500,
-       draggable: true
+          icon: 'success',
+          title: 'Curso Eliminado Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
        });
    </script>
 @endif

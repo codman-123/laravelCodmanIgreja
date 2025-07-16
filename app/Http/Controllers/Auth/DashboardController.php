@@ -69,26 +69,103 @@ class DashboardController extends Controller
     }
     public function index()
     {
-        $totalUsuarios = User::count();
-        $totalUsuariosDoMesActual = User::whereMonth('created_at',now()->month)->count();
-        $totalTurmas = Turma::count();
-        $totalTurmasDoMesActual = Turma::whereMonth('created_at',now()->month)->count();
-        $totalProfessores = User::where('nivel_acesso_id', 3)->count();
-        $totalEstudantes = User::where('nivel_acesso_id', 4)->count();
-        $totalEstudantesDoMesActual = User::where('nivel_acesso_id', 4)->whereMonth('created_at',now()->month)->count();
+        $user = Auth::user();
         
-        $usuariosPorMeses = $this->getDataByMonth("users");
-        $actividadesPorMeses = $this->getDataByMonth("actividades");
-        return view('admin.index', compact(
-            'usuariosPorMeses',"actividadesPorMeses",
-            'totalUsuarios',
-            'totalUsuariosDoMesActual',
-            'totalTurmas',
-            'totalTurmasDoMesActual',
-            'totalProfessores',
-            'totalEstudantes',
-            'totalEstudantesDoMesActual'
-        ));
+        // Se for aluno, redirecionar para a dashboard específica do aluno
+        if ($user->nivel_acesso_id == 4) {
+            return redirect()->route('aluno.dashboard');
+        }
+        
+        $isSecretario = $user->nivel_acesso_id == 2;
+        if ($isSecretario) {
+            $sedeId = $user->sede_id;
+            $totalEstudantes = \App\Models\User::where('nivel_acesso_id', 4)->where('sede_id', $sedeId)->count();
+            $totalProfessores = \App\Models\User::where('nivel_acesso_id', 3)->where('sede_id', $sedeId)->count();
+            $totalTurmas = \App\Models\Turma::where('sede_id', $sedeId)->count();
+            $totalCursos = \App\Models\Curso::where('sede_id', $sedeId)->count();
+
+            // Novos alunos e formadores este mês
+            $novosAlunosMes = \App\Models\User::where('nivel_acesso_id', 4)
+                ->where('sede_id', $sedeId)
+                ->whereMonth('created_at', now()->month)
+                ->whereYear('created_at', now()->year)
+                ->count();
+            $novosFormadoresMes = \App\Models\User::where('nivel_acesso_id', 3)
+                ->where('sede_id', $sedeId)
+                ->whereMonth('created_at', now()->month)
+                ->whereYear('created_at', now()->year)
+                ->count();
+
+            // Novos alunos e formadores na semana passada
+            $startOfLastWeek = now()->subWeek()->startOfWeek();
+            $endOfLastWeek = now()->subWeek()->endOfWeek();
+            $novosAlunosSemana = \App\Models\User::where('nivel_acesso_id', 4)
+                ->where('sede_id', $sedeId)
+                ->whereBetween('created_at', [$startOfLastWeek, $endOfLastWeek])
+                ->count();
+            $novosFormadoresSemana = \App\Models\User::where('nivel_acesso_id', 3)
+                ->where('sede_id', $sedeId)
+                ->whereBetween('created_at', [$startOfLastWeek, $endOfLastWeek])
+                ->count();
+
+            // Dados para o gráfico: contagem mensal de alunos e formadores
+            $alunosPorMes = [];
+            $formadoresPorMes = [];
+            for ($i = 1; $i <= 12; $i++) {
+                $alunosPorMes[] = \App\Models\User::where('nivel_acesso_id', 4)
+                    ->where('sede_id', $sedeId)
+                    ->whereMonth('created_at', $i)
+                    ->whereYear('created_at', now()->year)
+                    ->count();
+                $formadoresPorMes[] = \App\Models\User::where('nivel_acesso_id', 3)
+                    ->where('sede_id', $sedeId)
+                    ->whereMonth('created_at', $i)
+                    ->whereYear('created_at', now()->year)
+                    ->count();
+            }
+            return view('admin.index', compact(
+                'totalCursos',
+                'totalTurmas',
+                'totalProfessores',
+                'totalEstudantes',
+                'alunosPorMes',
+                'formadoresPorMes',
+                'isSecretario',
+                'novosAlunosMes',
+                'novosFormadoresMes',
+                'novosAlunosSemana',
+                'novosFormadoresSemana'
+            ));
+        } else {
+            $totalTurmasDoMesActual = Turma::whereMonth('created_at',now())->count();
+            $totalUsuarios = \App\Models\User::count();
+            $totalTurmas = \App\Models\Turma::count();
+            $totalProfessores = \App\Models\User::where('nivel_acesso_id', 3)->count();
+            $totalEstudantes = \App\Models\User::where('nivel_acesso_id', 4)->count();
+            // Dados para o gráfico: contagem mensal de alunos e formadores (todas as sedes)
+            $alunosPorMes = [];
+            $formadoresPorMes = [];
+            for ($i = 1; $i <= 12; $i++) {
+                $alunosPorMes[] = \App\Models\User::where('nivel_acesso_id', 4)
+                    ->whereMonth('created_at', $i)
+                    ->whereYear('created_at', now()->year)
+                    ->count();
+                $formadoresPorMes[] = \App\Models\User::where('nivel_acesso_id', 3)
+                    ->whereMonth('created_at', $i)
+                    ->whereYear('created_at', now()->year)
+                    ->count();
+            }
+            return view('admin.index', compact(
+                "totalTurmasDoMesActual",
+                'totalUsuarios',
+                'totalTurmas',
+                'totalProfessores',
+                'totalEstudantes',
+                'alunosPorMes',
+                'formadoresPorMes',
+                'isSecretario'
+            ));
+        }
     }
     
     public function show()

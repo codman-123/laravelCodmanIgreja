@@ -134,13 +134,12 @@
     });
 </script>
 @if (session("actividade.store"))
-
 <script>
    Swal.fire({
-   title: "Actividade Criado Com Sucesso !",
-   icon: "success",
-   draggable: true,
-   timer: 1500
+      icon: 'success',
+      title: 'Actividade Criada Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
    });
 </script>
 @endif
@@ -149,8 +148,8 @@
    <script>
        Swal.fire({
            icon: 'error',
-           title: 'Erro de Validação',
-           text: 'Verifique os Dados e Tente Novamente {{ $errors->all() }}'
+           title: 'Erro',
+           text: 'Verifique os Dados e Tente Novamente'
        });
    </script>
 @endif
@@ -158,20 +157,20 @@
 @if (session("actividade.update"))
    <script>
        Swal.fire({
-       title: "Actividade Editado Com Sucesso!",
-       icon: "success",
-       draggable: true,
-       timer: 1500
+          icon: 'success',
+          title: 'Actividade Editada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
        });
    </script>
 @endif
 @if (session("actividade.destroy"))
    <script>
        Swal.fire({
-       title: "Actividade Eliminado Com Sucesso!",
-       icon: "success",
-       timer: 1500,
-       draggable: true
+          icon: 'success',
+          title: 'Actividade Eliminada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
        });
    </script>
 @endif

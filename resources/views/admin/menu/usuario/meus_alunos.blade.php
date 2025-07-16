@@ -17,9 +17,9 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <!-- Informações do Professor -->
+                    <!-- Informações do Formador -->
                     <div class="alert alert-success">
-                        <h5><i class="fas fa-user-tie"></i> Professor: {{ $authUser->name }} {{ $authUser->sobrenome }}</h5>
+                        <h5><i class="fas fa-user-tie"></i> Formador(a): {{ $authUser->name }} {{ $authUser->sobrenome }}</h5>
                         <p class="mb-0">
                             <strong>Turmas:</strong>
                             @foreach($turmas as $turma)

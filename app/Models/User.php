@@ -15,6 +15,7 @@ class User extends Authenticatable
         'name',
         'sobrenome',
         'email',
+        'google_id',
         'telefone',
         'municipio_id',
         'genero',
@@ -22,9 +23,11 @@ class User extends Authenticatable
         'status',
         'data_nascimento',
         'nivel_acesso_id',
+        'nivel_academico_id',
         'password',
         'foto_perfil',
-        'sede_id'
+        'sede_id',
+        'email_verified_at'
     ];
     
     public function documentos(){
@@ -37,6 +40,10 @@ class User extends Authenticatable
     public function matricula()
     {
         return $this->hasOne(Matricula::class, 'user_id');
+    }
+   public function nivel_academico()
+    {
+        return $this->belongsTo(NivelAcademico::class, 'nivel_academico_id');
     }
     public function municipio()
     {
@@ -53,7 +60,7 @@ class User extends Authenticatable
 
     public function turmas()
     {
-        return $this->belongsToMany(Turma::class, 'turma_user', 'user_id', 'turma_id');
+        return $this->hasMany(Turma::class, 'user_id');
     }
 
     public function avaliacoes()
@@ -68,6 +75,16 @@ class User extends Authenticatable
     public function matriculas()
     {
         return $this->hasMany(Matricula::class, 'user_id');
+    }
+
+    public function notificacoes()
+    {
+        return $this->hasMany(Notificacao::class);
+    }
+
+    public function notificacoesNaoLidas()
+    {
+        return $this->hasMany(Notificacao::class)->naoLidas();
     }
 
     protected $hidden = [

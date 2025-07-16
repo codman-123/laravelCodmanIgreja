@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Turma extends Model
 {
 
-    protected $fillable =[
+    protected $fillable = [
         "nome",
         "capacidade",
         "status",
@@ -20,26 +20,28 @@ class Turma extends Model
         "submodulo_id",
     ];
 
-    public function matricula(){
+    public function matricula()
+    {
         return $this->hasMany(Matricula::class);
     }
-    public function avaliacoes(){
+    public function avaliacoes()
+    {
         return $this->hasMany(Avaliacao::class);
     }
     public function professor()
-{
-    return $this->belongsTo(User::class, 'user_id');
-}
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
-public function submodulo()
-{
-    return $this->belongsTo(SubModulo::class);
-}
+    public function submodulo()
+    {
+        return $this->belongsTo(SubModulo::class);
+    }
 
-public function sede()
-{
-    return $this->belongsTo(Sede::class);
-}
+    public function sede()
+    {
+        return $this->belongsTo(Sede::class);
+    }
     public function actividades()
     {
         return $this->hasMany(Actividade::class);
@@ -56,6 +58,10 @@ public function sede()
     public function alunos()
     {
         return $this->belongsToMany(User::class, 'matriculas', 'turma_id', 'user_id')
-                    ->wherePivot('status', 'active');
+            ->wherePivot('status', 'active');
     }
+    public function curso(){
+        return $this->belongsTo(Curso::class, 'curso_id');
+    }
+
 }

@@ -20,22 +20,6 @@
     </div>
 </div>
 
-@if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
-
-@if (session('success'))
-    <div class="alert alert-success">
-        {{ session('success') }}
-    </div>
-@endif
-
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center">
@@ -61,7 +45,7 @@
                     <tr>
                         <th scope="col">ID</th>
                         <th scope="col">Nome</th>
-                        <th scope="col">Professor</th>
+                        <th scope="col">Formador</th>
                         <th scope="col">Submódulo</th>
                         <th scope="col">Sede</th>
                         <th scope="col">Capacidade</th>
@@ -136,14 +120,14 @@
                             @enderror
                         </div>
                         <div class="col-md-4 mb-3">
-                            <label for="professor_id" class="form-label">Professor</label>
-                            <select class="form-select" id="professor_id" name="professor_id" required>
-                                <option value="" disabled {{ old('professor_id') ? '' : 'selected' }}>Selecione um professor</option>
+                            <label for="user_id" class="form-label">Professor</label>
+                            <select class="form-select" id="user_id" name="user_id" required>
+                                <option value="" disabled {{ old('user_id') ? '' : 'selected' }}>Selecione um professor</option>
                                 @foreach ($professores as $professor)
-                                    <option value="{{ $professor->id }}" {{ old('professor_id') == $professor->id ? 'selected' : '' }}>{{ $professor->name }} {{ $professor->sobrenome }}</option>
+                                    <option value="{{ $professor->id }}" {{ old('user_id') == $professor->id ? 'selected' : '' }}>{{ $professor->name }} {{ $professor->sobrenome }}</option>
                                 @endforeach
                             </select>
-                            @error('professor_id')
+                            @error('user_id')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
@@ -281,3 +265,45 @@
     }
 </style>
 @endpush
+
+@if (session("turma.store"))
+<script>
+   Swal.fire({
+      icon: 'success',
+      title: 'Turma Criada Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
+   });
+</script>
+@endif
+
+@if ($errors->any())
+   <script>
+       Swal.fire({
+           icon: 'error',
+           title: 'Erro',
+           text: 'Verifique os Dados e Tente Novamente'
+       });
+   </script>
+@endif
+
+@if (session("turma.update"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Turma Editada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif
+@if (session("turma.destroy"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Turma Eliminada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif

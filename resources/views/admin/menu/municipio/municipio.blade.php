@@ -152,3 +152,45 @@
     
 </style>
 @endpush
+
+@if (session("municipio.store"))
+<script>
+   Swal.fire({
+      icon: 'success',
+      title: 'Município Criado Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
+   });
+</script>
+@endif
+
+@if ($errors->any())
+   <script>
+       Swal.fire({
+           icon: 'error',
+           title: 'Erro',
+           text: 'Verifique os Dados e Tente Novamente'
+       });
+   </script>
+@endif
+
+@if (session("municipio.update"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Município Editado Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif
+@if (session("municipio.destroy"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Município Eliminado Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif
