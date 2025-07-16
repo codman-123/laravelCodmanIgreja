@@ -111,7 +111,14 @@
                                     <a href="{{ route('admin.menu.matricula.index') }}"><i
                                             class="fas fa-user-graduate"></i> Matrículas</a>
                                 </li>
-                              
+                                 <li>
+                                    <a href="{{ route('admin.menu.modulo.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Módulos</a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.menu.alunos.documentos.index') }}"><i
+                                            class="fas fa-user-graduate"></i>Documentos dos Alunos</a>
+                                </li>
                             @endcannot
                         </ul>
                     </li>
