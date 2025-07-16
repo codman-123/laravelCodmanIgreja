@@ -35,7 +35,7 @@ class AuthController extends Controller
             }
             if($user->nivel_acesso_id == "4") {
                 // aluno
-                return redirect()->route('painelUser.DashUserInicio');
+                return redirect()->route('aluno.dashboard');
             }
             
         }else {

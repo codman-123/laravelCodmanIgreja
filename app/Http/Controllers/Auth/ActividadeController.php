@@ -17,7 +17,7 @@ class ActividadeController extends Controller
      */
     public function index()
     {
-        $user = auth()->user();
+        $user = Auth::user();;
         $isSecretario = $user && $user->nivel_acesso_id == 2;
         if ($isSecretario) {
             $actividades = Actividade::where('sede_id', $user->sede_id)->get();

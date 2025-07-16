@@ -19,13 +19,7 @@ class CursoController extends Controller
      */
     public function index()
     {
-        $user = auth()->user();
-        $isSecretario = $user && $user->nivel_acesso_id == 2;
-        if ($isSecretario) {
-            $cursos = Curso::where('sede_id', $user->sede_id)->get();
-        } else {
-            $cursos = Curso::all();
-        }
+        $auth_user = Auth::user();
         $sedes = Sede::all();
         if($auth_user->nivel_acesso_id == 1){
             $cursos = Curso::all();
@@ -47,7 +41,7 @@ class CursoController extends Controller
      */
     public function store(CursoRequest $request)
     {
-        $user = auth()->user();
+        $user = Auth::user();
         if ($user->nivel_acesso_id == 2 && $request->sede_id != $user->sede_id) {
             return redirect()->back()->withErrors(['sede_id' => 'Você só pode criar cursos para sua própria sede.'])->withInput();
         }
@@ -89,7 +83,7 @@ class CursoController extends Controller
     public function update(CursoRequestUpdate $request, string $id)
     {
         $curso = Curso::find($id);
-        $user = auth()->user();
+        $user = Auth::user();
         
         if ($user->nivel_acesso_id == 2 && $curso->sede_id != $user->sede_id) {
             return redirect()->back()->withErrors(['sede_id' => 'Você só pode editar cursos da sua própria sede.'])->withInput();
@@ -118,7 +112,7 @@ class CursoController extends Controller
     public function destroy(string $id)
     {
         $curso = Curso::find($id);
-        $user = auth()->user();
+        $user =Auth::user();
         
         if ($user->nivel_acesso_id == 2 && $curso->sede_id != $user->sede_id) {
             return redirect()->back()->withErrors(['sede_id' => 'Você só pode excluir cursos da sua própria sede.']);
