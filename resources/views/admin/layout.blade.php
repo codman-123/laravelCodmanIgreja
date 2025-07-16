@@ -111,6 +111,7 @@
                                     <a href="{{ route('admin.menu.matricula.index') }}"><i
                                             class="fas fa-user-graduate"></i> Matrículas</a>
                                 </li>
+                              
                             @endcannot
                         </ul>
                     </li>
