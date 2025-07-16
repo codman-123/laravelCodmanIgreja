@@ -164,7 +164,7 @@ Route::middleware(['auth'])->group(function () {
     });
 
     Route::prefix('relatoriosSecretarario')->group(function() {
-        Route::get('', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'indexSecretario'])->name('admin.relatorios.indexSecretario');
+        Route::get('/', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'indexSecretario'])->name('admin.relatorios.indexSecretario');
         Route::get('alunos', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'alunosSecretario'])->name('admin.relatorios.alunosSecretario');
         Route::get('turmas', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'turmasSecretario'])->name('admin.relatorios.turmasSecretario');
         Route::get('frequencia', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'frequenciaSecretario'])->name('admin.relatorios.frequenciaSecretario');
