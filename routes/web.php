@@ -27,6 +27,12 @@ Route::prefix('auth')->name('auth.')->group(function () {
     Route::post('/reset-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'resetPassword'])->name('password.update');
 });
 
+// Rotas para recuperação de senha via telefone
+Route::get('/forgot-password-phone', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'showForgotPhoneForm'])->name('password.request.phone');
+Route::post('/forgot-password-phone', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'sendResetCode'])->name('password.email.phone');
+Route::get('/reset-password-phone', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'showResetPhoneForm'])->name('password.reset.phone');
+Route::post('/reset-password-phone', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'resetPassword'])->name('password.update.phone');
+
 Route::middleware(['auth'])->group(function () {
 
     // Rotas do Admin
