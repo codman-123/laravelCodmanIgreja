@@ -38,9 +38,7 @@ class PasswordResetController extends Controller
             return back()->withErrors(['email' => 'Email não encontrado.']);
         }
 
-        // Gerar token único
         $token =  str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-        // Salvar token no banco
         DB::table('password_reset_tokens')->updateOrInsert(
             ['email' => $request->email],
             [
