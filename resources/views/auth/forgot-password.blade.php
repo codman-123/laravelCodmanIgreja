@@ -104,7 +104,7 @@
             <div class="logo-text">Igreja Graça</div>
         </div>
         <h4 class="text-center mb-4" style="color: var(--primary-green); font-weight: 600;">Recuperar Senha</h4>
-        <p class="text-center mb-4" style="color: #555;">Digite seu e-mail para receber o link de recuperação</p>
+        <p class="text-center mb-4" style="color: #555;">Digite seu e-mail para receber o código de recuperação </p>
         @if(session('status'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 <i class="fas fa-check-circle me-2"></i>
@@ -135,7 +135,7 @@
             <div class="d-grid mb-3">
                 <button type="submit" class="btn btn-green">
                     <i class="fas fa-paper-plane me-2"></i>
-                    Enviar Link de Recuperação
+                    Enviar
                 </button>
             </div>
         </form>

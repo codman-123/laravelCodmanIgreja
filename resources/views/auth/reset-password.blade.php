@@ -82,20 +82,10 @@
 
                         <form method="POST" action="{{ route('auth.password.update') }}">
                             @csrf
-                            <input type="hidden" name="token" value="{{ $token }}">
                             
-                            <div class="mb-3">
-                                <label for="email" class="form-label">
-                                    <i class="fas fa-envelope me-2"></i>Email
-                                </label>
-                                <input type="email" class="form-control @error('email') is-invalid @enderror" 
-                                       id="email" name="email" value="{{ old('email') }}" 
-                                       placeholder="Digite seu email" required>
-                                @error('email')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-
+                                
+                                
+                            
                             <div class="mb-3">
                                 <label for="password" class="form-label">
                                     <i class="fas fa-lock me-2"></i>Nova Senha

@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ResetPasswordMail;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +17,8 @@ use Illuminate\Support\Facades\Log;
 
 class PasswordResetController extends Controller
 {
+
+    public $email = "";
     public function showForgotPasswordForm()
     {
         return view('auth.forgot-password');
@@ -23,6 +28,8 @@ class PasswordResetController extends Controller
     {
         $request->validate([
             'email' => 'required|email|exists:users,email',
+        ],[
+            "exists" => "Email Inválido!",
         ]);
 
         $user = User::where('email', $request->email)->first();
@@ -32,8 +39,7 @@ class PasswordResetController extends Controller
         }
 
         // Gerar token único
-        $token = Str::random(64);
-        
+        $token =  str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         // Salvar token no banco
         DB::table('password_reset_tokens')->updateOrInsert(
             ['email' => $request->email],
@@ -43,18 +49,14 @@ class PasswordResetController extends Controller
                 'created_at' => now()
             ]
         );
-
+        Cache::put('email', $request->email);
         // Enviar email
         try {
-            Mail::send('emails.reset-password', ['token' => $token, 'user' => $user], function($message) use($request){
-                $message->to($request->email);
-                $message->subject('Recuperação de Senha - Igreja Graça');
-            });
-
+            Mail::to($request->email)->send(new ResetPasswordMail($user,$token));
             Log::info('Email de recuperação de senha enviado', ['email' => $request->email]);
-            
-            return back()->with('success', 'Email de recuperação enviado com sucesso!');
+            return to_route('auth.verify.token');
         } catch (\Exception $e) {
+        
             Log::error('Erro ao enviar email de recuperação', [
                 'email' => $request->email,
                 'error' => $e->getMessage()
@@ -64,40 +66,22 @@ class PasswordResetController extends Controller
         }
     }
 
-    public function showResetPasswordForm($token)
+    public function showResetPasswordForm()
     {
-        $resetToken = DB::table('password_reset_tokens')
-            ->where('token', $token)
-            ->where('created_at', '>', now()->subHours(24))
-            ->first();
-
-        if (!$resetToken) {
-            return redirect()->route('auth.login')
-                ->withErrors(['error' => 'Token inválido ou expirado.']);
-        }
-
-        return view('auth.reset-password', ['token' => $token]);
+        return view('auth.reset-password');
     }
 
     public function resetPassword(Request $request)
     {
+        $email = Cache::get("email");
         $request->validate([
-            'token' => 'required',
-            'email' => 'required|email',
             'password' => 'required|min:8|confirmed',
+        ],[
+            "confirmed" => "A senha de confirmação e a senha não são iguais!"
         ]);
 
-        $resetToken = DB::table('password_reset_tokens')
-            ->where('email', $request->email)
-            ->where('token', $request->token)
-            ->where('created_at', '>', now()->subHours(24))
-            ->first();
 
-        if (!$resetToken) {
-            return back()->withErrors(['email' => 'Token inválido ou expirado.']);
-        }
-
-        $user = User::where('email', $request->email)->first();
+        $user = User::where('email',$email)->first();
         
         if (!$user) {
             return back()->withErrors(['email' => 'Usuário não encontrado.']);
@@ -110,12 +94,50 @@ class PasswordResetController extends Controller
 
         // Remover token
         DB::table('password_reset_tokens')
-            ->where('email', $request->email)
+            ->where('email', $email)
             ->delete();
 
-        Log::info('Senha redefinida com sucesso', ['email' => $request->email]);
+        Auth::login($user);
+        if($user->nivel_acesso_id == "1"){
+            // presidente
+            return redirect()->route('admin.menu.index');
+        }
+        if($user->nivel_acesso_id == "2"){
+            // secretário
+            return redirect()->route('admin.menu.secretario');
+        }
+        if($user->nivel_acesso_id == "3"){
+            // professor
+            return redirect()->route('admin.menu.professor');
+        }
+        if($user->nivel_acesso_id == "4") {
+            // aluno
+            return redirect()->route('aluno.dashboard');
+        }
+       
+    }
 
-        return redirect()->route('auth.login')
-            ->with('success', 'Senha redefinida com sucesso!');
+    public function showVerifyCodeForm(){
+        
+        session()->flash("email",session('email'));
+        return view("auth.verify-code");
+    }
+
+    public function verifyCode(Request $request){
+        $email = Cache::get("email");    
+        $passwordReset = DB::table('password_reset_tokens')
+            ->where('email',$email)->first();
+        $dataActual = Carbon::parse($passwordReset->created_at);
+        $diferenca = $dataActual->diffInMinutes(now());
+        if(round($diferenca) > 15){
+            return back()->with("erro","Código Expirado Solicite outro Código!");
+        }
+        $verifyCode = DB::table('password_reset_tokens')
+            ->where('email', $email)->where('token', $request->code)->first();
+        if(!$verifyCode){
+            return back()->with("erro","Código Inválido , Verifique o Código e Tente Novamente");
+        }
+        session()->flash("email",$email);
+        return to_route('auth.password.reset');
     }
 } 

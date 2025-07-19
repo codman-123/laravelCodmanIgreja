@@ -141,7 +141,7 @@
             <div class="logo-text">Igreja Graça</div>
         </div>
         <h4 class="text-center mb-4" style="color: var(--primary-green); font-weight: 600;">Verificar Código</h4>
-        <p class="text-center mb-4" style="color: #555;">Digite o código de 6 dígitos enviado para você</p>
+        <p class="text-center mb-4" style="color: #555;">Digite o código de 6 dígitos enviado para o seu Email</p>
         
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -152,7 +152,7 @@
             
             @php
                 // Extrair código da mensagem de sucesso
-                if (preg_match('/Código: (\d{6})/', session('success'), $matches)) {
+                if (preg_match('Código: (\d{6})/', session('success'), $matches)) {
                     $displayCode = $matches[1];
                 }
             @endphp
@@ -162,7 +162,7 @@
                     <div><i class="fas fa-mobile-alt me-2"></i>Seu código de verificação:</div>
                     <div class="code-number">{{ $displayCode }}</div>
                     <div class="code-info">
-                        <i class="fas fa-clock me-1"></i>Válido por 10 minutos
+                        <i class="fas fa-clock me-1"></i>Válido por 15 minutos
                     </div>
                 </div>
             @endif
@@ -176,9 +176,19 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('auth.password.verify') }}" id="verifyForm">
+        <form method="POST" action="{{ route('auth.verify.code')}}" id="verifyForm">
             @csrf
             <div class="mb-4">
+                @if(session("erro"))
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        {{ session("erro") }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+                <input type="hidden" class="form-control" 
+                                       id="email" name="email" value="{{ session('email') }}" 
+                                         >
                 <label for="code" class="form-label text-center d-block">
                     <i class="fas fa-key me-2"></i>Código de Verificação
                 </label>
