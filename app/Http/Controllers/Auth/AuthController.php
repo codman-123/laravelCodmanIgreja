@@ -20,11 +20,25 @@ class AuthController extends Controller
                 Auth::logout();
                 return redirect()->route('auth.login')->withErrors(['error' => 'Sua conta está inativa. Fale com o administrador.']);
             }
-            view()->share('user', $user);
+            if($user->nivel_acesso_id == "1"){
+                // presidente
+                return redirect()->route('admin.menu.index');
+            }
+            if($user->nivel_acesso_id == "2"){
+                // secretário
+                return redirect()->route('admin.menu.secretario');
+            }
+            if($user->nivel_acesso_id == "3"){
+                // professor
+                return redirect()->route('admin.menu.professor');
+
+            }
+            if($user->nivel_acesso_id == "4") {
+                // aluno
+                return redirect()->route('aluno.dashboard');
+            }
             
-            // Todos os usuários vão para a mesma dashboard, mas com menus diferentes baseados no nível de acesso
-            return redirect()->route('admin.menu.index', compact('user'));
-        } else {
+        }else {
             return redirect()->route('auth.login')->withErrors(['error' => 'Credenciais inválidas.']);
         }
     }

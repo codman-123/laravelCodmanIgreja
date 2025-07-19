@@ -49,5 +49,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('professor', function (User $user) {
             return $user->nivel_acesso_id === 3 ? true : false;
         });
+        Gate::define('aluno', function (User $user) {
+            return $user->nivel_acesso_id === 4 ? true : false;
+        });
     }
 }

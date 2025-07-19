@@ -42,7 +42,7 @@
 
     </div>
 
-            <div class="card-body">
+        <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-hover">
                     <thead>
@@ -57,6 +57,7 @@
                             <th scope="col">Email</th>
                             <th scope="col">Sede</th>
                             <th scope="col">Status</th>
+                            <th scope="col">Action</th>
                             {{-- Remover coluna de ações --}}
                             {{-- <th scope="col" class="text-center">Ações</th> --}}
                         </tr>
@@ -78,15 +79,31 @@
                                         {{ $aluno->status == 'ativo' ? 'Ativo' : 'Inativo' }}
                                     </span>
                                 </td>
+                                <td class="d-flex justify-content-center align-items-center">
+                                    <div class="dropdown action-dropdown">
+                                        <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton2">
+                                            <li>
+                                                <button onclick="" value="" class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalDocumento">
+                                                    <i class="fas fa-edit me-2 text-primary"></i> Editar
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
 
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
-
+            
+                </div>
             </div>
         </div>
     </div>
+</div>
 @endsection
 @push('styles')
 <style>

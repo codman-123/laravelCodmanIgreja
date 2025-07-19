@@ -88,6 +88,24 @@ class UserSeeder extends Seeder
             'remember_token' => null,
             'nivel_academico_id' => null,
         ]);
+        User::create([
+            'name' => 'Edvaldo',
+            'sobrenome' => 'Dos Santos',
+            'bi' => '987654321LA013',
+            'data_nascimento' => '2005-11-16',
+            'genero' => 'Masculino',
+            'municipio_id' => 2,
+            'telefone' => '934211008',
+            'nivel_acesso_id' => 1,
+            'sede_id' =>2,
+            'email' => 'edv0272@gmail.com',
+            'email_verified_at' => now(),
+            'password' => Hash::make('1234567890'),
+            'status' => 'ativo',
+            'foto_perfil' => null,
+            'remember_token' => null,
+            'nivel_academico_id' => 1,
+        ]);
         // Alunos Nova Jerusalém (sede_id=2)
         for ($i = 1; $i <= 5; $i++) {
             User::create([

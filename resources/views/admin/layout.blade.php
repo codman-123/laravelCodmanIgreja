@@ -111,6 +111,14 @@
                                     <a href="{{ route('admin.menu.matricula.index') }}"><i
                                             class="fas fa-user-graduate"></i> Matrículas</a>
                                 </li>
+                                 <li>
+                                    <a href="{{ route('admin.menu.modulo.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Módulos</a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.menu.alunos.documentos.index') }}"><i
+                                            class="fas fa-user-graduate"></i>Documentos dos Alunos</a>
+                                </li>
                             @endcannot
                         </ul>
                     </li>
@@ -320,6 +328,10 @@
 
     <!-- Additional Scripts -->
     @stack('scripts')
+    
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -393,7 +405,6 @@
             @endif
         });
     </script>
-
 </body>
 
 </html>

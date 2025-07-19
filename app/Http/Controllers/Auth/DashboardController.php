@@ -3,15 +3,73 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Actividade;
+use App\Models\Provincia;
 use App\Models\User;
 use App\Models\Turma;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
+
+
+    public function getDataByMonth($tabela,$chosenSede=false)
+    {
+        $currentYear = now()->year;
+        
+        if($chosenSede){
+            $dataByMonth = DB::table($tabela)
+            ->selectRaw('MONTH(created_at) as month, COUNT(*) as total')
+            ->whereYear('created_at', $currentYear)
+            ->whereSedeId(Auth::user()->sede_id)
+            ->groupByRaw('MONTH(created_at)')
+            ->get()
+            ->pluck('total', 'month')
+            ->toArray();
+        }
+        $dataByMonth = DB::table($tabela)
+        ->selectRaw('MONTH(created_at) as month, COUNT(*) as total')
+        ->whereYear('created_at', $currentYear)
+        ->groupByRaw('MONTH(created_at)')
+        ->get()
+        ->pluck('total', 'month')
+        ->toArray();
+
+        $result = array_fill(1, 12, 0);
+
+        foreach ($dataByMonth as $month => $total) {
+            $result[$month] = $total;
+        }
+        $months = [
+            1 => 'Janeiro',
+            2 => 'Fevereiro',
+            3 => 'Março',
+            4 => 'Abril',
+            5 => 'Maio',
+            6 => 'Junho',
+            7 => 'Julho',
+            8 => 'Agosto',
+            9 => 'Setembro',
+            10 => 'Outubro',
+            11 => 'Novembro',
+            12 => 'Dezembro',
+        ];
+
+        $formattedResult = [];
+        foreach ($result as $month => $total) {
+            $formattedResult[] = [
+                'month' => $months[$month],
+                'total' => $total,
+            ];
+        }
+
+        return $formattedResult;
+    }
     public function index()
     {
-        $user = auth()->user();
+        $user = Auth::user();
         
         // Se for aluno, redirecionar para a dashboard específica do aluno
         if ($user->nivel_acesso_id == 4) {
@@ -79,6 +137,7 @@ class DashboardController extends Controller
                 'novosFormadoresSemana'
             ));
         } else {
+            $totalTurmasDoMesActual = Turma::whereMonth('created_at',now())->count();
             $totalUsuarios = \App\Models\User::count();
             $totalTurmas = \App\Models\Turma::count();
             $totalProfessores = \App\Models\User::where('nivel_acesso_id', 3)->count();
@@ -97,6 +156,7 @@ class DashboardController extends Controller
                     ->count();
             }
             return view('admin.index', compact(
+                "totalTurmasDoMesActual",
                 'totalUsuarios',
                 'totalTurmas',
                 'totalProfessores',
@@ -122,4 +182,25 @@ class DashboardController extends Controller
     {
         return view('admin.menu.edit', compact('id'));
     }
+
+    public function professor(){
+        return view('professores.dashboard');
+    }
+
+    public function secretario(){
+        $usuariosPorMeses = $this->getDataByMonth("users",true);
+        $actividadesPorMeses = $this->getDataByMonth("actividades",true);
+        $totalDeMembros = User::whereSedeId(Auth::user()->sede_id)->count();
+        $provincia = Provincia::withCount("sedes")->find(Auth::user()->municipio->provincia->id);
+
+        $numeroDeSedes = $provincia->sedes_count;
+        $numeroDeSedesActivas =  Provincia::withCount([
+        'sedes' => function ($query) {
+            $query->where('status', 'ativo');  
+        }
+        ])->whereId(Auth::user()->municipio->provincia->id)->get()->sum('sedes_count');
+        $totalDeActividades = Actividade::whereSedeId(Auth::user()->sede_id)->whereMonth('created_at',now()->month)->count();
+        return view('secretario.dashboard',compact('usuariosPorMeses',"actividadesPorMeses","totalDeMembros","totalDeActividades","numeroDeSedes","numeroDeSedesActivas"));
+    }
+
 }

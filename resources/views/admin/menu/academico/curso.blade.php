@@ -1,4 +1,11 @@
-@extends('admin.layout')
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }
+@endphp
+
+@extends($extends)
 
 @section('title', 'Dashboard - Acadêmico - Curso')
 
@@ -9,8 +16,8 @@
     @include('components.academico.curso.excluir.excluir')
     @include('components.academico.curso.modal_curso')
 </div>
-<!--  Modal de Visualização -->  
-    <div class="modal fade" id="modalDescricaoCursos" tabindex="-1" aria-labelledby="deleteModalLabel2" aria-hidden="true">
+ <!--  Modal de Visualização -->  
+<div class="modal fade" id="modalDescricaoCursos" tabindex="-1" aria-labelledby="deleteModalLabel2" aria-hidden="true">
     <div class="modal-dialog">
 
         <div class="modal-content">
@@ -113,16 +120,12 @@
     </div>
 </div>
 <script src="{{ asset("js/cruds_sac.js")}}"></script>
-<script src="{{ asset('js/dataTables/datatables.js')}}"></script>
+<script src="{{ asset('js/datatables.js')}}"></script>
 <script src="{{ asset('js/sweetalert2.js')}}"></script>
 <script>
     $(document).ready(function(){
         $('#myCursoTable').DataTable({
-            language: {
-                url:'/js/dataTables/pt_br.json'
-            }
         });
-
     });
 </script>
 @if (session("curso.store"))

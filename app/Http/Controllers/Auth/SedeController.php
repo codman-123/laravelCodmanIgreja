@@ -8,6 +8,7 @@ use App\Http\Requests\SedeUpdateRequest;
 use App\Models\Provincia;
 use App\Models\Sede;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class SedeController extends Controller
 {
@@ -48,9 +49,9 @@ class SedeController extends Controller
     public function show(string $id)
     {
         $sede = Sede::find($id);
-        return response()->json([
-            "sede" => $sede,
-        ],200);
+        
+        $provincias = Provincia::all();
+        return view('admin.menu.sede.show',compact('sede','provincias'));
     }
 
     /**
@@ -72,8 +73,10 @@ class SedeController extends Controller
     {
         $sede = Sede::find($id);
         $sede->update($request->all());
-        
         session()->flash('sede.update',"value");
+        if(Auth::user()->nivel_acesso_id == 2 ){
+            return to_route('admin.menu.sede.show',[$id]);
+        }
         return to_route('admin.menu.sede.index');
     }
 

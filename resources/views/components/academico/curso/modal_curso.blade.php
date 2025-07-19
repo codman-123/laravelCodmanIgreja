@@ -5,9 +5,10 @@
           <h5 class="modal-title text-success fw-bold" id="modalCursoLabel">Novo Registro</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </div>
+        
+        <div class="modal-body">
         <form id="formCurso" enctype="multipart/form-data" method="post" action="{{ route('admin.menu.curso.store')}}">
           @csrf
-          <div class="modal-body">
             <!-- Conteúdo do formulário -->
             <div class="row mb-3">
               <div class="col-md-6 mb-3">

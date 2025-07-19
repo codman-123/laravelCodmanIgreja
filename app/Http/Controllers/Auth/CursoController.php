@@ -9,6 +9,7 @@ use App\Models\Curso;
 use App\Models\Sede;
 use App\Models\Status;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class CursoController extends Controller
@@ -18,14 +19,12 @@ class CursoController extends Controller
      */
     public function index()
     {
-        $user = auth()->user();
-        $isSecretario = $user && $user->nivel_acesso_id == 2;
-        if ($isSecretario) {
-            $cursos = Curso::where('sede_id', $user->sede_id)->get();
-        } else {
+        $auth_user = Auth::user();
+        $sedes = Sede::all();
+        if($auth_user->nivel_acesso_id == 1){
             $cursos = Curso::all();
         }
-        $sedes = Sede::all();
+        $cursos = Curso::whereSedeId($auth_user->sede_id)->get();
         return view('admin.menu.academico.curso',compact('cursos','sedes'));
     }
 
@@ -42,7 +41,7 @@ class CursoController extends Controller
      */
     public function store(CursoRequest $request)
     {
-        $user = auth()->user();
+        $user = Auth::user();
         if ($user->nivel_acesso_id == 2 && $request->sede_id != $user->sede_id) {
             return redirect()->back()->withErrors(['sede_id' => 'Você só pode criar cursos para sua própria sede.'])->withInput();
         }
@@ -50,6 +49,9 @@ class CursoController extends Controller
         $requestAll = $request->all();
         $path = $request->capa->store('cursos/capas','public'); 
         $requestAll["capa"] = $path;
+        if(Auth::user()->nivel_acesso_id !== 1){
+            $requestAll["sede_id"] = Auth::user()->sede_id;
+        }
         Curso::create($requestAll);
         session()->flash("curso.store","value");
         return to_route('admin.menu.curso.index');
@@ -81,7 +83,7 @@ class CursoController extends Controller
     public function update(CursoRequestUpdate $request, string $id)
     {
         $curso = Curso::find($id);
-        $user = auth()->user();
+        $user = Auth::user();
         
         if ($user->nivel_acesso_id == 2 && $curso->sede_id != $user->sede_id) {
             return redirect()->back()->withErrors(['sede_id' => 'Você só pode editar cursos da sua própria sede.'])->withInput();
@@ -110,7 +112,7 @@ class CursoController extends Controller
     public function destroy(string $id)
     {
         $curso = Curso::find($id);
-        $user = auth()->user();
+        $user =Auth::user();
         
         if ($user->nivel_acesso_id == 2 && $curso->sede_id != $user->sede_id) {
             return redirect()->back()->withErrors(['sede_id' => 'Você só pode excluir cursos da sua própria sede.']);

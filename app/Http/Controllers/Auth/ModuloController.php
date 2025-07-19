@@ -9,6 +9,7 @@ use App\Models\Curso;
 use App\Models\Modulo;
 use App\Models\Sede;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ModuloController extends Controller
 {
@@ -17,7 +18,7 @@ class ModuloController extends Controller
      */
     public function index()
     {
-        $user = auth()->user();
+        $user = Auth::user();
         $isSecretario = $user && $user->nivel_acesso_id == 2;
         if ($isSecretario) {
             $modulos = Modulo::where('sede_id', $user->sede_id)->get();

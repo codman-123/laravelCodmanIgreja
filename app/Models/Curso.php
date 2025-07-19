@@ -28,7 +28,7 @@ class Curso extends Model
 
     public function submodulos()
     {
-        return $this->hasMany(Submodulo::class, 'id_curso');
+        return $this->hasMany(Submodulo::class, 'modulo_id');
     }
 
     public function turmas()

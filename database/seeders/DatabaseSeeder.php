@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Curso;
+use App\Models\Frequencia;
 use App\Models\Matricula;
 use App\Models\Status;
 use App\Models\Turma;

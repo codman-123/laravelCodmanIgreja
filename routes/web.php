@@ -1,10 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
-use App\Models\Turma;
-use App\Models\User;
-
 
 Route::get('/', function () {
     return view('users.paginaPricipal.inicio');
@@ -12,7 +8,7 @@ Route::get('/', function () {
 
 Route::prefix('auth')->name('auth.')->group(function () {
     Route::post('/auth', [App\Http\Controllers\Auth\AuthController::class, 'auth'])->name('auth');
-    
+
     Route::get('/login', [App\Http\Controllers\Auth\AuthController::class, 'login'])->name('login');
     Route::get('/logout', [App\Http\Controllers\Auth\AuthController::class, 'logout'])->name('logout');
     
@@ -37,10 +33,19 @@ Route::middleware(['auth'])->group(function () {
 
     // Rotas do Admin
     Route::prefix('admin')->group(function () {
+         //Rotas da dashboard
+        Route::prefix('dashboard')->group(function(){
+            Route::get('/professor', [App\Http\Controllers\Auth\DashboardController::class, 'professor'])->name('admin.menu.professor');
+            Route::get('/secretario', [App\Http\Controllers\Auth\DashboardController::class, 'secretario'])->name('admin.menu.secretario');
+        
+        });
         Route::get('/matriculas', [App\Http\Controllers\Admin\MatriculoController::class, 'index'])->name('menu.matricula.index');
         // Rotas do Menu Admin
         Route::prefix('menu')->group(function () {
+            
+            
             Route::get('/', [App\Http\Controllers\Auth\DashboardController::class, 'index'])->name('admin.menu.index');
+            
             // Rotas de Avaliações
             Route::prefix('avaliacoes')->name('admin.menu.avaliacao.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\AvaliacaoController::class, 'index'])->name('index');
@@ -100,6 +105,16 @@ Route::middleware(['auth'])->group(function () {
                 Route::put('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'update'])->name('update');
                 Route::delete('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('destroy');
             });
+
+            // Rotas de Documentos dos alunos
+            Route::prefix('alunos/documentos')->name('admin.menu.alunos.documentos.')->group(function () {
+                Route::get('/', [App\Http\Controllers\Admin\DocumentosAlunoController::class, 'index'])->name('index');
+                Route::post('/store', [App\Http\Controllers\Admin\DocumentosAlunoController::class, 'store'])->name('store');
+                Route::get('/{documento}', [App\Http\Controllers\Admin\DocumentosAlunoController::class, 'show'])->name('show');
+                Route::put('/{documento}', [App\Http\Controllers\Admin\DocumentosAlunoController::class, 'update'])->name('update');
+                Route::delete('/{documento}', [App\Http\Controllers\Admin\DocumentosAlunoController::class, 'destroy'])->name('destroy');
+            });
+
             // Rotas de Turmas
              Route::prefix('turmas')->name('admin.menu.turma.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\TurmaController::class, 'index'])->name('index');
@@ -188,7 +203,50 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/usuarios', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'getUsuariosPorSede'])->name('usuarios-por-sede');
                 Route::post('/registrar', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'store'])->name('store');
             });
+               // Rotas de Cursos
+            Route::prefix('academico/modulos')->name('admin.menu.modulo.')->group(function () {
+                Route::get('/', [App\Http\Controllers\Auth\ModuloController::class, 'index'])->name('index');
+                Route::get('/create', [App\Http\Controllers\Auth\ModuloController::class, 'create'])->name('create');
+                Route::post('/', [App\Http\Controllers\Auth\ModuloController::class, 'store'])->name('store');
+                Route::get('/{modulo}', [App\Http\Controllers\Auth\ModuloController::class, 'show'])->name('show');
+                Route::get('/{modulo}/edit', [App\Http\Controllers\Auth\ModuloController::class, 'edit'])->name('edit');
+                Route::put('/{modulo}', [App\Http\Controllers\Auth\ModuloController::class, 'update'])->name('update');
+                Route::delete('/{modulo}', [App\Http\Controllers\Auth\ModuloController::class, 'destroy'])->name('destroy');
+            });
+            
         });
+    });
+
+    Route::prefix('relatorios')->group(function() {
+        Route::get('', [App\Http\Controllers\Admin\RelatorioController::class, 'index'])->name('admin.relatorios.index');
+        Route::get('alunos', [App\Http\Controllers\Admin\RelatorioController::class, 'alunos'])->name('admin.relatorios.alunos');
+        Route::get('turmas', [App\Http\Controllers\Admin\RelatorioController::class, 'turmas'])->name('admin.relatorios.turmas');
+        Route::get('frequencia', [App\Http\Controllers\Admin\RelatorioController::class, 'frequencia'])->name('admin.relatorios.frequencia');
+        Route::get('matriculas', [App\Http\Controllers\Admin\RelatorioController::class, 'matriculas'])->name('admin.relatorios.matriculas');
+        Route::get('avaliacoes', [App\Http\Controllers\Admin\RelatorioController::class, 'avaliacoes'])->name('admin.relatorios.avaliacoes');
+        Route::get('modulos', [App\Http\Controllers\Admin\RelatorioController::class, 'modulos'])->name('admin.relatorios.modulos');
+        Route::get('submodulos', [App\Http\Controllers\Admin\RelatorioController::class, 'modulos'])->name('admin.relatorios.submodulos');
+        Route::get('cursos', [App\Http\Controllers\Admin\RelatorioController::class, 'cursos'])->name('admin.relatorios.cursos');
+        Route::get('sedes', [App\Http\Controllers\Admin\RelatorioController::class, 'sedes'])->name('admin.relatorios.sedes');
+        Route::get('actividades', [App\Http\Controllers\Admin\RelatorioController::class, 'actividades'])->name('admin.relatorios.actividades');
+        Route::get('municipios', [App\Http\Controllers\Admin\RelatorioController::class, 'municipios'])->name('admin.relatorios.municipios');
+        Route::get('provincias', [App\Http\Controllers\Admin\RelatorioController::class, 'provincias'])->name('admin.relatorios.provincias');
+    });
+
+    Route::prefix('relatoriosSecretarario')->group(function() {
+        Route::get('/', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'indexSecretario'])->name('admin.relatorios.indexSecretario');
+        Route::get('alunos', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'alunosSecretario'])->name('admin.relatorios.alunosSecretario');
+        Route::get('turmas', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'turmasSecretario'])->name('admin.relatorios.turmasSecretario');
+        Route::get('frequencia', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'frequenciaSecretario'])->name('admin.relatorios.frequenciaSecretario');
+        Route::get('matriculas', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'matriculasSecretario'])->name('admin.relatorios.matriculasSecretario');
+        Route::get('avaliacoes', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'avaliacoesSecretario'])->name('admin.relatorios.avaliacoesSecretario');
+        Route::get('modulos', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'modulosSecretario'])->name('admin.relatorios.modulosSecretario');
+        Route::get('submodulos', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'modulosSecretario'])->name('admin.relatorios.submodulosSecretario');
+        Route::get('cursos', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'cursosSecretario'])->name('admin.relatorios.cursosSecretario');
+        Route::get('sedes', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'sedesSecretario'])->name('admin.relatorios.sedesSecretario');
+        Route::get('actividades', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'actividadesSecretario'])->name('admin.relatorios.actividadesSecretario');
+        Route::get('municipios', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'municipiosSecretario'])->name('admin.relatorios.municipiosSecretario');
+        Route::get('provincias', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'provinciasSecretario'])->name('admin.relatorios.provinciasSecretario');
     });
 
     //Routas para o usuario
@@ -209,7 +267,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserInicio'])->name('DashUserInicio');
                 Route::get('/DashUserActividades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserActividades'])->name('DashUserActividades');
                 Route::get('/DashUserCursos', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserCursos'])->name('DashUserCursos');
-                Route::get('/DashUserDetalhesCurso', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserDetalhesCurso'])->name('DashUserDetalhesCurso');
+                Route::get('/DashUserDetalhesCurso/{curso}', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserDetalhesCurso'])->name('DashUserDetalhesCurso');
                 Route::get('/DashUserdetalhes', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserdetalhes'])->name('DashUserdetalhes');
                 Route::get('/detalhesActidades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'detalhesActidades'])->name('detalhesActidades');
                 Route::get('/etitarPerfil', [App\Http\Controllers\UserHome\DashboardUserController::class, 'etitarPerfil'])->name('etitarPerfil');

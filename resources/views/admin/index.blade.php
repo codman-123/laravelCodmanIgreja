@@ -70,7 +70,7 @@
                 <div>
                     <h6 class="text-muted">Total de Turmas</h6>
                     <h3>{{ $totalTurmas }}</h3>
-                    <p class="text-success"><i class="fas fa-arrow-up me-1"></i> 2 novas este mês</p>
+                    <p class="text-success"><i class="fas fa-arrow-up me-1"></i> {{$totalTurmasDoMesActual}}  novas Turmas este mês</p>
                 </div>
             </div>
         </div>
@@ -98,7 +98,7 @@
     <div class="col-md-4 mb-3">
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">Distribuição por Recursos</h5>
+                <h5 class="card-title">Actividades Do Ano </h5>
             </div>
             <div class="card-body">
                 <canvas id="ministryDistributionChart" height="300"></canvas>
@@ -106,7 +106,9 @@
         </div>
     </div>
 </div>
+
 @endsection
+
 
 @push('scripts')
 
@@ -149,18 +151,10 @@ document.addEventListener('DOMContentLoaded', function() {
     var ministryChart = new Chart(ministryCtx, {
         type: 'doughnut',
         data: {
-            labels: ['Alunos', 'Professores', '', 'Sub-admin', 'avaliações', 'Documentos'],
+            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
             datasets: [{
-                data: [25, 20, 18, 15, 12, 10],
-                backgroundColor: [
-                    '#198754',
-                    '#0d6efd',
-                    '#ffc107',
-                    '#6f42c1',
-                    '#fd7e14',
-                    '#20c997'
-                ],
-                borderWidth: 0
+                label: "Número de Actividades Por Mês",
+                data: actividades,
             }]
         },
         options: {

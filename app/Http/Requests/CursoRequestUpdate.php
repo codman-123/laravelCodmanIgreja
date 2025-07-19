@@ -31,7 +31,7 @@ class CursoRequestUpdate extends FormRequest
             "horario_fim" => "bail|required", 
             "status" => "bail|required",
             "duracao" => "bail|required",
-            "sede_id" => "bail|required",
+            "sede_id" => "bail|nullable",
         ];
     }
 
