@@ -18,6 +18,7 @@ Route::prefix('auth')->name('auth.')->group(function () {
     
     // Rotas para recuperação de senha
     Route::get('/forgot-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'showForgotPasswordForm'])->name('password.request');
+    Route::get('/forgot-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'showForgotPasswordForm'])->name('forgot-password');
     Route::post('/forgot-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'sendResetLinkEmail'])->name('password.email');
     Route::get('/reset-password/{token}', [App\Http\Controllers\Auth\PasswordResetController::class, 'showResetPasswordForm'])->name('password.reset');
     Route::post('/reset-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'resetPassword'])->name('password.update');
@@ -27,7 +28,9 @@ Route::prefix('auth')->name('auth.')->group(function () {
 Route::get('/forgot-password-phone', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'showForgotPhoneForm'])->name('password.request.phone');
 Route::post('/forgot-password-phone', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'sendResetCode'])->name('password.email.phone');
 Route::get('/reset-password-phone', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'showResetPhoneForm'])->name('password.reset.phone');
-Route::post('/reset-password-phone', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'resetPassword'])->name('password.update.phone');
+Route::post('/reset-password-phone', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'verifyCode'])->name('password.verify.code');
+Route::get('/new-password', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'showNewPasswordForm'])->name('password.new-password');
+Route::post('/new-password', [\App\Http\Controllers\Auth\ForgotPasswordPhoneController::class, 'resetPassword'])->name('password.update.phone');
 
 Route::middleware(['auth'])->group(function () {
 
@@ -219,6 +222,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::prefix('relatorios')->group(function() {
         Route::get('', [App\Http\Controllers\Admin\RelatorioController::class, 'index'])->name('admin.relatorios.index');
+        Route::get('usuarios', [App\Http\Controllers\Admin\RelatorioController::class, 'usuarios'])->name('admin.relatorios.usuarios');
         Route::get('alunos', [App\Http\Controllers\Admin\RelatorioController::class, 'alunos'])->name('admin.relatorios.alunos');
         Route::get('turmas', [App\Http\Controllers\Admin\RelatorioController::class, 'turmas'])->name('admin.relatorios.turmas');
         Route::get('frequencia', [App\Http\Controllers\Admin\RelatorioController::class, 'frequencia'])->name('admin.relatorios.frequencia');
@@ -235,6 +239,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::prefix('relatoriosSecretarario')->group(function() {
         Route::get('/', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'indexSecretario'])->name('admin.relatorios.indexSecretario');
+        Route::get('usuarios', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'usuariosSecretario'])->name('admin.relatorios.usuariosSecretario');
         Route::get('alunos', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'alunosSecretario'])->name('admin.relatorios.alunosSecretario');
         Route::get('turmas', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'turmasSecretario'])->name('admin.relatorios.turmasSecretario');
         Route::get('frequencia', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'frequenciaSecretario'])->name('admin.relatorios.frequenciaSecretario');

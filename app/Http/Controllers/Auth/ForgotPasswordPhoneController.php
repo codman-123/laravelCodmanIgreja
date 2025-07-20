@@ -30,7 +30,6 @@ class ForgotPasswordPhoneController extends Controller
         $user = User::where('telefone', $request->telefone)->first();
         $code = rand(100000, 999999);
 
-        // Salva o código na tabela de tokens
         DB::table('password_reset_tokens')->updateOrInsert(
             ['email' => $user->email],
             [
@@ -40,12 +39,14 @@ class ForgotPasswordPhoneController extends Controller
             ]
         );
 
-        // Envia o código por SMS
         $sms = new SmsService();
         $telefoneFormatado = $sms->formatAngolaPhoneNumber($user->telefone);
         $sms->sendVerificationCode($telefoneFormatado, $code);
 
-        return redirect()->route('password.reset.phone')->with(['telefone' => $user->telefone]);
+        return redirect()->route('password.reset.phone')->with([
+            'telefone' => $user->telefone,
+            'status' => 'Código enviado para o seu telefone!'
+        ]);
     }
 
     // Mostra o formulário para inserir o código e nova senha
@@ -55,13 +56,11 @@ class ForgotPasswordPhoneController extends Controller
         return view('auth.reset-password-phone', compact('telefone'));
     }
 
-    // Redefine a senha
-    public function resetPassword(Request $request)
+    public function verifyCode(Request $request)
     {
         $request->validate([
             'telefone' => 'required|exists:users,telefone',
             'code' => 'required',
-            'password' => 'required|confirmed|min:6',
         ]);
 
         $user = User::where('telefone', $request->telefone)->first();
@@ -71,13 +70,85 @@ class ForgotPasswordPhoneController extends Controller
             return back()->withErrors(['code' => 'Código inválido!']);
         }
 
-        // Atualiza a senha
-        $user->password = Hash::make($request->password);
-        $user->save();
+        // Código válido, redirecionar para tela de nova senha
+        return redirect()->route('password.new-password')->with([
+            'telefone' => $request->telefone,
+            'verified_code' => $request->code,
+            'status' => 'Código verificado com sucesso!'
+        ]);
+    }
 
-        // Remove o token
-        DB::table('password_reset_tokens')->where('email', $user->email)->delete();
+    public function showNewPasswordForm()
+    {
+        if (!session('telefone') || !session('verified_code')) {
+            return redirect()->route('auth.forgot-password')->withErrors(['error' => 'Sessão inválida. Tente novamente.']);
+        }
+        
+        return view('auth.new-password');
+    }
 
-        return redirect()->route('login')->with('status', 'Senha redefinida com sucesso!');
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'telefone' => 'required|exists:users,telefone',
+            'code' => 'required',
+            'password' => [
+                'required',
+                'confirmed',
+                'min:8',
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/'
+            ],
+        ], [
+            'password.regex' => 'A senha deve conter pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial.',
+            'password.confirmed' => 'As senhas não coincidem.',
+            'password.min' => 'A senha deve ter pelo menos 8 caracteres.',
+            'telefone.exists' => 'Telefone não encontrado no sistema.',
+        ]);
+
+        try {
+            $user = User::where('telefone', $request->telefone)->first();
+            
+            if (!$user) {
+                return back()->withErrors(['telefone' => 'Usuário não encontrado.']);
+            }
+
+            $tokenData = DB::table('password_reset_tokens')->where('email', $user->email)->first();
+
+            if (!$tokenData) {
+                return back()->withErrors(['code' => 'Código expirado. Solicite um novo código.']);
+            }
+
+            if (!Hash::check($request->code, $tokenData->token)) {
+                return back()->withErrors(['code' => 'Código inválido!']);
+            }
+
+            // Verificar se o token não expirou (10 minutos)
+            if (Carbon::parse($tokenData->created_at)->addMinutes(10)->isPast()) {
+                DB::table('password_reset_tokens')->where('email', $user->email)->delete();
+                return back()->withErrors(['code' => 'Código expirado. Solicite um novo código.']);
+            }
+
+            // Atualiza a senha
+            $user->password = Hash::make($request->password);
+            $user->save();
+
+            // Remove o token
+            DB::table('password_reset_tokens')->where('email', $user->email)->delete();
+
+            // Limpa a sessão
+            $request->session()->forget(['telefone', 'verified_code']);
+
+            \Log::info('Senha redefinida com sucesso via telefone', ['telefone' => $request->telefone]);
+
+            return redirect()->route('auth.login')->with('status', 'Senha redefinida com sucesso!');
+            
+        } catch (\Exception $e) {
+            \Log::error('Erro ao redefinir senha via telefone', [
+                'telefone' => $request->telefone,
+                'error' => $e->getMessage()
+            ]);
+            
+            return back()->withErrors(['error' => 'Erro interno. Tente novamente.']);
+        }
     }
 } 

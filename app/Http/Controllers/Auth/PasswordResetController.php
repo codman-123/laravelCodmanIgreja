@@ -83,39 +83,59 @@ class PasswordResetController extends Controller
     {
         $request->validate([
             'token' => 'required',
-            'email' => 'required|email',
-            'password' => 'required|min:8|confirmed',
+            'email' => 'required|email|exists:users,email',
+            'password' => [
+                'required',
+                'min:8',
+                'confirmed',
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/'
+            ],
+        ], [
+            'password.regex' => 'A senha deve conter pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial.',
+            'password.confirmed' => 'As senhas não coincidem.',
+            'password.min' => 'A senha deve ter pelo menos 8 caracteres.',
+            'email.exists' => 'Email não encontrado no sistema.',
         ]);
 
-        $resetToken = DB::table('password_reset_tokens')
-            ->where('email', $request->email)
-            ->where('token', $request->token)
-            ->where('created_at', '>', now()->subHours(24))
-            ->first();
+        try {
+            $resetToken = DB::table('password_reset_tokens')
+                ->where('email', $request->email)
+                ->where('token', $request->token)
+                ->where('created_at', '>', now()->subHours(24))
+                ->first();
 
-        if (!$resetToken) {
-            return back()->withErrors(['email' => 'Token inválido ou expirado.']);
+            if (!$resetToken) {
+                return back()->withErrors(['email' => 'Token inválido ou expirado.']);
+            }
+
+            $user = User::where('email', $request->email)->first();
+            
+            if (!$user) {
+                return back()->withErrors(['email' => 'Usuário não encontrado.']);
+            }
+
+            // Atualizar senha
+            $user->update([
+                'password' => Hash::make($request->password)
+            ]);
+
+            // Remover token
+            DB::table('password_reset_tokens')
+                ->where('email', $request->email)
+                ->delete();
+
+            Log::info('Senha redefinida com sucesso via email', ['email' => $request->email]);
+
+            return redirect()->route('auth.login')
+                ->with('success', 'Senha redefinida com sucesso!');
+                
+        } catch (\Exception $e) {
+            Log::error('Erro ao redefinir senha via email', [
+                'email' => $request->email,
+                'error' => $e->getMessage()
+            ]);
+            
+            return back()->withErrors(['error' => 'Erro interno. Tente novamente.']);
         }
-
-        $user = User::where('email', $request->email)->first();
-        
-        if (!$user) {
-            return back()->withErrors(['email' => 'Usuário não encontrado.']);
-        }
-
-        // Atualizar senha
-        $user->update([
-            'password' => Hash::make($request->password)
-        ]);
-
-        // Remover token
-        DB::table('password_reset_tokens')
-            ->where('email', $request->email)
-            ->delete();
-
-        Log::info('Senha redefinida com sucesso', ['email' => $request->email]);
-
-        return redirect()->route('auth.login')
-            ->with('success', 'Senha redefinida com sucesso!');
     }
 } 
