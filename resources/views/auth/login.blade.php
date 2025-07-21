@@ -27,7 +27,10 @@
             </div>
             <div class="flex items-center justify-between">
                 <a href="{{ route('password.request') }}" class="text-sm text-blue-600 hover:underline">Esqueceu a senha?</a>
+<<<<<<< HEAD
                 <a href="{{ route('password.request.phone') }}" class="text-sm text-green-600 hover:underline ml-2">Recuperar pelo telefone</a>
+=======
+>>>>>>> morgado_prod_v1
             </div>
             <button type="submit" class="w-full py-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">Entrar</button>
         </form>

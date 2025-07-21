@@ -17,6 +17,12 @@
     <meta http-equiv="Expires" content="0" />
 
     @stack('styles')
+<<<<<<< HEAD
+=======
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="{{ asset('dataTable/dataTables.bootstrap5.min.css') }}">
+>>>>>>> morgado_prod_v1
 </head>
 
 <body>
@@ -326,11 +332,84 @@
         </div>
     </div>
 
+<<<<<<< HEAD
     <!-- Additional Scripts -->
     @stack('scripts')
     
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+=======
+    <!-- jQuery + DataTables JS + SweetAlert2 -->
+    <script src="{{ asset('jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('dataTable/jquery.dataTables.min.js')  }}"></script>
+    <script src="{{ asset('dataTable/dataTables.bootstrap5.min.js') }}"></script>
+    <script src="{{ asset('swalert/sweetalert2@11.js') }}"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('#myTable').DataTable();
+        });
+        $('table').attr('id', 'myTable');
+    </script>
+
+     @if (session('error'))
+        <script>
+            Swal.fire({
+                title: 'Erro',
+                text: '{{ session("error") }}',
+                icon: 'error',
+                width: 400,
+                heightAuto: false,
+                showConfirmButton: false,
+                timer: 5000,
+            });
+        </script>
+    @endif
+
+    @if (session('success_alert'))
+        <script>
+            Swal.fire({
+                title: 'Sucesso',
+                text: '{{ session("success") }}',
+                icon: 'success',
+                width: 400,
+                heightAuto: false,
+                showConfirmButton: false,
+                timer: 5000,
+            });
+        </script>
+    @endif
+
+
+    @if (session('info'))
+        <script>
+            Swal.fire({
+                title: 'Info',
+                text: '{{ session("info") }}',
+                icon: 'warning',
+                width: 400,
+                heightAuto: false,
+                showConfirmButton: false,
+                timer: 5000,
+            });
+        </script>
+    @endif
+
+    @if ($errors->any())
+        <script>
+            window.onload = function () {
+                var myModal = new bootstrap.Modal(document.getElementById('modalCreate'));
+                myModal.show();
+            };
+        </script>
+    @endif
+
+    <!-- Additional Scripts -->
+    @stack('scripts')
+
+
+    {{-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
+>>>>>>> morgado_prod_v1
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
@@ -346,7 +425,11 @@
                 language: 'pt-BR'
             });
 
+<<<<<<< HEAD
             // SweetAlert2 para mensagens de sucesso
+=======
+            /* // SweetAlert2 para mensagens de sucesso
+>>>>>>> morgado_prod_v1
             @if (session('success_alert'))
                 Swal.fire({
                     icon: 'success',
@@ -366,7 +449,11 @@
                     confirmButtonText: 'OK',
                     confirmButtonColor: '#dc3545'
                 });
+<<<<<<< HEAD
             @endif
+=======
+            @endif */
+>>>>>>> morgado_prod_v1
 
             // SweetAlert2 para erros de validação
             @if ($errors->any())
@@ -407,4 +494,8 @@
     </script>
 </body>
 
+<<<<<<< HEAD
 </html>
+=======
+</html>
+>>>>>>> morgado_prod_v1

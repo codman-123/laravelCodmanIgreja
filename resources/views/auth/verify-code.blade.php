@@ -2,11 +2,16 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+<<<<<<< HEAD
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#28a745">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
+=======
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+>>>>>>> morgado_prod_v1
     <title>Verificar Código - Igreja Graça</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -126,6 +131,7 @@
             font-size: 0.9rem;
             opacity: 0.9;
         }
+<<<<<<< HEAD
         /* Responsividade */
         @media (max-width: 768px) {
             body {
@@ -299,6 +305,15 @@
             .logo-icon {
                 font-size: 2rem;
                 margin-bottom: 8px;
+=======
+        @media (max-width: 576px) {
+            .auth-container {
+                padding: 1.5rem;
+                margin: 0 15px;
+            }
+            .logo-text {
+                font-size: 1.75rem;
+>>>>>>> morgado_prod_v1
             }
         }
     </style>
@@ -310,7 +325,11 @@
             <div class="logo-text">Igreja Graça</div>
         </div>
         <h4 class="text-center mb-4" style="color: var(--primary-green); font-weight: 600;">Verificar Código</h4>
+<<<<<<< HEAD
         <p class="text-center mb-4" style="color: #555;">Digite o código de 6 dígitos enviado para o seu Email</p>
+=======
+        <p class="text-center mb-4" style="color: #555;">Digite o código de 6 dígitos enviado para você</p>
+>>>>>>> morgado_prod_v1
         
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -321,7 +340,11 @@
             
             @php
                 // Extrair código da mensagem de sucesso
+<<<<<<< HEAD
                 if (preg_match('Código: (\d{6})/', session('success'), $matches)) {
+=======
+                if (preg_match('/Código: (\d{6})/', session('success'), $matches)) {
+>>>>>>> morgado_prod_v1
                     $displayCode = $matches[1];
                 }
             @endphp
@@ -331,7 +354,11 @@
                     <div><i class="fas fa-mobile-alt me-2"></i>Seu código de verificação:</div>
                     <div class="code-number">{{ $displayCode }}</div>
                     <div class="code-info">
+<<<<<<< HEAD
                         <i class="fas fa-clock me-1"></i>Válido por 15 minutos
+=======
+                        <i class="fas fa-clock me-1"></i>Válido por 10 minutos
+>>>>>>> morgado_prod_v1
                     </div>
                 </div>
             @endif
@@ -345,6 +372,7 @@
             </div>
         @endif
 
+<<<<<<< HEAD
         <form method="POST" action="{{ route('auth.verify.code')}}" id="verifyForm">
             @csrf
             <div class="mb-4">
@@ -358,6 +386,11 @@
                 <input type="hidden" class="form-control" 
                                        id="email" name="email" value="{{ session('email') }}" 
                                          >
+=======
+        <form method="POST" action="{{ route('auth.password.verify') }}" id="verifyForm">
+            @csrf
+            <div class="mb-4">
+>>>>>>> morgado_prod_v1
                 <label for="code" class="form-label text-center d-block">
                     <i class="fas fa-key me-2"></i>Código de Verificação
                 </label>
@@ -383,7 +416,11 @@
             <p class="mb-2" style="color: #666; font-size: 0.9rem;">
                 Não recebeu o código?
             </p>
+<<<<<<< HEAD
             <a href="{{ route('auth.forgot-password') }}" class="resend-link">
+=======
+            <a href="{{ route('auth.password.request') }}" class="resend-link">
+>>>>>>> morgado_prod_v1
                 <i class="fas fa-redo me-2"></i>
                 Solicitar novo código
             </a>

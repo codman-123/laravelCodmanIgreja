@@ -60,25 +60,40 @@
     <div class="header">
         <h1>🔄 Recuperação de Senha</h1>
         <p>Olá, {{ $user->name }}!</p>
+<<<<<<< HEAD
         <p>O seu Código de Redifinição é :  {{ $code }}</p>
         <p>Use este código para puder alterar as suas credenciais e voltar a ter acesso ao sistema</p>
+=======
+>>>>>>> morgado_prod_v1
     </div>
     
     <div class="content">
         <p>Você solicitou a recuperação de senha para sua conta na <strong>Igreja Graça</strong>.</p>
         
+<<<<<<< HEAD
         <p>Para Confirmar o código de verificação , clique no botão abaixo:</p>
         
         <div style="text-align: center;">
             <a href="{{ route('auth.verify.token') }}" class="btn">
                 🔑 Verificar Código 
+=======
+        <p>Para redefinir sua senha, clique no botão abaixo:</p>
+        
+        <div style="text-align: center;">
+            <a href="{{ url('/auth/reset-password/' . $token) }}" class="btn">
+                🔑 Redefinir Senha
+>>>>>>> morgado_prod_v1
             </a>
         </div>
         
         <div class="warning">
             <strong>⚠️ Importante:</strong>
             <ul style="margin: 10px 0; padding-left: 20px;">
+<<<<<<< HEAD
                 <li>Este Código é válido por 15 min</li>
+=======
+                <li>Este link é válido por 24 horas</li>
+>>>>>>> morgado_prod_v1
                 <li>Se você não solicitou esta recuperação, ignore este email</li>
                 <li>Nunca compartilhe este link com outras pessoas</li>
             </ul>
@@ -86,15 +101,26 @@
         
         <p>Se o botão não funcionar, copie e cole o link abaixo no seu navegador:</p>
         <p style="word-break: break-all; background: #e9ecef; padding: 10px; border-radius: 5px; font-size: 12px;">
+<<<<<<< HEAD
             {{ route('auth.verify.token') }}
         </p>
         
         <p>Após a verificação do código poderá alterar a sua senha, você poderá fazer login normalmente.</p>
+=======
+            {{ url('/auth/reset-password/' . $token) }}
+        </p>
+        
+        <p>Após redefinir sua senha, você poderá fazer login normalmente.</p>
+>>>>>>> morgado_prod_v1
     </div>
     
     <div class="footer">
         <p>Este email foi enviado automaticamente pelo sistema da Igreja Graça.</p>
+<<<<<<< HEAD
         <p>Se você tiver dúvidas, entre em contato connosco.</p>
+=======
+        <p>Se você tiver dúvidas, entre em contato conosco.</p>
+>>>>>>> morgado_prod_v1
         <p>© {{ date('Y') }} Igreja Graça. Todos os direitos reservados.</p>
     </div>
 </body>

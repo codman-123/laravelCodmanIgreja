@@ -6,11 +6,19 @@
 
 <div class="row mb-4">
     <div class="col-12">
+<<<<<<< HEAD
         <h2 class="text-success fw-bold">Matrícular</h2>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('admin.menu.matricula.index') }}">Matrículas</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Matrícula Alunos</li>
+=======
+        <h2 class="text-success fw-bold">Matrícula em Lote</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('admin.menu.matricula.index') }}">Matrículas</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Matrícula em Lote</li>
+>>>>>>> morgado_prod_v1
             </ol>
         </nav>
     </div>
