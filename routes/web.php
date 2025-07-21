@@ -20,7 +20,9 @@ Route::prefix('auth')->name('auth.')->group(function () {
     Route::get('/forgot-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'showForgotPasswordForm'])->name('password.request');
     Route::get('/forgot-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'showForgotPasswordForm'])->name('forgot-password');
     Route::post('/forgot-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'sendResetLinkEmail'])->name('password.email');
-    Route::get('/reset-password/{token}', [App\Http\Controllers\Auth\PasswordResetController::class, 'showResetPasswordForm'])->name('password.reset');
+    Route::get('/reset-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'showResetPasswordForm'])->name('password.reset');
+    Route::get('/verify-code', [App\Http\Controllers\Auth\PasswordResetController::class, 'showVerifyCodeForm'])->name('verify.token');
+    Route::post('/verify-code', [App\Http\Controllers\Auth\PasswordResetController::class, 'verifyCode'])->name('verify.code');
     Route::post('/reset-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'resetPassword'])->name('password.update');
     Route::get('/verify-code', [App\Http\Controllers\Auth\PasswordResetController::class, 'showVerifyCodeForm'])->name('verify.token');
     Route::post('/verify-code', [App\Http\Controllers\Auth\PasswordResetController::class, 'verifyCode'])->name('verify.code');

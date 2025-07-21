@@ -674,10 +674,11 @@
 
         <form method="POST" action="{{ route('password.update.phone') }}" id="password-form">
                             @csrf
-            <input type="hidden" name="telefone" value="{{ session('telefone') }}">
-            <input type="hidden" name="code" value="{{ session('verified_code') }}">
-            
-            <div class="form-group">
+                            
+                                
+                                
+                            
+                            <div class="mb-3">
                                 <label for="password" class="form-label">
                     <i class="fas fa-lock"></i>Nova Senha
                                 </label>

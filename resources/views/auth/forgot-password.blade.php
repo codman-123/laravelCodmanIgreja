@@ -568,10 +568,8 @@
             <i class="fas fa-church logo-icon"></i>
             <div class="logo-text">Igreja Graça</div>
         </div>
-        
-        <h1 class="page-title">Recuperar Senha</h1>
-        <p class="page-subtitle">Escolha como deseja recuperar sua senha</p>
-        
+        <h4 class="text-center mb-4" style="color: var(--primary-green); font-weight: 600;">Recuperar Senha</h4>
+        <p class="text-center mb-4" style="color: #555;">Digite seu e-mail para receber o código de recuperação </p>
         @if(session('status'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 <i class="fas fa-check-circle me-2"></i>
@@ -635,7 +633,7 @@
             <div class="d-grid">
                 <button type="submit" class="btn btn-green" id="submit-btn">
                     <i class="fas fa-paper-plane me-2"></i>
-                    Enviar Código de Recuperação
+                    Enviar
                 </button>
             </div>
         </form>

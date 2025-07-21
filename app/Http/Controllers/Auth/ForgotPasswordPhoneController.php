@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Services\SmsService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 
 class ForgotPasswordPhoneController extends Controller
 {
@@ -25,6 +26,8 @@ class ForgotPasswordPhoneController extends Controller
     {
         $request->validate([
             'telefone' => 'required|exists:users,telefone',
+        ],[
+            "exists" => "Este número de telefone é inválido",
         ]);
 
         $user = User::where('telefone', $request->telefone)->first();
@@ -138,12 +141,12 @@ class ForgotPasswordPhoneController extends Controller
             // Limpa a sessão
             $request->session()->forget(['telefone', 'verified_code']);
 
-            \Log::info('Senha redefinida com sucesso via telefone', ['telefone' => $request->telefone]);
+            Log::info('Senha redefinida com sucesso via telefone', ['telefone' => $request->telefone]);
 
             return redirect()->route('auth.login')->with('status', 'Senha redefinida com sucesso!');
             
         } catch (\Exception $e) {
-            \Log::error('Erro ao redefinir senha via telefone', [
+            Log::error('Erro ao redefinir senha via telefone', [
                 'telefone' => $request->telefone,
                 'error' => $e->getMessage()
             ]);
