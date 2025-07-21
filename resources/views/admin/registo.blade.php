@@ -315,7 +315,7 @@
                             <input class="form-check-input" type="checkbox" id="rememberMe" name="remember">
                             <label class="form-check-label" for="rememberMe">Lembrar-me</label>
                         </div>
-                        <a href="{{ route('auth.password.request') }}" class="text-decoration-none"
+                        <a href="{{ route('auth.forgot-password') }}" class="text-decoration-none"
                             style="color: var(--primary-green);">Esqueceu a
                             senha?</a>
                     </div>

@@ -73,69 +73,60 @@ class PasswordResetController extends Controller
     {
         $email = Cache::get("email");
         $request->validate([
-            'password' => 'required|min:8|confirmed',
-        ],[
-            "confirmed" => "A senha de confirmação e a senha não são iguais!"
+            'token' => 'required',
+            'email' => 'required|email|exists:users,email',
+            'password' => [
+                'required',
+                'min:8',
+                'confirmed',
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/'
+            ],
+        ], [
+            'password.regex' => 'A senha deve conter pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial.',
+            'password.confirmed' => 'As senhas não coincidem.',
+            'password.min' => 'A senha deve ter pelo menos 8 caracteres.',
+            'email.exists' => 'Email não encontrado no sistema.',
         ]);
 
+        try {
+            $resetToken = DB::table('password_reset_tokens')
+                ->where('email', $request->email)
+                ->where('token', $request->token)
+                ->where('created_at', '>', now()->subHours(24))
+                ->first();
 
-        $user = User::where('email',$email)->first();
-        
-        if (!$user) {
-            return back()->withErrors(['email' => 'Usuário não encontrado.']);
-        }
+            if (!$resetToken) {
+                return back()->withErrors(['email' => 'Token inválido ou expirado.']);
+            }
 
-        // Atualizar senha
-        $user->update([
-            'password' => Hash::make($request->password)
-        ]);
+            $user = User::where('email', $request->email)->first();
+            
+            if (!$user) {
+                return back()->withErrors(['email' => 'Usuário não encontrado.']);
+            }
 
-        // Remover token
-        DB::table('password_reset_tokens')
-            ->where('email', $email)
-            ->delete();
+            // Atualizar senha
+            $user->update([
+                'password' => Hash::make($request->password)
+            ]);
 
-        Auth::login($user);
-        if($user->nivel_acesso_id == "1"){
-            // presidente
-            return redirect()->route('admin.menu.index');
-        }
-        if($user->nivel_acesso_id == "2"){
-            // secretário
-            return redirect()->route('admin.menu.secretario');
-        }
-        if($user->nivel_acesso_id == "3"){
-            // professor
-            return redirect()->route('admin.menu.professor');
-        }
-        if($user->nivel_acesso_id == "4") {
-            // aluno
-            return redirect()->route('aluno.dashboard');
-        }
-       
-    }
+            // Remover token
+            DB::table('password_reset_tokens')
+                ->where('email', $request->email)
+                ->delete();
 
-    public function showVerifyCodeForm(){
-        
-        session()->flash("email",session('email'));
-        return view("auth.verify-code");
-    }
+            Log::info('Senha redefinida com sucesso via email', ['email' => $request->email]);
 
-    public function verifyCode(Request $request){
-        $email = Cache::get("email");    
-        $passwordReset = DB::table('password_reset_tokens')
-            ->where('email',$email)->first();
-        $dataActual = Carbon::parse($passwordReset->created_at);
-        $diferenca = $dataActual->diffInMinutes(now());
-        if(round($diferenca) > 15){
-            return back()->with("erro","Código Expirado Solicite outro Código!");
+            return redirect()->route('auth.login')
+                ->with('success', 'Senha redefinida com sucesso!');
+                
+        } catch (\Exception $e) {
+            Log::error('Erro ao redefinir senha via email', [
+                'email' => $request->email,
+                'error' => $e->getMessage()
+            ]);
+            
+            return back()->withErrors(['error' => 'Erro interno. Tente novamente.']);
         }
-        $verifyCode = DB::table('password_reset_tokens')
-            ->where('email', $email)->where('token', $request->code)->first();
-        if(!$verifyCode){
-            return back()->with("erro","Código Inválido , Verifique o Código e Tente Novamente");
-        }
-        session()->flash("email",$email);
-        return to_route('auth.password.reset');
     }
 } 

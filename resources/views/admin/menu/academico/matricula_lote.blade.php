@@ -6,11 +6,11 @@
 
 <div class="row mb-4">
     <div class="col-12">
-        <h2 class="text-success fw-bold">Matrícula em Lote</h2>
+        <h2 class="text-success fw-bold">Matrícular</h2>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('admin.menu.matricula.index') }}">Matrículas</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Matrícula em Lote</li>
+                <li class="breadcrumb-item active" aria-current="page">Matrícula Alunos</li>
             </ol>
         </nav>
     </div>

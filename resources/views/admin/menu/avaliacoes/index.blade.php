@@ -63,33 +63,31 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">
-                                        {{ substr($avaliacao->aluno->name ?? 'A', 0, 1) }}{{ substr($avaliacao->aluno->sobrenome ?? '', 0, 1) }}
+                                        @if($avaliacao->aluno && $avaliacao->aluno->foto_perfil)
+                                            <img src="{{ asset('storage/' . $avaliacao->aluno->foto_perfil) }}" alt="Foto de Perfil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+                                        @else
+                                            {{ substr($avaliacao->aluno->name ?? 'A', 0, 1) }}{{ substr($avaliacao->aluno->sobrenome ?? '', 0, 1) }}
+                                        @endif
                                     </div>
                                     <div>
                                         <div class="fw-bold">{{ $avaliacao->aluno->name ?? 'N/A' }} {{ $avaliacao->aluno->sobrenome ?? '' }}</div>
-                                        <small class="text-muted">{{ $avaliacao->aluno->email ?? '' }}</small>
                                     </div>
                                 </div>
                             </td>
-                            <td>
-                                <span class="badge bg-secondary">{{ $avaliacao->turma->nome ?? 'N/A' }}</span>
-                            </td>
+                            <td>{{ $avaliacao->turma->nome ?? 'N/A' }}</td>
                             <td>
                                 @if($avaliacao->turma && $avaliacao->turma->submodulo)
-                                    <span class="badge disciplina-badge">{{ $avaliacao->turma->submodulo->nome }}</span>
+                                    {{ $avaliacao->turma->submodulo->nome }}
                                 @else
                                     <span class="text-muted">N/A</span>
                                 @endif
                             </td>
-                            <td>
-                                <span class="badge bg-warning text-dark">{{ $avaliacao->tipoAvaliacao->nome ?? 'N/A' }}</span>
-                            </td>
+                            <td>{{ $avaliacao->tipoAvaliacao->nome ?? 'N/A' }}</td>
                             <td>
                                 @if($avaliacao->nota)
                                     <span class="nota-valor {{ $avaliacao->nota->valor >= 10 ? 'text-success' : 'text-danger' }}">
                                         {{ $avaliacao->nota->valor }}
                                     </span>
-                                    <small class="text-muted">/ 20</small>
                                 @else
                                     <span class="text-muted">N/A</span>
                                 @endif
