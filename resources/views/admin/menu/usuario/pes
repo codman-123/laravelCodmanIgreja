@@ -1,0 +1,20 @@
+sudo add-apt-repository ppa:lutris-team/lutris
+sudo apt update
+sudo apt install lutris
+
+deendecias
+sudo apt install wine winetricks vulkan-utils gamemode libvulkan1 mesa-vulkan-drivers -y
+
+activar para melhorar o desempenho
+sudo apt install gamemode
+
+nano ~/pes2017.sh
+#!/bin/bash
+export WINEPREFIX="$HOME/Games/pes2017"
+export DXVK_HUD=1
+lutris lutris:rungameid/$(lutris -l | grep -i "PES 2017" | cut -d'[' -f2 | cut -d']' -f1)
+
+chmod +x ~/pes2017.sh
+
+./pes2017.sh
+

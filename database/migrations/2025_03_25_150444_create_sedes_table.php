@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('sedes', function (Blueprint $table) {
+            $table->id();
+            $table->string("nome")->unique();
+            $table->date("data_fundacao");
+            $table->string("telefone")->nullable();
+            $table->string("email")->nullable();
+            $table->integer("capacidade_de_alunos");
+            $table->string("tipo_de_sede");
+            $table->foreignId('provincia_id')->constrained('provincias')->onDelete('restrict');
+            $table->unique(['provincia_id', 'nome']);
+            $table->enum('status', ['ativo', 'inativo'])->default('ativo');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('sedes');
+    }
+};
