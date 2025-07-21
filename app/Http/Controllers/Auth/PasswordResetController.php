@@ -50,7 +50,7 @@ class PasswordResetController extends Controller
         Cache::put('email', $request->email);
         // Enviar email
         try {
-            Mail::to($request->email)->send(new ResetPasswordMail($user,$token));
+           // Mail::to($request->email)->send(new ResetPasswordMail($user,$token));
             Log::info('Email de recuperação de senha enviado', ['email' => $request->email]);
             return to_route('auth.verify.token');
         } catch (\Exception $e) {
