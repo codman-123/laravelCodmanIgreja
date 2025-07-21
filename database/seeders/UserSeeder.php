@@ -21,11 +21,7 @@ class UserSeeder extends Seeder
             'data_nascimento' => '2005-03-19',
             'genero' => 'Masculino',
             'municipio_id' => 1,
-<<<<<<< HEAD
             'telefone' => '922877317',
-=======
-            'telefone' => '923456789',
->>>>>>> morgado_prod_v1
             'nivel_acesso_id' => 1,
             'sede_id' => 1,
             'email' => 'esmaelvascoa5@gmail.com',
@@ -63,11 +59,7 @@ class UserSeeder extends Seeder
             'data_nascimento' => '1995-08-15',
             'genero' => 'Masculino',
             'municipio_id' => 2,
-<<<<<<< HEAD
-            'telefone' => '923456789',
-=======
             'telefone' => '922877317',
->>>>>>> morgado_prod_v1
             'nivel_acesso_id' => 3,
             'sede_id' =>2,
             'email' => 'keitesmith@gmail.com',
