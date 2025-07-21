@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Mail;
@@ -117,5 +119,29 @@ class PasswordResetController extends Controller
 
         return redirect()->route('auth.login')
             ->with('success', 'Senha redefinida com sucesso!');
+    }
+
+    public function showVerifyCodeForm(){
+        
+        session()->flash("email",session('email'));
+        return view("auth.verify-code");
+    }
+
+    public function verifyCode(Request $request){
+        $email = Cache::get("email");    
+        $passwordReset = DB::table('password_reset_tokens')
+            ->where('email',$email)->first();
+        $dataActual = Carbon::parse($passwordReset->created_at);
+        $diferenca = $dataActual->diffInMinutes(now());
+        if(round($diferenca) > 15){
+            return back()->with("erro","Código Expirado Solicite outro Código!");
+        }
+        $verifyCode = DB::table('password_reset_tokens')
+            ->where('email', $email)->where('token', $request->code)->first();
+        if(!$verifyCode){
+            return back()->with("erro","Código Inválido , Verifique o Código e Tente Novamente");
+        }
+        session()->flash("email",$email);
+        return to_route('auth.password.reset');
     }
 } 
