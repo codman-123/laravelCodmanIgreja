@@ -71,15 +71,15 @@
     </div>
 
     <div class="header">
-        <h1>RELATÓRIO DE USUÁRIOS</h1>
-        @if(request()->has('nivel_acesso_id'))
+        <h1>RELATÓRIO DE ALUNOS</h1>
+        @if($nivelAcesso)
             <h2>{{ strtoupper($nivelAcesso->nome) }}S</h2>
         @endif
     </div>
 
     <div class="header-info">
         <div><strong>Emitido em:</strong> {{ now()->format('d/m/Y H:i') }}</div>
-        <div><strong>Total:</strong> {{ $users->count() }}</div>
+        <div><strong>Total:</strong> {{ $alunos->count() }}</div>
         @if(request()->has('status'))
             <div><strong>Filtro:</strong> {{ ucfirst(request('status')) }}</div>
         @endif
@@ -100,17 +100,17 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($users as $index => $user)
+            @foreach($alunos as $index => $aluno)
             <tr>
                 <td class="text-center">{{ $index + 1 }}</td>
-                <td>{{ $user->name }} {{ $user->sobrenome }}</td>
-                <td>{{ $user->bi }}</td>
-                <td>{{ $user->telefone }}</td>
-                <td>{{ $user->email }}</td>
-                <td>{{ $user->nivel_acesso->nome }}</td>
-                <td>{{ $user->sede->nome ?? 'N/A' }}</td>
-                <td class="text-center">{{ ucfirst($user->status) }}</td>
-                <td class="text-center">{{ $user->created_at->format('d/m/Y') }}</td>
+                <td>{{ $aluno->name }} {{ $aluno->sobrenome }}</td>
+                <td>{{ $aluno->bi }}</td>
+                <td>{{ $aluno->telefone }}</td>
+                <td>{{ $aluno->email }}</td>
+                <td>{{ $aluno->nivelAcesso->nome ?? 'N/A' }}</td>
+                <td>{{ $aluno->sede->nome ?? 'N/A' }}</td>
+                <td class="text-center">{{ ucfirst($aluno->status) }}</td>
+                <td class="text-center">{{ $aluno->created_at->format('d/m/Y') }}</td>
             </tr>
             @endforeach
         </tbody>

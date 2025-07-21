@@ -161,7 +161,20 @@
                 <tbody id="alunos-avaliacao-tbody">
                     @foreach($alunos as $aluno)
                         <tr>
-                            <td>{{ $aluno->name }} {{ $aluno->sobrenome }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">
+                                        @if($avaliacao->aluno && $avaliacao->aluno->foto_perfil)
+                                            <img src="{{ asset('storage/' . $avaliacao->aluno->foto_perfil) }}" alt="Foto de Perfil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+                                        @else
+                                            {{ substr($avaliacao->aluno->name ?? 'A', 0, 1) }}{{ substr($avaliacao->aluno->sobrenome ?? '', 0, 1) }}
+                                        @endif
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">{{ $avaliacao->aluno->name ?? 'N/A' }} {{ $avaliacao->aluno->sobrenome ?? '' }}</div>
+                                    </div>
+                                </div>
+                            </td>
                             <td><input type="number" name="notas[{{ $aluno->id }}]" min="0" max="20" step="0.1" class="form-control" required></td>
                             <td><button type="submit" class="btn btn-primary btn-sm">Avaliar</button></td>
                         </tr>

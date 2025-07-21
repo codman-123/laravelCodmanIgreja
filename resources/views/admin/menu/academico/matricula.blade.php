@@ -35,7 +35,7 @@
 
         <!-- Botão para matrícula em lote -->
         <a href="{{ route('admin.menu.matricula.lote') }}" class="btn btn-primary btn-sm">
-            <i class="fas fa-users me-1"></i> Matrícula em Lote
+            <i class="fas fa-users me-1"></i> Matrícular
         </a>
     </div>
     <div class="card-body">
