@@ -1,0 +1,100 @@
+[33mdffaf04[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32msget[m[33m)[m Reoganizando o Reset v2
+[33m3e249ca[m Reoganizando o Reset
+[33ma203300[m[33m ([m[1;31morigin/sget[m[33m)[m DASH SEC E PROF
+[33m203f217[m Antes da reorganização dos CRUDS SAC
+[33m7336be5[m[33m ([m[1;31morigin/edvbackup[m[33m)[m Last Commit before new branch
+[33mf5b623b[m Documentos alunos E modulos
+[33m95ae08c[m Last Commit ModuloController
+[33m5b67cce[m Merge de Edv e backup
+[33m264911a[m[33m ([m[1;32medv03[m[33m)[m Last Commit
+[33m2d6201f[m Novas alterações branch Esmael
+[33m5f415c4[m merge with esmael01
+[33m70f2f0f[m correção relat+orio
+[33mbb85983[m Merge branch 'begas02' of https://github.com/codman-123/laravelCodmanIgreja into edvbackup
+[33ma2e010b[m correções
+[33me180926[m Tentativa de merge with esmael01 2
+[33m2039350[m Tentativa de merge with esmael01
+[33m3c2f907[m Depois do pull das branches begas e esmael 01
+[33m03c4a16[m[33m ([m[1;31morigin/begas02[m[33m)[m atualização do relatorio do secretario
+[33m8709eca[m ralatorio do admin
+[33mc1e2318[m relatorios
+[33m748320a[m Dashboard datas
+[33me1cc3a7[m recuperação
+[33m4121f3b[m google
+[33m22fedca[m login com google feito
+[33me0cfc6e[m correções
+[33m4824454[m frequencia de actividades feitas
+[33m6028cc4[m painel do aluno tudo funcional
+[33md0461ad[m painel do aluno
+[33mc385b34[m Redirecionamento das views das dashboard em todos níveis de acessos
+[33mfc6f962[m Merge branch 'begas02' of https://github.com/codman-123/laravelCodmanIgreja into HEAD
+[33mf185d40[m Adicão da Tabela documento_alunos e cruds
+[33mb8758c0[m atualização do painel do secretario
+[33m39108a5[m atualização do painel do secretario
+[33mc32c2da[m painel do aluno feito
+[33m5769445[m dassboard professor
+[33m7e8c53e[m actualiuzações de frequenias
+[33m248c663[m Actualizações das avaliações
+[33mb25e8d4[m Actualizações dos usuarios e frequencias de actividades
+[33m945c84a[m actualizações
+[33mc52c005[m[33m ([m[1;31morigin/edv03[m[33m)[m New changes before edv07 branch
+[33m2c7e33e[m Merge branch 'keith02' of https://github.com/codman-123/laravelCodmanIgreja into esmael01
+[33m8de10e1[m correções do submodulo
+[33mcf964bb[m Relatório
+[33m10cf6d3[m imagens
+[33m2653c2c[m[33m ([m[1;31morigin/keith02[m[33m)[m avaliação ajustes
+[33mdb4f553[m[33m ([m[1;31morigin/edv02[m[33m)[m Foto de perfil do User Auth
+[33m77ac9ef[m Adição do Atributo capo em Cursos
+[33mdccd75d[m matricula e submodulo mas falat ajuste no submodulo
+[33mc997de0[m Merge branch 'esmael01' of https://github.com/codman-123/laravelCodmanIgreja into edv02
+[33m55a1c23[m Crud Modulos
+[33m4a7cbd5[m actualizações do edvaldo
+[33mbe89e8f[m Merge branch 'edv02' of https://github.com/codman-123/laravelCodmanIgreja into esmael01
+[33m3a0e05b[m teste
+[33m802bf51[m datatable
+[33m9c87aaf[m professor toda as sua dashbord funcional
+[33mfef53df[m Autenticação e redirecionamento dos usuários por nível de acesso
+[33mb7dadd4[m actualizações em frequencia pdf funcional
+[33m76c289d[m frequencia, usuario e turma feito
+[33m91c2fb5[m actualizações nos ajustes dos secretarios
+[33m2456526[m Reoganização dos Cruds Sedes,Actividades e Cursos
+[33m7a016c3[m usuario e turmas feitas apenas falta frequencia
+[33m300a20b[m actualização de frequencia
+[33m2285585[m[33m ([m[1;31morigin/dev[m[33m, [m[1;32medv01[m[33m)[m actualizações dos usuarios feito
+[33m0ab56c1[m Merge branch 'dev' of https://github.com/codman-123/laravelCodmanIgreja into dev
+[33m18a3c69[m teste
+[33m5d66c26[m atualização das tabelas
+[33m7d7f31a[m actualização das migrates
+[33m6ff57f0[m atualização do nivel de acesso
+[33mfb133d4[m atualização de dados
+[33m44677ce[m[33m ([m[1;31morigin/backupv1[m[33m)[m final do merge
+[33mc3b03cf[m merge with edvaldo01
+[33m26f61a9[m crud completo
+[33mb76b7f4[m crud usuario,frequencia e turma feito
+[33m2261b00[m crud usuario,frequencia,turma falta deletar
+[33m551cf73[m[33m ([m[1;31morigin/edv01[m[33m)[m CRUDS SAC ACTUALIZADOS
+[33m8cbd1ab[m criar,atualizar falta deletar
+[33m650a54d[m[33m ([m[1;32medvaldo[m[33m, [m[1;32mdev[m[33m)[m nova versão com update em algumas coisas
+[33m3e61e63[m pull na morgado
+[33mbf75a4c[m merge to edvaldo
+[33m6a1cad0[m[33m ([m[1;31morigin/mob[m[33m)[m AVALIACÃO NÃO FEITO
+[33m519dc2d[m provincia, municipios 80% terminados e avaliação 60%
+[33m139d06c[m[33m ([m[1;31morigin/edvaldo[m[33m)[m Merge branch 'main' of https://github.com/codman-123/laravelCodmanIgreja into edvaldo
+[33mac42238[m CRUDS SAC Feitos
+[33m02e2d66[m[33m ([m[1;31morigin/begas1[m[33m)[m crud do niveldeacesso
+[33m9e99c93[m users
+[33m83317d5[m Merge branch 'main' of https://github.com/codman-123/laravelCodmanIgreja into mob
+[33m948b971[m provincias e municipios
+[33m4e26a84[m[33m ([m[1;31morigin/main[m[33m)[m dados das provincias
+[33m416226e[m Antes da desabilitação do CSRF
+[33m935d99d[m ok
+[33m8888c61[m Merge branch 'main' of https://github.com/codman-123/laravelCodmanIgreja into begas1
+[33mf3750ab[m[33m ([m[1;32mmain[m[33m)[m Base de dados , migrations e styles
+[33m6c6a900[m Base de dados e migrations
+[33m2c66650[m atualizacoes
+[33m2a0660d[m atualizacoes
+[33m932eefd[m terminar a dashboard
+[33m4b26c70[m dashboard
+[33m9d4f8c0[m ok
+[33m6f3ad51[m ok
+[33m005b286[m Initial commit
