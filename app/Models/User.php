@@ -30,6 +30,15 @@ class User extends Authenticatable
         'email_verified_at'
     ];
     
+    
+    public function gruposDirigidos() {
+        return $this->hasMany(Grupo::class); // se for o criador
+    }
+
+    public function departamentosDirigidos() {
+        return $this->hasMany(Departamento::class); // se for o criador
+    }
+
     public function documentos(){
         return $this->hasMany(DocumentoAluno::class);
     }
@@ -85,6 +94,14 @@ class User extends Authenticatable
     public function notificacoesNaoLidas()
     {
         return $this->hasMany(Notificacao::class)->naoLidas();
+    }
+
+    public function grupos() {
+        return $this->belongsToMany(Grupo::class, 'grupo_user');
+    }
+
+    public function departamentos() {
+        return $this->belongsToMany(Departamento::class, 'departamento_user');
     }
 
     protected $hidden = [

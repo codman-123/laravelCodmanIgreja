@@ -17,15 +17,24 @@ class Sede extends Model
         "status",
         "provincia_id",
         "tipo_de_sede",
-
     ];
+
+    public function departamentos(){      
+        return $this->hasMany(Departamento::class);
+    }
+    
+    public function grupos(){      
+        return $this->hasMany(Grupo::class);
+    }
 
     public function provincia(){
         return $this->belongsTo(Provincia::class, 'provincia_id');
     }
+
     public function modulos(){
         return $this->hasMany(Modulo::class);
     }
+
     public function cursos(){
         return $this->hasMany(Curso::class);
     }
@@ -37,6 +46,7 @@ class Sede extends Model
     public function turmas(){
         return $this->hasMany(Turma::class);
     }
+    
     public function actividades(){
         return $this->hasMany(Actividade::class);
     }

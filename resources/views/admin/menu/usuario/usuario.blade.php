@@ -3,6 +3,8 @@
 @section('title', 'Dashboard - Usuário')
 
 @section('content')
+
+<link style="display: none" rel="stylesheet" href="{{ asset('js/dataTables/datatables.min.css')}}">
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
     @include('components.usuario.usuario.excluir.excluir')
     @include('components.usuario.usuario.modal_usuario')
@@ -22,29 +24,15 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center">
-            <!-- Formulário de pesquisa -->
-            <form action="{{ route('admin.menu.usuario.index') }}" method="GET" class="d-flex align-items-center">
-                <input type="text" name="search" class="form-control me-2" placeholder="Pesquisar..." id="searchInput" value="{{ request('search') }}">
-                <select name="search_type" class="form-select form-select-sm me-2" id="searchType">
-                    <option value="id" {{ request('search_type') == 'id' ? 'selected' : '' }}>ID</option>
-                    <option value="name" {{ request('search_type') == 'name' ? 'selected' : '' }}>Nome</option>
-                    <option value="email" {{ request('search_type') == 'email' ? 'selected' : '' }}>Email</option>
-                </select>
-                <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="submit" id="searchButton">
-                    <i class="fas fa-search me-1"></i> Pesquisar
-                </button>
-            </form>
-        </div>
 
         <!-- Botão para criar novo usuário -->
-        <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalUsuario">
+        <button class="btn btn-success " data-bs-toggle="modal" data-bs-target="#modalUsuario">
             <i class="fas fa-plus me-1"></i> Novo Usuário
         </button>
     </div>
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table table-hover">
+            <table class="table table-hover" id="myUserTable">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
@@ -108,6 +96,16 @@
         </div>
     </div>
 </div>
+
+<script src="{{ asset("js/cruds_sac.js")}}"></script>
+<script src="{{ asset('js/datatables.min.js')}}"></script>
+<script src="{{ asset('js/sweetalert2.js')}}"></script>
+<script>
+    $(document).ready(function(){
+        $('#myUserTable').DataTable({
+        });
+    });
+</script>
 @endsection
 
 @push('styles')

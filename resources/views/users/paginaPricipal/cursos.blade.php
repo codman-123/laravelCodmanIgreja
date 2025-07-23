@@ -1,6 +1,5 @@
 @extends('users.layout')
 @section('title', 'Cursos Disponíveis')
-
 @section('conteudo')
 <section class="hero-section">
     <div class="hero-bg"></div>

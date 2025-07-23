@@ -120,7 +120,7 @@
     </div>
 </div>
 <script src="{{ asset("js/cruds_sac.js")}}"></script>
-<script src="{{ asset('js/datatables.js')}}"></script>
+<script src="{{ asset('js/datatables.min.js')}}"></script>
 <script src="{{ asset('js/sweetalert2.js')}}"></script>
 <script>
     $(document).ready(function(){

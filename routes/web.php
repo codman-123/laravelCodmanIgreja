@@ -6,9 +6,24 @@ Route::get('/', function () {
     return view('users.paginaPricipal.inicio');
 })->name('home');
 
+//Routas para o usuario
+        Route::prefix('inicio')->group(function () {
+            Route::prefix('home')->name('homeUser.')->group(function () {
+                Route::get('/', [App\Http\Controllers\UserHome\UserHomeController::class, 'inicio'])->name('inicio');
+                Route::get('/perfil', [App\Http\Controllers\UserHome\UserHomeController::class, 'perfil'])->name('perfil');
+                Route::get('/actividades', [App\Http\Controllers\UserHome\UserHomeController::class, 'actividades'])->name('actividades');
+                Route::get('/cursos', [App\Http\Controllers\UserHome\UserHomeController::class, 'cursos'])->name('cursos');
+                Route::get('/detalhes/activides', [App\Http\Controllers\UserHome\UserHomeController::class, 'detalhesactivides'])->name('detalhesactivides');
+                Route::get('/detalhes/cursos', [App\Http\Controllers\UserHome\UserHomeController::class, 'detalhesCursos'])->name('detalhesCursos');
+                Route::get('/sobre-acerca', [App\Http\Controllers\UserHome\UserHomeController::class, 'sobreAcerca'])->name('sobreAcerca');
+            });
+        });
+    
+
+
 Route::prefix('auth')->name('auth.')->group(function () {
     Route::post('/auth', [App\Http\Controllers\Auth\AuthController::class, 'auth'])->name('auth');
-
+    
     Route::get('/login', [App\Http\Controllers\Auth\AuthController::class, 'login'])->name('login');
     Route::get('/logout', [App\Http\Controllers\Auth\AuthController::class, 'logout'])->name('logout');
     
@@ -221,6 +236,28 @@ Route::middleware(['auth'])->group(function () {
                 Route::put('/{modulo}', [App\Http\Controllers\Auth\ModuloController::class, 'update'])->name('update');
                 Route::delete('/{modulo}', [App\Http\Controllers\Auth\ModuloController::class, 'destroy'])->name('destroy');
             });
+
+            // grupos
+            Route::prefix('academico/grupos')->name('admin.menu.grupo.')->group(function () {
+                Route::get('/', [App\Http\Controllers\Admin\GrupoController::class, 'index'])->name('index');
+                Route::post('/', [App\Http\Controllers\Admin\GrupoController::class, 'store'])->name('store');
+                Route::get('/{grupo}', [App\Http\Controllers\Admin\GrupoController::class, 'show'])->name('show');
+                Route::post('/novo-membro', [App\Http\Controllers\Admin\GrupoController::class, 'adicionar_membro'])->name('adicionar_membro');
+                Route::delete('/{grupo}/remover-membro', [App\Http\Controllers\Admin\GrupoController::class, 'remover_membro'])->name('remover_membro');
+                Route::put('/{grupo}', [App\Http\Controllers\Admin\GrupoController::class, 'update'])->name('update');
+                Route::delete('/{grupo}', [App\Http\Controllers\Admin\GrupoController::class, 'destroy'])->name('destroy');
+            });
+
+            // departamentos
+            Route::prefix('academico/departamentos')->name('admin.menu.departamento.')->group(function () {
+                Route::get('/', [App\Http\Controllers\Admin\DepartamentoController::class, 'index'])->name('index');
+                Route::post('/', [App\Http\Controllers\Admin\DepartamentoController::class, 'store'])->name('store');
+                Route::get('/{departamento}', [App\Http\Controllers\Admin\DepartamentoController::class, 'show'])->name('show');
+                Route::post('/novo-membro', [App\Http\Controllers\Admin\DepartamentoController::class, 'adicionar_membro'])->name('adicionar_membro');
+                Route::delete('/{departamento}/remover-membro', [App\Http\Controllers\Admin\DepartamentoController::class, 'remover_membro'])->name('remover_membro');
+                Route::put('/{departamento}', [App\Http\Controllers\Admin\DepartamentoController::class, 'update'])->name('update');
+                Route::delete('/{departamento}', [App\Http\Controllers\Admin\DepartamentoController::class, 'destroy'])->name('destroy');
+            });
             
         });
     });
@@ -261,27 +298,26 @@ Route::middleware(['auth'])->group(function () {
 
     //Routas para o usuario
     Route::prefix('usuario')->group(function () {
-        Route::prefix('menu')->group(function () {
-            Route::prefix('homeUser')->name('homeUser.')->group(function () {
+        Route::prefix('inicio')->group(function () {
+            Route::prefix('home')->name('homeUser.')->group(function () {
                 Route::get('/', [App\Http\Controllers\UserHome\UserHomeController::class, 'inicio'])->name('inicio');
                 Route::get('/perfil', [App\Http\Controllers\UserHome\UserHomeController::class, 'perfil'])->name('perfil');
                 Route::get('/actividades', [App\Http\Controllers\UserHome\UserHomeController::class, 'actividades'])->name('actividades');
                 Route::get('/cursos', [App\Http\Controllers\UserHome\UserHomeController::class, 'cursos'])->name('cursos');
-                Route::get('/detalhesactivides', [App\Http\Controllers\UserHome\UserHomeController::class, 'detalhesactivides'])->name('detalhesactivides');
-                Route::get('/detalhesCursos', [App\Http\Controllers\UserHome\UserHomeController::class, 'detalhesCursos'])->name('detalhesCursos');
-                Route::get('/sobreAcerca', [App\Http\Controllers\UserHome\UserHomeController::class, 'sobreAcerca'])->name('sobreAcerca');
-                Route::get('/sobreAcerca', [App\Http\Controllers\UserHome\UserHomeController::class, 'sobreAcerca'])->name('sobreAcerca');
+                Route::get('/detalhes/activides', [App\Http\Controllers\UserHome\UserHomeController::class, 'detalhesactivides'])->name('detalhesactivides');
+                Route::get('/detalhes/cursos', [App\Http\Controllers\UserHome\UserHomeController::class, 'detalhesCursos'])->name('detalhesCursos');
+                Route::get('/sobre-acerca', [App\Http\Controllers\UserHome\UserHomeController::class, 'sobreAcerca'])->name('sobreAcerca');
             });
 
-            Route::prefix('painelUser')->name('painelUser.')->group(function () {
-                Route::get('', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserInicio'])->name('DashUserInicio');
-                Route::get('/DashUserActividades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserActividades'])->name('DashUserActividades');
-                Route::get('/DashUserCursos', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserCursos'])->name('DashUserCursos');
-                Route::get('/DashUserDetalhesCurso/{curso}', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserDetalhesCurso'])->name('DashUserDetalhesCurso');
-                Route::get('/DashUserdetalhes', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserdetalhes'])->name('DashUserdetalhes');
-                Route::get('/detalhesActidades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'detalhesActidades'])->name('detalhesActidades');
-                Route::get('/etitarPerfil', [App\Http\Controllers\UserHome\DashboardUserController::class, 'etitarPerfil'])->name('etitarPerfil');
-                Route::get('/DashUserCertificados', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserCertificados'])->name('DashUserCertificados');
+            Route::prefix('painel/usuario')->name('painelUser.')->group(function () {
+                Route::get('/', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserInicio'])->name('DashUserInicio');
+                Route::get('/Dasboard/actividades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserActividades'])->name('DashUserActividades');
+                Route::get('/Dashboard/cursos', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserCursos'])->name('DashUserCursos');
+                Route::get('/Dashboard/detalhes/curso/{curso}', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserDetalhesCurso'])->name('DashUserDetalhesCurso');
+                Route::get('/Dashboard/detalhes', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserdetalhes'])->name('DashUserdetalhes');
+                Route::get('/detalhes/actidades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'detalhesActidades'])->name('detalhesActidades');
+                Route::get('/ediitar/perfil', [App\Http\Controllers\UserHome\DashboardUserController::class, 'etitarPerfil'])->name('etitarPerfil');
+                Route::get('/Dashboard/Certificados', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserCertificados'])->name('DashUserCertificados');
             });
         });
     });

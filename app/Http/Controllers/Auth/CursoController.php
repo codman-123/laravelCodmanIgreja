@@ -23,6 +23,8 @@ class CursoController extends Controller
         $sedes = Sede::all();
         if($auth_user->nivel_acesso_id == 1){
             $cursos = Curso::all();
+            
+        return view('admin.menu.academico.curso',compact('cursos','sedes'));
         }
         $cursos = Curso::whereSedeId($auth_user->sede_id)->get();
         return view('admin.menu.academico.curso',compact('cursos','sedes'));

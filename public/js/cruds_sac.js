@@ -222,7 +222,58 @@ function editarDocumento(documento,aluno,url){
 function deletarDocumento(documento,aluno,url){
     const paragraphExclusao = document.querySelector("#p_exclusao");
     paragraphExclusao.innerText += `o ${documento} do aluno ${aluno}`;
-    const form = documento.querySelector("#formExclusao");
+    const form = document.querySelector("#formExclusao");
     form.action=url;
-    alert(form);
+
+}
+
+
+
+
+// grupos
+
+function editarGrupo(nome,status,user_id,sede_id,url){
+const form = document.querySelector("#formCriacao");
+    form.querySelector("#nome").value = nome;
+    form.querySelectorAll(".usersOptions").forEach( (e) => {
+        if(e.value == user_id){
+            e.selected = true;
+
+        }
+    });
+     form.querySelectorAll(".sedesOptions").forEach( (e) => {
+        if(e.value == sede_id){
+            e.selected = true;
+
+        }
+    });
+    form.querySelectorAll(".statusOptions").forEach( (e) => {
+        if(e.value == status){
+            e.selected = true;
+        }
+    });
+
+    form.action = url;
+    const method = document.createElement("input");
+    method.setAttribute("name","_method");
+    method.setAttribute("value","PUT");
+    method.setAttribute("type","hidden");
+    form.appendChild(method);   
+}
+
+function deletarGrupo(grupo,url,type){
+    const paragraphExclusao = document.querySelector("#p_exclusao");
+    paragraphExclusao.innerText += ` o ${type} ${grupo} ?`;
+    const form = document.querySelector("#formExclusao");
+    form.action=url;
+}
+
+
+
+function deletarMembro(membro,url,user){
+    const paragraphExclusao = document.querySelector("#p_exclusao");
+    paragraphExclusao.innerText += ` o membro ${membro} ?`;
+    const form = document.querySelector("#formExclusao");
+    form.querySelector("#user_id").value =  user;
+    form.action=url;
 }

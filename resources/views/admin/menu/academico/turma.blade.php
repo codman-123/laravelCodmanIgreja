@@ -3,6 +3,8 @@
 @section('title', 'Dashboard - Turmas')
 
 @section('content')
+<link style="display: none" rel="stylesheet" href="{{ asset('js/dataTables/datatables.min.css')}}">
+
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
     @include('components.academico.turma.excluir.excluir')
     @include('components.academico.turma.modal_turma')
@@ -22,25 +24,14 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center">
-            <form action="{{ route('admin.menu.turma.index') }}" method="GET" class="d-flex align-items-center">
-                <input type="text" name="search" class="form-control me-2" placeholder="Pesquisar..." id="searchInput" value="{{ request('search') }}">
-                <select name="search_type" class="form-select form-select-sm me-2" id="searchType">
-                    <option value="id" {{ request('search_type') == 'id' ? 'selected' : '' }}>ID</option>
-                    <option value="nome" {{ request('search_type') == 'nome' ? 'selected' : '' }}>Nome</option>
-                </select>
-                <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="submit" id="searchButton">
-                    <i class="fas fa-search me-1"></i> Pesquisar
-                </button>
-            </form>
-        </div>
-        <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalTurma">
+      
+        <button class="btn btn-success btn" data-bs-toggle="modal" data-bs-target="#modalTurma">
             <i class="fas fa-plus me-1"></i> Nova Turma
         </button>
     </div>
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table table-hover">
+            <table class="table table-hover" id="myTurmaTable">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
@@ -224,6 +215,15 @@
         </div>
     </div>
 </div>
+<script src="{{ asset("js/cruds_sac.js")}}"></script>
+<script src="{{ asset('js/datatables.min.js')}}"></script>
+<script src="{{ asset('js/sweetalert2.js')}}"></script>
+<script>
+    $(document).ready(function(){
+        $('#myTurmaTable').DataTable({
+        });
+    });
+</script>
 @endsection
 
 @push('styles')

@@ -24,14 +24,10 @@
         <!-- Sidebar -->
         <nav id="sidebar" class="active">
             <div class="sidebar-header">
-                @php $user = auth()->user(); @endphp
-                @if ($user && $user->nivel_acesso_id == 4)
-                    <h3>Painel do Aluno</h3>
-                    <div class="logo-small">PA</div>
-                @else
+               
                     <h3>Igreja Graça</h3>
                     <div class="logo-small">IG</div>
-                @endif
+               
             </div>
 
             <ul class="list-unstyled components">
@@ -101,9 +97,7 @@
                                 <li>
                                     <a href="{{ route('admin.menu.curso.index') }}"><i class="fas fa-book"></i> Cursos</a>
                                 </li>
-                                <li>
-                                    <a href="#"><i class="fas fa-chalkboard-teacher"></i> Disciplinas</a>
-                                </li>
+                              
                                 <li>
                                     <a href="{{ route('admin.menu.turma.index') }}"><i class="fas fa-users"></i> Turmas</a>
                                 </li>
@@ -114,6 +108,14 @@
                                  <li>
                                     <a href="{{ route('admin.menu.modulo.index') }}"><i
                                             class="fas fa-user-graduate"></i> Módulos</a>
+                                </li>
+                                 <li>
+                                    <a href="{{ route('admin.menu.departamento.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Departamentos</a>
+                                </li>
+                                 <li>
+                                    <a href="{{ route('admin.menu.grupo.index') }}"><i
+                                            class="fas fa-user-graduate"></i>Grupos</a>
                                 </li>
                                 <li>
                                     <a href="{{ route('admin.menu.alunos.documentos.index') }}"><i
@@ -152,19 +154,6 @@
                             <i class="fas fa-child"></i> <span>Alunos</span>
                         </a>
                     </li>
-                    @if ($user && $user->nivel_acesso_id == 1)
-                        <li>
-                            <a href="{{ route('admin.menu.provincia.index') }}"><i class="fas fa-map"></i>
-                                Províncias</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('admin.menu.municipio.index') }}"><i class="fas fa-city"></i>
-                                Municípios</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('admin.menu.sede.index') }}"><i class="fas fa-church"></i> Sedes</a>
-                        </li>
-                    @endif
                     <li>
                         @cannot('professor', auth()->user())
                             <ul class="collapse list-unstyled" id="ministeriosSubmenu">
@@ -332,10 +321,7 @@
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="{{ asset('js/sweetalert2.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
