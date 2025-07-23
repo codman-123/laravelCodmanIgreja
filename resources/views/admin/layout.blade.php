@@ -15,6 +15,9 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="{{ asset('dataTable/dataTables.bootstrap5.min.css') }}">
+
 
     @stack('styles')
 </head>
@@ -323,6 +326,46 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- jQuery + DataTables JS + SweetAlert2 -->
+    <script src="{{ asset('jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('dataTable/jquery.dataTables.min.js')  }}"></script>
+    <script src="{{ asset('dataTable/dataTables.bootstrap5.min.js') }}"></script>
+    <script src="{{ asset('swalert/sweetalert2@11.js') }}"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('#myTable').DataTable();
+        });
+        $('table').attr('id', 'myTable');
+    </script>
+
+    @if (session('error'))
+        <script>
+            Swal.fire({
+                title: 'Erro',
+                text: '{{ session("error") }}',
+                icon: 'error',
+                width: 400,
+                heightAuto: false,
+                showConfirmButton: false,
+                timer: 5000,
+            });
+        </script>
+    @endif
+
+    @if (session('success_alert'))
+        <script>
+            Swal.fire({
+                title: 'Sucesso',
+                text: '{{ session("success") }}',
+                icon: 'success',
+                width: 400,
+                heightAuto: false,
+                showConfirmButton: false,
+                timer: 5000,
+            });
+        </script>
+    @endif
 
     <script>
         $(document).ready(function() {
