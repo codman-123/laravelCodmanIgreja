@@ -15,7 +15,7 @@ class DepartamentoController extends Controller
 {
     public function index (){
         $departamentos = Departamento::all();
-        $users = User::all();
+        $users = User::doesntHave('departamentos')->get();
         $sedes = Sede::all();
         return view('admin.menu.departamento.departamento',compact('users',"departamentos","sedes"));
     }
@@ -44,7 +44,7 @@ class DepartamentoController extends Controller
     }
     // info de um dep
     public function show($id){
-        $users = User::all();
+        $users = User::doesntHave('departamentos')->get();
         $departamento = Departamento::with(["membros"])->find($id);
         return view('admin.menu.departamento.membros',compact('users',"departamento"));
     }

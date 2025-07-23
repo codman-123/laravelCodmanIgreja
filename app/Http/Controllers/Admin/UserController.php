@@ -103,7 +103,7 @@ class UserController extends Controller
 
             $validationRules = [
                 'name' => 'required|string|max:25',
-                'foto_perfil'=>'request|string|max:2048',
+                'foto_perfil'=>'image|mimes:jpeg,png,jpg|max:4096|nullable',
                 'sobrenome' => 'required|string|max:25',
                 'email' => 'required|string|email|max:255|unique:users,email',
                 'municipio_id' => 'nullable|integer|exists:municipios,id',
@@ -165,7 +165,7 @@ class UserController extends Controller
 
             $userData = [
                 'name' => $validated['name'],
-                'foto_perfil' => $validated['foto_perfil'],
+                'foto_perfil' => $validated['foto_perfil'] ?? null,
                 'sobrenome' => $validated['sobrenome'],
                 'email' => $validated['email'],
                 'municipio_id' => $validated['municipio_id'],
@@ -227,7 +227,7 @@ class UserController extends Controller
             $validated = $request->validate([
                 'name' => 'required|string|max:25',
                 'sobrenome' => 'required|string|max:25',
-                'foto_perfil'=>'request|string|max:2048',
+                'foto_perfil'=>'nullable|max:4096|image|mimes:jpeg,png,jpg',
                 'email' => 'required|string|email|max:255|unique:users,email,'.$usuario->id,
                 'municipio_id' => 'nullable|integer|exists:municipios,id',
                 'sede_id' => 'nullable|integer|exists:sedes,id',
@@ -442,8 +442,13 @@ class UserController extends Controller
         $alunos = $query->paginate(10);
         Log::info('Alunos recuperados:', ['count' => $alunos->count(), 'user_ids' => $alunos->pluck('id')->toArray()]);
 
+        $usuarios = User::has('matriculas')->whereNivelAcessoId(4)->get();
+        $type = "Aluno";
+        $niveisAcesso = NivelAcesso::all();
         $sedes = Sede::all();
-        return view('admin.menu.usuario.aluno', compact('alunos', 'sedes'));
+        $niveisAcademicos = NivelAcademico::all();
+        $municipios = Municipio::with('provincia')->get();
+        return view('admin.menu.usuario.usuario',compact("type",'usuarios', 'niveisAcesso', 'municipios', 'sedes','niveisAcademicos'));
     }
 
     /**
@@ -504,5 +509,25 @@ class UserController extends Controller
         $turmas = Turma::whereIn('id', $turmasProfessor)->get();
 
         return view('admin.menu.usuario.meus_alunos', compact('alunos', 'turmas', 'authUser'));
+    }
+
+    public function alunos_nao_matriculados(){
+        $usuarios = User::doesntHave('matriculas')->whereNivelAcessoId(4)->get();
+        $type = "Aluno Não Matriculados";
+        $niveisAcesso = NivelAcesso::all();
+        $sedes = Sede::all();
+        $niveisAcademicos = NivelAcademico::all();
+        $municipios = Municipio::with('provincia')->get();
+        return view('admin.menu.usuario.usuario',compact("type",'usuarios', 'niveisAcesso', 'municipios', 'sedes','niveisAcademicos'));
+    }
+
+    public function secretarios(){
+        $usuarios = User::whereNivelAcessoId('2')->get();
+       $type = "Secretário"; 
+        $niveisAcesso = NivelAcesso::all();
+        $sedes = Sede::all();
+        $niveisAcademicos = NivelAcademico::all();
+        $municipios = Municipio::with('provincia')->get();
+        return view('admin.menu.usuario.usuario',compact('type','usuarios', 'niveisAcesso', 'municipios', 'sedes','niveisAcademicos'));
     }
 }

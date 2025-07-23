@@ -277,3 +277,65 @@ function deletarMembro(membro,url,user){
     form.querySelector("#user_id").value =  user;
     form.action=url;
 }
+
+
+function UpdateUser(elemento, url){
+        const user = JSON.parse(elemento.getAttribute('data-user'));
+        const form = document.querySelector("#user_form");
+        
+        form.querySelectorAll(".statusOptions").forEach( (e) => {
+            if(e.value == user.status){
+                e.selected = true;
+            }
+        });
+        form.querySelectorAll(".sedesOptions").forEach( (e) => {
+            if(e.value == user.sede_id){
+                e.selected = true;
+            }
+        });
+        form.querySelectorAll(".niveisacessoOptions").forEach( (e) => {
+            if(e.value == user.nivel_acesso_id){
+                e.selected = true;
+            }
+        });
+        form.querySelectorAll(".municipiosOptions").forEach( (e) => {
+            if(e.value == user.municipio_id){
+                e.selected = true;
+            }
+        });
+        form.querySelectorAll(".generosOptions").forEach( (e) => {
+            if(e.value == user.genero){
+                e.selected = true;
+            }
+        });
+        form.querySelectorAll(".niveisacademicosOptions").forEach( (e) => {
+            console.log(user.nivel_academico_id)
+            if(e.value == user.nivel_academico_id){
+                
+                e.selected = true;
+
+            }
+        });
+        form.querySelector("#telefone").value = user.telefone;
+        form.querySelector("#email").value = user.email;
+        form.querySelector("#name").value = user.name;
+        form.querySelector("#sobrenome").value = user.sobrenome;
+        form.querySelector("#bi").value = user.bi;
+        form.querySelector("#data_nascimento").value = user.data_nascimento;
+        form.action = url;
+        if( user.nivel_acesso_id == 4){ 
+            document.querySelector("#nivelAcademicoBlock").style.display = "block";
+        }
+        const method = document.createElement("input");
+        method.setAttribute("name","_method");
+        method.setAttribute("value","PUT");
+        method.setAttribute("type","hidden");
+        form.appendChild(method);   
+    }
+    
+function deletarUsuario(nome,url){
+    const paragraphExclusao = document.querySelector("#p_exclusao");
+    paragraphExclusao.innerText += ` o usuário ${nome} ?`;
+    const form = document.querySelector("#formExclusao");
+    form.action=url;
+}

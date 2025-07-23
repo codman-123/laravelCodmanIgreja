@@ -4,6 +4,7 @@
 
 @section('content')
 
+
 <link style="display: none" rel="stylesheet" href="{{ asset('js/dataTables/datatables.min.css')}}">
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
     @include('components.usuario.usuario.excluir.excluir')
@@ -12,10 +13,10 @@
 
 <div class="row mb-4">
     <div class="col-12">
-        <h2 class="text-success fw-bold">Usuários</h2>
+        <h2 class="text-success fw-bold">{{ $type ?? Usuários}}</h2>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('admin.menu.usuario.index') }}">Usuários</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('admin.menu.usuario.index') }}">{{ $type ?? Usuários}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Listagem</li>
             </ol>
         </nav>
@@ -29,6 +30,13 @@
         <button class="btn btn-success " data-bs-toggle="modal" data-bs-target="#modalUsuario">
             <i class="fas fa-plus me-1"></i> Novo Usuário
         </button>
+
+        @if (request()->fullUrl() == route('admin.menu.usuario.alunos-nao-matriculados'))
+               <!-- Botão para matrícula em lote no caso de rota de aluno não matriculados -->
+            <a href="{{ route('admin.menu.matricula.lote') }}" class="btn btn-primary btn">
+                <i class="fas fa-users me-1"></i> Matrícular
+            </a>
+        @endif
     </div>
     <div class="card-body">
         <div class="table-responsive">
@@ -74,12 +82,15 @@
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton{{ $usuario->id }}">
                                         <li>
-                                            <a class="dropdown-item" href="{{ route('admin.menu.usuario.edit', $usuario->id) }}">
+                                           
+                                            <button type="button" data-user='@json($usuario)' class="dropdown-item" onclick="UpdateUser(this,'{{ route('admin.menu.usuario.update',[$usuario->id ])}}')" data-bs-target="#modalUsuario" data-bs-toggle="modal">
                                                 <i class="fas fa-edit me-2 text-primary"></i> Editar
-                                            </a>
+                                            </button>
                                         </li>
                                         <li>
-                                            @include('components.usuario.usuario.excluir.botao_excluir', ['usuario' => $usuario])
+                                            <button type="button"  class="dropdown-item" onclick="deletarUsuario('{{ $usuario->name.' '.$usuario->sobrenome}}','{{ route('admin.menu.usuario.destroy',[$usuario->id ])}}')" data-bs-target="#modalExclusaoUser" data-bs-toggle="modal">
+                                                <i class="fas fa-trash me-2 text-secondary"></i> Excluir
+                                            </button>
                                         </li>
                                     </ul>
                                 </div>
@@ -96,6 +107,28 @@
         </div>
     </div>
 </div>
+{{-- Script do update do User via Modal  --}}
+<script>
+    function toggleNivelAcademico() {
+        var nivelAcesso = document.getElementById('nivel_acesso_id').value;
+        var block = document.getElementById('nivelAcademicoBlock');
+        if (nivelAcesso == '4') {
+            block.style.display = '';
+            document.getElementById('nivel_academico_id').setAttribute('required', 'required');
+        } else {
+            block.style.display = 'none';
+            document.getElementById('nivel_academico_id').removeAttribute('required');
+            document.getElementById('nivel_academico_id').value = '';
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('nivel_acesso_id').addEventListener('change', toggleNivelAcademico);
+        toggleNivelAcademico(); // Executa ao carregar para manter o estado correto
+    
+    });
+
+    
+</script>
 
 <script src="{{ asset("js/cruds_sac.js")}}"></script>
 <script src="{{ asset('js/datatables.min.js')}}"></script>

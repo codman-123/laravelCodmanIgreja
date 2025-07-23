@@ -23,23 +23,7 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center">
-            <!-- Campo de pesquisa -->
-            <input type="text" class="form-control me-2" placeholder="Pesquisar..." id="searchInput">
-
-            <!-- Seletor de tipo de pesquisa -->
-            <select class="form-select form-select-sm me-2" id="searchType">
-                <option value="id">ID</option>
-                <option value="name">Nome</option>
-            </select>
-
-            <!-- Botão para pesquisa -->
-            <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="button" id="searchButton">
-                <i class="fas fa-search me-1"></i> Pesquisar
-            </button>
-
-        </div>
-
+        
     </div>
 
         <div class="card-body">

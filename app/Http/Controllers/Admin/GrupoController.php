@@ -15,7 +15,7 @@ class GrupoController extends Controller
 {
     public function index (){
         $grupos = Grupo::all();
-        $users = User::all();
+        $users = User::doesntHave('grupos')->get();
         $sedes = Sede::all();
         return view('admin.menu.grupo.grupo',compact('users',"grupos","sedes"));
     }
@@ -45,7 +45,7 @@ class GrupoController extends Controller
 
     // info de um grupo
     public function show($id){
-        $users = User::all();
+        $users = User::doesntHave('grupos')->get();
         $grupo= Grupo::with(["membros"])->find($id);
         return view('admin.menu.grupo.membros',compact('users',"grupo"));
     }

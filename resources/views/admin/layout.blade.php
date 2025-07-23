@@ -157,6 +157,16 @@
                             <i class="fas fa-child"></i> <span>Alunos</span>
                         </a>
                     </li>
+                     <li>
+                        <a href="{{ route('admin.menu.usuario.alunos-nao-matriculados') }}">
+                            <i class="fas fa-chalkboard-teacher"></i><span>Alunos Não Matriculados</span>
+                        </a>
+                    </li>
+                     <li>
+                        <a href="{{ route('admin.menu.usuario.secretarios') }}">
+                            <i class="fas fa-chalkboard-teacher"></i> <span>Secretários</span>
+                        </a>
+                    </li>
                     <li>
                         @cannot('professor', auth()->user())
                             <ul class="collapse list-unstyled" id="ministeriosSubmenu">

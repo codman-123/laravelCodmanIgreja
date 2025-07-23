@@ -121,6 +121,8 @@ Route::middleware(['auth'])->group(function () {
                 Route::get('/create', [App\Http\Controllers\Admin\UserController::class, 'create'])->name('create');
                 Route::post('/', [App\Http\Controllers\Admin\UserController::class, 'store'])->name('store');
                 Route::get('/professores', [App\Http\Controllers\Admin\UserController::class, 'professores'])->name('professores');
+                Route::get('/secretarios', [App\Http\Controllers\Admin\UserController::class, 'secretarios'])->name('secretarios');
+                Route::get('/alunos-nao-matriculados', [App\Http\Controllers\Admin\UserController::class, 'alunos_nao_matriculados'])->name('alunos-nao-matriculados');
                 Route::get('/alunos', [App\Http\Controllers\Admin\UserController::class, 'alunos'])->name('alunos');
                 Route::get('/meus-alunos', [App\Http\Controllers\Admin\UserController::class, 'meusAlunos'])->name('meus-alunos');
                 Route::get('/{usuario}', [App\Http\Controllers\Admin\UserController::class, 'show'])->name('show');

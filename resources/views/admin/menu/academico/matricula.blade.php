@@ -18,20 +18,6 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center">
-            <!-- Formulário de pesquisa -->
-            <form action="{{ route('admin.menu.matricula.index') }}" method="GET" class="d-flex align-items-center">
-                <input type="text" name="search" class="form-control me-2" placeholder="Pesquisar..." id="searchInput" value="{{ request('search') }}">
-                <select name="search_type" class="form-select form-select-sm me-2" id="searchType">
-                    <option value="id" {{ request('search_type') == 'id' ? 'selected' : '' }}>ID</option>
-                    <option value="aluno" {{ request('search_type') == 'aluno' ? 'selected' : '' }}>Aluno</option>
-                    <option value="turma" {{ request('search_type') == 'turma' ? 'selected' : '' }}>Turma</option>
-                </select>
-                <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="submit" id="searchButton">
-                    <i class="fas fa-search me-1"></i> Pesquisar
-                </button>
-            </form>
-        </div>
 
         <!-- Botão para matrícula em lote -->
         <a href="{{ route('admin.menu.matricula.lote') }}" class="btn btn-primary btn-sm">

@@ -22,20 +22,6 @@
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center">
-                <!-- Campo de pesquisa -->
-                <input type="text" class="form-control me-2" placeholder="Pesquisar..." id="searchInput">
-
-                <!-- Seletor de tipo de pesquisa -->
-                <select class="form-select form-select-sm me-2" id="searchType">
-                    <option value="id">ID</option>
-                    <option value="nome">Nome</option>
-                </select>
-                <!-- Botão para pesquisa -->
-                <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="button" id="searchButton">
-                    <i class="fas fa-search me-1"></i> Pesquisar
-                </button>
-            </div>
             <!-- Botão para adicionar submódulo -->
             <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addSubmoduloModal">
                 <i class="fas fa-plus-circle me-1"></i> Novo Registro

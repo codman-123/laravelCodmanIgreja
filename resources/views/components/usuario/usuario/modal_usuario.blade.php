@@ -8,7 +8,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <!-- Form -->
-            <form action="{{ route('admin.menu.usuario.store') }}" method="POST">
+            <form id="user_form" action="{{ route('admin.menu.usuario.store') }}" method="POST">
                 @csrf
                 <div class="modal-body">
                     <!-- First Block: Nome, Sobrenome, Email -->
@@ -74,7 +74,7 @@
                             <select id="nivel_academico_id" name="nivel_academico_id" class="form-control">
                                 <option value="">Selecione...</option>
                                 @foreach ($niveisAcademicos as $academicos)
-                                    <option value="{{ $academicos->id }}"
+                                    <option class="niveisacademicosOptions" value="{{ $academicos->id }}"
                                         {{ old('nivel_academico_id') == $academicos->id ? 'selected' : '' }}>
                                         {{ $academicos->nome }}
                                     </option>
@@ -88,9 +88,9 @@
                             <label for="genero" class="form-label">Gênero</label>
                             <select id="genero" name="genero" class="form-control" required>
                                 <option value="">Selecione...</option>
-                                <option value="Masculino" {{ old('genero') == 'Masculino' ? 'selected' : '' }}>
+                                <option class="generosOptions"  value="Masculino" {{ old('genero') == 'Masculino' ? 'selected' : '' }}>
                                     Masculino</option>
-                                <option value="Feminino" {{ old('genero') == 'Feminino' ? 'selected' : '' }}>Feminino
+                                <option class="generosOptions" value="Feminino" {{ old('genero') == 'Feminino' ? 'selected' : '' }}>Feminino
                                 </option>
                             </select>
                             @error('genero')
@@ -102,7 +102,7 @@
                             <select id="municipio_id" name="municipio_id" class="form-control" required>
                                 <option value="">Selecione...</option>
                                 @foreach ($municipios as $municipio)
-                                    <option value="{{ $municipio->id }}"
+                                    <option class="municipiosOptions" value="{{ $municipio->id }}"
                                         {{ old('municipio_id') == $municipio->id ? 'selected' : '' }}>
                                         {{ $municipio->nome }}
                                     </option>
@@ -122,7 +122,7 @@
                                 <option value="" {{ old('nivel_acesso_id') ? '' : 'selected' }}>Selecione...
                                 </option>
                                 @foreach ($niveisAcesso as $nivel)
-                                    <option value="{{ $nivel->id }}"
+                                    <option class="niveisacessoOptions" value="{{ $nivel->id }}"
                                         {{ old('nivel_acesso_id') == $nivel->id ? 'selected' : '' }}>
                                         {{ $nivel->nome }}
                                     </option>
@@ -135,8 +135,8 @@
                         <div class="col-md-4 mb-3">
                             <label for="status" class="form-label">Status</label>
                             <select class="form-select" id="status" name="status" required>
-                                <option value="ativo" {{ old('status') == 'ativo' ? 'selected' : '' }}>Ativo</option>
-                                <option value="inativo" {{ old('status') == 'inativo' ? 'selected' : '' }}>Inativo
+                                <option class="statusOptions" value="ativo" {{ old('status') == 'ativo' ? 'selected' : '' }}>Ativo</option>
+                                <option class="statusOptions" value="inativo" {{ old('status') == 'inativo' ? 'selected' : '' }}>Inativo
                                 </option>
                             </select>
                             @error('status')
@@ -150,7 +150,7 @@
                                     <option value="" {{ old('sede_id') ? '' : 'selected' }}>Selecione...
                                     </option>
                                     @foreach ($sedes as $sede)
-                                        <option value="{{ $sede->id }}"
+                                        <option class="sedesOptions" value="{{ $sede->id }}"
                                             {{ old('sede_id') == $sede->id ? 'selected' : '' }}>
                                             {{ $sede->nome }}
                                         </option>
@@ -191,37 +191,9 @@
                 <!-- Modal Footer -->
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-                    <button type="submit" class="btn btn-success">Criar Usuário</button>
+                    <button type="submit" class="btn btn-success">Salvar Dados</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
-
-@push('scripts')
-<script>
-    function toggleNivelAcademico() {
-        var nivelAcesso = document.getElementById('nivel_acesso_id').value;
-        var block = document.getElementById('nivelAcademicoBlock');
-        var generoBlock = document.getElementById('generoBlock');
-        var municipioBlock = document.getElementById('municipioBlock');
-        if (nivelAcesso == '4') {
-            block.style.display = '';
-            document.getElementById('nivel_academico_id').setAttribute('required', 'required');
-            block.className = 'col-md-4 mb-3';
-            generoBlock.className = 'col-md-4 mb-3';
-            municipioBlock.className = 'col-md-4 mb-3';
-        } else {
-            block.style.display = 'none';
-            document.getElementById('nivel_academico_id').removeAttribute('required');
-            document.getElementById('nivel_academico_id').value = '';
-            generoBlock.className = 'col-md-6 mb-3';
-            municipioBlock.className = 'col-md-6 mb-3';
-        }
-    }
-    document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('nivel_acesso_id').addEventListener('change', toggleNivelAcademico);
-        toggleNivelAcademico();
-    });
-</script>
-@endpush
