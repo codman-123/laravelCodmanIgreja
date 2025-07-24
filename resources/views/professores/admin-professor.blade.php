@@ -229,22 +229,32 @@
 
             <ul class="list-unstyled components">
                 <li class="{{ request()->is('professor/dashboard') ? 'active' : '' }}">
-                    <a href="#"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                    <a href="{{ route('admin.menu.professor')}}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
                 </li>
                 <li>
-                    <a href="#"><i class="fas fa-users"></i> <span>Minhas Turmas</span></a>
+                    <a href="{{ route('admin.menu.turma.index')}}"><i class="fas fa-users"></i> <span>Minhas Turmas</span></a>
                 </li>
-                <li>
-                    <a href="#"><i class="fas fa-clipboard-check"></i> <span>Avaliações</span></a>
-                </li>
-                <li>
+               <li>
                     <a href="{{ route('admin.menu.actividade.index')}}"><i class="fas fa-clipboard"></i> <span>Atividades</span></a>
                 </li>
+              
                 <li>
-                    <a href="#"><i class="fas fa-clipboard-list"></i> <span>Frequência</span></a>
+                    <a href="{{ route('admin.menu.avaliacao.index') }}">
+                        <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
+                    </a>
                 </li>
+                {{-- Apenas Professores que possuam turmas podem marcar presencas--}}
+                @if (auth()->user()->turmas()->count() > 0)
+                    <li>
+                        <a href="{{ route('admin.menu.frequencia.index') }}">
+                            <i class="fas fa-clipboard"></i> <span>Frequência</span>
+                        </a>
+                    </li>
+                @endif
                 <li>
-                    <a href="#"><i class="fas fa-file-alt"></i> <span>Relatórios</span></a>
+                    <a href="{{ route('admin.menu.usuario.meus-alunos') }}">
+                        <i class="fas fa-users"></i> <span>Meus Alunos</span>
+                    </a>
                 </li>
             </ul>
         </nav>

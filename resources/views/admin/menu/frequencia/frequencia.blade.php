@@ -1,5 +1,12 @@
-@extends('admin.layout')
-
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }else if(auth()->user()->nivel_acesso_id === 3){
+        $extends = 'professores.admin-professor';
+    }
+@endphp
+@extends($extends)
 @section('title', 'Dashboard - Presenças')
 
 @section('content')
@@ -10,7 +17,10 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('admin.menu.frequencia.index') }}">Presenças</a></li>
-                <li class="breadcrumb-item"><a href="{{ route('admin.menu.frequencia_actividade.index') }}">Atividades</a></li>
+                
+                @cannot('professor')
+                    <li class="breadcrumb-item"><a href="{{ route('admin.menu.frequencia_actividade.index') }}">Atividades</a></li>
+                @endcannot
             </ol>
         </nav>
     </div>
@@ -18,7 +28,7 @@
 
 
 @php $user = auth()->user(); @endphp
-@if($user->nivel_acesso_id == 1 || $user->nivel_acesso_id == 2)
+    @if($user->nivel_acesso_id == 1 || $user->nivel_acesso_id == 2)
 @endif
 
 <!-- Formulário de Marcação de Presença em Massa -->

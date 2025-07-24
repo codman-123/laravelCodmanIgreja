@@ -7,6 +7,7 @@ use App\Models\Avaliacao;
 use App\Models\Nota;
 use App\Models\Sede;
 use App\Models\TipoAvaliacao;
+use App\Models\Turma;
 use App\Models\User; // Importando o modelo de usuário
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -43,7 +44,14 @@ class AvaliacaoController extends Controller
         })->filter()->unique()->values();
         // Buscar os cursos completos
         $cursos = \App\Models\Curso::whereIn('id', $cursos)->get();
-        
+        if(Auth::user()->nivel_acesso_id === 3){
+            $avaliacoes = Avaliacao::whereProfessorId(Auth::user()->id)->get();
+            $turmas = Turma::whereUserId(Auth::user()->id)->get();
+        }
+        if(Auth::user()->nivel_acesso_id === 2){
+            $avaliacoes = Avaliacao::whereSedeId(Auth::user()->sede_id)->get();
+            $turmas = Turma::whereSedeId(Auth::user()->sede_id)->get();
+        }
         return view('admin.menu.avaliacoes.index', compact('avaliacoes', 'tiposAvaliacao', 'turmas', 'cursos'));
     }
 

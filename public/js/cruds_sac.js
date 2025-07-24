@@ -339,3 +339,48 @@ function deletarUsuario(nome,url){
     const form = document.querySelector("#formExclusao");
     form.action=url;
 }
+
+
+function updateTurma(elemento,url){
+    const form = document.querySelector("#turmaForm");
+    const turma = JSON.parse(elemento.getAttribute('data-turma'));
+ 
+    form.querySelectorAll('.sedesOptions').forEach((e) =>{
+        if(e.value == turma.sede_id){
+            e.selected = true;
+        }
+    });
+    form.querySelectorAll('.submodulosOptions').forEach((e) =>{
+        if(e.value == turma.submodulo_id){
+            e.selected = true;
+        }
+    });
+    form.querySelectorAll('.statusOptions').forEach((e) =>{
+        if(e.value == turma.status){
+            e.selected = true;
+        }
+    });
+    form.querySelectorAll('.usersOptions').forEach((e) =>{
+        if(e.value == turma.user_id){
+            e.selected = true;
+        }
+    });
+
+
+
+     form.querySelector("#capacidade").value = turma.capacidade;
+    form.querySelector("#nome").value = turma.nome;
+    form.querySelector("#horario_fim").value = turma.horario_fim;
+    form.querySelector("#horario_inicio").value = turma.horario_inicio;
+    form.querySelector("#data_fim").value = turma.data_fim;
+    form.querySelector("#data_inicio").value = turma.data_inicio;
+    form.querySelector("#descricao").value = turma.descricao;
+   
+
+    const input = document.createElement("input");
+    input.setAttribute("type","hidden");
+    input.setAttribute("name","_method");
+    input.setAttribute("value","PUT");
+    form.appendChild(input);
+    form.action = url;
+}

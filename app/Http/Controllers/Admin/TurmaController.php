@@ -66,7 +66,9 @@ class TurmaController extends Controller
         }
 
         $professores = $professores->get();
-
+        if($authUser->nivel_acesso_id === 3){
+            $turmas = Turma::whereUserId($authUser->id)->get();
+        }
         return view('admin.menu.academico.turma', compact('turmas', 'sedes', 'submodulos', 'professores'));
     }
 

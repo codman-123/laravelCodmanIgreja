@@ -57,6 +57,8 @@ class MatriculoController extends Controller
         if ($isSecretario) {
             $turmas = Turma::where('sede_id', $authUser->sede_id)->where('status', 'ativo')->get();
             $sedes = Sede::where('id', $authUser->sede_id)->where('status', 'ativo')->get();
+            
+            $matriculas = $query->with(['user', 'turma', 'sede'])->whereSedeId($authUser->sede_id)->get();
         } else {
             $turmas = Turma::where('status', 'ativo')->get();
             $sedes = Sede::where('status', 'ativo')->get();

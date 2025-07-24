@@ -1,4 +1,13 @@
-@extends('admin.layout')
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }else if(auth()->user()->nivel_acesso_id === 3){
+        $extends = 'professores.admin-professor';
+    }
+@endphp
+
+@extends($extends)
 
 @section('title', 'Dashboard - Avaliações')
 
@@ -18,28 +27,12 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center">
-            <!-- Campo de pesquisa -->
-            <input type="text" class="form-control me-2" placeholder="Pesquisar..." id="searchInput">
-
-            <!-- Seletor de tipo de pesquisa -->
-            <select class="form-select form-select-sm me-2" id="searchType">
-                <option value="id">ID</option>
-                <option value="aluno">Aluno</option>
-                <option value="turma">Turma</option>
-                <option value="disciplina">Disciplina</option>
-                <option value="tipo">Tipo de Avaliação</option>
-            </select>
-
-            <!-- Botão para pesquisa -->
-            <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="button" id="searchButton">
-                <i class="fas fa-search me-1"></i> Pesquisar
-            </button>
-        </div>
-
-        <a href="{{ route('admin.menu.avaliacao.create') }}" class="btn btn-success btn-sm">
-            <i class="fas fa-plus me-1"></i> Adicionar +
-        </a>
+        {{-- O professor só adicionará uma avaliação caso tenha turmas para avaliar --}}
+        @if (auth()->user()->turmas()->count() > 0 && auth()->user()->nivel_acesso_id === 3 || \App\Models\Turma::whereSedeId(auth()->user()->sede_id)->count() > 0)
+            <a href="{{ route('admin.menu.avaliacao.create') }}" class="btn btn-success btn-sm">
+                <i class="fas fa-plus me-1"></i> Adicionar
+            </a>    
+        @endif
     </div>
     <div class="card-body">
         <div class="table-responsive">

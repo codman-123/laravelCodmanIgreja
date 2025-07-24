@@ -24,7 +24,7 @@ class FrequenciaActividadeController extends Controller
         }
         $isSecretario = $authUser->nivel_acesso_id == 2;
         $sedes = $isSecretario ? Sede::where('id', $authUser->sede_id)->get() : Sede::all();
-        $actividades = Actividade::all();
+        $actividades = $isSecretario ? Actividade::whereSedeId($authUser->sede_id)->get() : Actividade::all();
         $turmas = $isSecretario ? Turma::where('sede_id', $authUser->sede_id)->get() : Turma::all();
         return view('admin.menu.frequencia.frequencia_actividade', compact('sedes', 'actividades', 'turmas'));
     }
@@ -32,7 +32,7 @@ class FrequenciaActividadeController extends Controller
     // AJAX: retorna alunos e professores da sede
     public function getUsuariosPorSede(Request $request)
     {
-        $authUser = auth()->user();
+        $authUser = Auth::user();
         if ($authUser->nivel_acesso_id == 2) { // Secretário
             $sede_id = $authUser->sede_id;
         } else {

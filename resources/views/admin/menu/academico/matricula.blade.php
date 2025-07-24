@@ -1,4 +1,13 @@
-@extends('admin.layout')
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }else if(auth()->user()->nivel_acesso_id === 3){
+        $extends = 'professores.admin-professor';
+    }
+@endphp
+
+@extends($extends)
 
 @section('title', 'Dashboard - Matrículas')
 

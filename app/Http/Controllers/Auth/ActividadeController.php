@@ -18,8 +18,8 @@ class ActividadeController extends Controller
     public function index()
     {
         $user = Auth::user();;
-        $isSecretario = $user && $user->nivel_acesso_id == 2;
-        if ($isSecretario) {
+        $isNotAdmin =  $user->nivel_acesso_id != 1 ? true : false;
+        if ($isNotAdmin) {
             $actividades = Actividade::where('sede_id', $user->sede_id)->get();
             $sedes = Sede::where('id', $user->sede_id)->get();
         } else {

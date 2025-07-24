@@ -358,6 +358,9 @@ class UserController extends Controller
         $professores = $query->get();
         Log::info('Professores recuperados:', ['count' => $professores->count(), 'user_ids' => $professores->pluck('id')->toArray()]);
         $usuarios = User::whereNivelAcessoId(3)->get();
+         if(Auth::user()->nivel_acesso_id === 2){
+            $usuarios = User::whereSedeId(Auth::user()->sede_id)->whereNivelAcessoId(3)->get();
+        }
         $type = "Formador";
         $niveisAcesso = NivelAcesso::all();
         $sedes = Sede::all();
@@ -447,6 +450,9 @@ class UserController extends Controller
         Log::info('Alunos recuperados:', ['count' => $alunos->count(), 'user_ids' => $alunos->pluck('id')->toArray()]);
 
         $usuarios = User::has('matriculas')->whereNivelAcessoId(4)->get();
+        if(Auth::user()->nivel_acesso_id === 2){
+            $usuarios = User::has('matriculas')->whereSedeId(Auth::user()->sede_id)->whereNivelAcessoId(4)->get();
+        }
         $type = "Aluno";
         $niveisAcesso = NivelAcesso::all();
         $sedes = Sede::all();
@@ -517,6 +523,9 @@ class UserController extends Controller
 
     public function alunos_nao_matriculados(){
         $usuarios = User::doesntHave('matriculas')->whereNivelAcessoId(4)->get();
+        if(Auth::user()->nivel_acesso_id === 2){
+            $usuarios = User::doesntHave('matriculas')->whereSedeId(Auth::user()->sede_id)->whereNivelAcessoId(4)->get();
+        }
         $type = "Aluno Não Matriculados";
         $niveisAcesso = NivelAcesso::all();
         $sedes = Sede::all();

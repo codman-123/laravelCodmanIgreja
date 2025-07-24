@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- VERSION: {{ time() }} -->
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
@@ -34,63 +33,11 @@
             </div>
 
             <ul class="list-unstyled components">
-                @php $user = auth()->user(); @endphp
-                @if ($user && $user->nivel_acesso_id == 3)
+                    
                     <li>
-                        <a href="{{ route('admin.menu.avaliacao.index') }}">
-                            <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
-                        </a>
+                        <a href="{{ route('admin.menu.usuario.index') }}"><i class="fas fa-users"></i> Utilizador</a>
                     </li>
-                    <li>
-                        <a href="{{ route('admin.menu.frequencia.index') }}">
-                            <i class="fas fa-clipboard"></i> <span>Frequência</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#ministeriosSubmenu" data-bs-toggle="collapse" aria-expanded="false"
-                            class="dropdown-toggle">
-                            <i class="fas fa-users-cog"></i> <span>Usuários</span>
-                        </a>
-                        <ul class="collapse list-unstyled" id="ministeriosSubmenu">
-                            <li>
-                                <a href="{{ route('admin.menu.usuario.meus-alunos') }}">
-                                    <i class="fas fa-users"></i> <span>Meus Alunos</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                @elseif($user && $user->nivel_acesso_id == 4)
-                    <li>
-                        <a href="{{ route('aluno.dashboard') }}">
-                            <i class="fas fa-tachometer-alt"></i> <span>Dashboard</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('aluno.perfil') }}">
-                            <i class="fas fa-user"></i> <span>Meu Perfil</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('aluno.disciplinas') }}">
-                            <i class="fas fa-book"></i> <span>Minhas Disciplinas</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('aluno.avaliacoes') }}">
-                            <i class="fas fa-clipboard-check"></i> <span>Minhas Avaliações</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('aluno.frequencias') }}">
-                            <i class="fas fa-clipboard"></i> <span>Minhas Frequências</span>
-                        </a>
-                    </li>
-                @else
-                    @cannot('professor', auth()->user())
-                        <li>
-                            <a href="{{ route('admin.menu.usuario.index') }}"><i class="fas fa-users"></i> Utilizador</a>
-                        </li>
-                    @endcannot
+                
                     <li>
                         <a href="#cultoSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                             <i class="fas fa-church"></i> <span>Acadêmico</span>
@@ -167,24 +114,7 @@
                             <i class="fas fa-chalkboard-teacher"></i> <span>Secretários</span>
                         </a>
                     </li>
-                    <li>
-                        @cannot('professor', auth()->user())
-                            <ul class="collapse list-unstyled" id="ministeriosSubmenu">
-
-
-                            </ul>
-                        @else
-                            <ul class="collapse list-unstyled" id="ministeriosSubmenu">
-                                <li>
-                                    <a href="{{ route('admin.menu.usuario.meus-alunos') }}">
-                                        <i class="fas fa-users"></i> <span>Meus Alunos</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        @endcannot
-                    </li>
-                @endif
-
+                
             </ul>
         </nav>
 

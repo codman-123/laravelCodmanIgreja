@@ -1,5 +1,13 @@
-@extends('admin.layout')
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }else if(auth()->user()->nivel_acesso_id === 3){
+        $extends = 'professores.admin-professor';
+    }
+@endphp
 
+@extends($extends)
 @section('title', 'Dashboard - Usuário')
 
 @section('content')
@@ -28,7 +36,7 @@
 
         <!-- Botão para criar novo usuário -->
         <button class="btn btn-success " data-bs-toggle="modal" data-bs-target="#modalUsuario">
-            <i class="fas fa-plus me-1"></i> Novo {{ $type ?? Usuário}}
+            <i class="fas fa-plus me-1"></i> Adicionar {{ $type  != null ? ($type == "Aluno Não Matriculados" ? "Aluno" : $type ) :  Usuário}}
         </button>
 
         @if (request()->fullUrl() == route('admin.menu.usuario.alunos-nao-matriculados'))
