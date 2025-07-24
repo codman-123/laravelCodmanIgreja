@@ -9,6 +9,7 @@ use App\Models\Departamento;
 use App\Models\Sede;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
 class DepartamentoController extends Controller
@@ -17,6 +18,10 @@ class DepartamentoController extends Controller
         $departamentos = Departamento::all();
         $users = User::doesntHave('departamentos')->get();
         $sedes = Sede::all();
+        if(Auth::user()->nivel_acesso_id == 2){
+            $departamentos = Departamento::whereSedeId(Auth::user()->sede_id)->get();
+            $users = User::doesntHave('grupos')->whereSedeId(Auth::user()->sede_id)->get();
+        }
         return view('admin.menu.departamento.departamento',compact('users',"departamentos","sedes"));
     }
 

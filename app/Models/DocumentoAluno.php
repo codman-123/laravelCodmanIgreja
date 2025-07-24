@@ -10,9 +10,13 @@ class DocumentoAluno extends Model
         "nome",
         "path",
         "aluno_id",
+        "sede_id",
     ];
 
     public function aluno(){
         return $this->belongsTo(User::class);
+    }
+    public function sede(){
+        return $this->belongsTo(Sede::class);
     }
 }

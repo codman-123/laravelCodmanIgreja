@@ -9,6 +9,7 @@ use App\Models\Grupo;
 use App\Models\Sede;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
 class GrupoController extends Controller
@@ -17,6 +18,10 @@ class GrupoController extends Controller
         $grupos = Grupo::all();
         $users = User::doesntHave('grupos')->get();
         $sedes = Sede::all();
+        if(Auth::user()->nivel_acesso_id == 2){
+            $grupos = Grupo::whereSedeId(Auth::user()->sede_id)->get();
+            $users = User::doesntHave('grupos')->whereSedeId(Auth::user()->sede_id)->get();
+        }
         return view('admin.menu.grupo.grupo',compact('users',"grupos","sedes"));
     }
 

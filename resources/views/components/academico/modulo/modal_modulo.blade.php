@@ -53,7 +53,11 @@
                 
                 </select>
               </div>
-              <div class="mb-3 col-md-6">
+              @cannot('presidente')
+                <input type="hidden" name="sede_id" value="{{ auth()->user()->sede_id }}">
+              @endcannot
+              @cannot('secretario')
+                <div class="mb-3 col-md-6">
                 @error('sede_id')
                 <p class="erro">{{ $message}}</p>
                 @enderror
@@ -66,6 +70,7 @@
                   @endforeach
                 </select>
               </div>
+              @endcannot
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>

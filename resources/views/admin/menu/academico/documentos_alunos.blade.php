@@ -8,7 +8,6 @@
 @extends($extends)
 
 @section('title', 'Dashboard - Acadêmico - Documentos - alunos')
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 @section('content')
 
@@ -61,6 +60,23 @@
                             @endforeach
                         </select>
                     </div>
+                    @cannot('presidente')
+                        <input type="hidden" name="sede_id" value="{{ auth()->user()->sede_id}}" id="">
+                    @endcannot
+                    @can('presidente')
+                        <div class="form-group">
+                        @error('sede_id')
+                            <p class="lead text-danger">{{$message}}</p>
+                        @enderror
+                        <label for="#" class="form-label">Aluno</label>
+                        <select name="sede_id" id="" class="form-select">
+                            <option disabled selected>Sede</option>
+                            @foreach ($sedes as $sede )
+                                <option class="sedesOptions text-dark fw-bold" value="{{ $sede->id}}">{{ $sede->nome}} </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    @endcan
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-primary">Enviar</button>
@@ -129,6 +145,9 @@
                         <th scope="col">Nome</th>
                         <th scope="col">Aluno</th>
                         <th scope="col">Documento</th>
+                        @can('presidente')
+                            <th scope="col">Sede</th>
+                        @endcan
                         <th scope="col" class="text-center">Ações</th>
                     </tr>
                 </thead>
@@ -140,6 +159,9 @@
                         
                         <td>{{ $documento->aluno->name." ".$documento->aluno->sobrenome}}</td>
                         <td><a href="{{ asset('storage/'.$documento->path)}}">Abrir</a></td>
+                        @can('presidente')
+                            <td>{{$documento->sede->nome}}</td>
+                        @endcan
 
                         <td class="d-flex justify-content-center align-items-center">
                             <div class="dropdown action-dropdown">
@@ -148,7 +170,7 @@
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
                                     <li>
-                                        <button type="button" onclick="editarDocumento('{{$documento->nome}}','{{ $documento->aluno->id}}','{{ route('admin.menu.alunos.documentos.update',[$documento->id])}}')" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#modalCriacao">
+                                        <button type="button" onclick="editarDocumento('{{$documento->nome}}','{{ $documento->aluno->id}}','{{ $documento->sede_id}}','{{ route('admin.menu.alunos.documentos.update',[$documento->id])}}')" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#modalCriacao">
                                             <i class="fas fa-edit me-2 text-primary"></i> Editar
                                         </button>
                                     </li>

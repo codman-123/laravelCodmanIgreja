@@ -257,6 +257,22 @@
                             <li>
                                 <a href="{{ route('admin.menu.matricula.index')}}"><i class="fas fa-clipboard-list"></i>Matrículas</a>
                             </li>
+                            <li>
+                                    <a href="{{ route('admin.menu.modulo.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Módulos</a>
+                                </li>
+                                 <li>
+                                    <a href="{{ route('admin.menu.departamento.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Departamentos</a>
+                                </li>
+                                 <li>
+                                    <a href="{{ route('admin.menu.grupo.index') }}"><i
+                                            class="fas fa-user-graduate"></i>Grupos</a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.menu.alunos.documentos.index') }}"><i
+                                            class="fas fa-user-graduate"></i>Documentos dos Alunos</a>
+                                </li>
                     </ul>
                 </li>
 
@@ -397,7 +413,6 @@
     <!-- Additional Scripts -->
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    
     @stack('scripts')
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>

@@ -40,7 +40,7 @@ class User extends Authenticatable
     }
 
     public function documentos(){
-        return $this->hasMany(DocumentoAluno::class);
+        return $this->hasMany(DocumentoAluno::class,"aluno_id");
     }
     public function nivel_acesso()
     {

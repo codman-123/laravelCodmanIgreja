@@ -43,7 +43,6 @@
                             <i class="fas fa-church"></i> <span>Acadêmico</span>
                         </a>
                         <ul class="collapse list-unstyled" id="cultoSubmenu">
-                            @cannot('professor', auth()->user())
                                 <li>
                                     <a href="{{ route('admin.menu.curso.index') }}"><i class="fas fa-book"></i> Cursos</a>
                                 </li>
@@ -55,7 +54,7 @@
                                     <a href="{{ route('admin.menu.matricula.index') }}"><i
                                             class="fas fa-user-graduate"></i> Matrículas</a>
                                 </li>
-                                 <li>
+                                <li>
                                     <a href="{{ route('admin.menu.modulo.index') }}"><i
                                             class="fas fa-user-graduate"></i> Módulos</a>
                                 </li>
@@ -71,7 +70,6 @@
                                     <a href="{{ route('admin.menu.alunos.documentos.index') }}"><i
                                             class="fas fa-user-graduate"></i>Documentos dos Alunos</a>
                                 </li>
-                            @endcannot
                         </ul>
                     </li>
                     <li>

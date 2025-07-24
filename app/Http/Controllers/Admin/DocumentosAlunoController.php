@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\documentos\CreateDocumentoAlunoRequest;
 use App\Http\Requests\documentos\UpdateDocumentoAlunoRequest;
 use App\Models\DocumentoAluno;
+use App\Models\Sede;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class DocumentosAlunoController extends Controller
@@ -19,7 +21,13 @@ class DocumentosAlunoController extends Controller
     {
         $documentos = DocumentoAluno::has('aluno')->get();
         $alunos = User::whereNivelAcessoId("4")->get();
-        return view('admin.menu.academico.documentos_alunos',compact('alunos','documentos'));
+        $sedes = Sede::all();
+        if(Auth::user()->nivel_acesso_id == 2){
+            
+            $documentos = DocumentoAluno::has("aluno")->whereSedeId(Auth::user()->sede_id)->get();
+            $alunos = User::whereNivelAcessoId("4")->whereSedeId(Auth::user()->sede_id)->get();
+        }
+        return view('admin.menu.academico.documentos_alunos',compact("sedes",'alunos','documentos'));
     }
 
     /**

@@ -31,8 +31,11 @@
                         <label for="#" class="form-label">Nome (grupo)</label>
                         <input type="text" name="nome" id="nome" class="form-control">
                     </div>
-                    
-                    
+                    @cannot('presidente')
+                        <input type="hidden" name="sede_id" value="{{ auth()->user()->sede_id}}" id="">
+                    @endcannot
+                    @can('presidente')
+                        
                     <div class="form-group">
                         @error('sede_id')
                             <p class="lead text-danger">{{$message}}</p>
@@ -45,6 +48,7 @@
                             @endforeach
                         </select>
                     </div>
+                    @endcan
                     <div class="form-group">
                         @error('user_id')
                             <p class="lead text-danger">{{$message}}</p>
@@ -137,7 +141,9 @@
                         <th scope="col">ID</th>
                         <th scope="col">Nome</th>
                         <th scope="col">Responsável</th>
-                        <th scope="col">Sede</th>
+                        @can('presidente')
+                            <th scope="col">Sede</th>
+                        @endcan
                         <th scope="col">membros</th>
                         <th scope="col" class="text-center">Ações</th>
                     </tr>
@@ -149,7 +155,9 @@
                         <td>{{ $departamento->nome}}</td>
                         
                         <td>{{  $departamento->lider->name." ".$departamento->lider->sobrenome}}</td>
-                        <td>{{ $departamento->sede->nome}}</td>
+                        @can('presidente')
+                            <td>{{ $departamento->sede->nome}}</td>
+                        @endcan
                         <td ><a href="{{ route('admin.menu.departamento.show',[$departamento->id])}}"> <i class="fas fa-eye text-primary"></i> </a></td>
                      
                         <td class="d-flex justify-content-center align-items-center">

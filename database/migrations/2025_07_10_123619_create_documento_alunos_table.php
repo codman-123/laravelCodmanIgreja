@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string("path");
             $table->string("nome");
             $table->foreignId('aluno_id')->references('id')->on('users');
+            $table->foreignId('sede_id')->references('id')->on('sedes');
             $table->timestamps();
         });
     }

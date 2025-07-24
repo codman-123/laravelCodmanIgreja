@@ -191,22 +191,24 @@ async function onUpdateModulo(button,nome,descricao,status,sede_id,curso_id){
 
 
 
-function editarDocumento(documento,aluno,url){
+function editarDocumento(documento,aluno,sede,url){
     const form = document.querySelector("#formCriacao");
     form.querySelectorAll(".alunosOptions").forEach( (e) => {
-        console.log(e.value)
-        console.log(aluno)
-        
-        console.log("-----------")
+       
         if(e.value == aluno){
             e.selected = true;
 
         }
     });
+     form.querySelectorAll(".sedesOptions").forEach( (e) => {
+       
+        if(e.value == sede){
+            e.selected = true;
+
+        }
+    });
     form.querySelectorAll(".documentosOptions").forEach( (e) => {
-        console.log(e.value)
-        console.log(documento)
-        console.log("-----------")
+        
         if(e.value == documento){
             e.selected = true;
         }

@@ -32,8 +32,11 @@
                         <input type="text" name="nome" id="nome" class="form-control">
                     </div>
                     
-                    
-                    <div class="form-group">
+                    @cannot('presidente')
+                        <input type="hidden" name="sede_id" value="{{ auth()->user()->sede_id }}">
+                    @endcannot
+                    @can('presidente')
+                        <div class="form-group">
                         @error('sede_id')
                             <p class="lead text-danger">{{$message}}</p>
                         @enderror
@@ -45,6 +48,7 @@
                             @endforeach
                         </select>
                     </div>
+                    @endcan
                     <div class="form-group">
                         @error('user_id')
                             <p class="lead text-danger">{{$message}}</p>
@@ -137,7 +141,9 @@
                         <th scope="col">ID</th>
                         <th scope="col">Nome</th>
                         <th scope="col">Responsável</th>
-                        <th scope="col">Sede</th>
+                        @can('presidente')
+                            <th scope="col">Sede</th>
+                        @endcan
                         <th scope="col">membros</th>
                         <th scope="col" class="text-center">Ações</th>
                     </tr>
@@ -149,7 +155,9 @@
                         <td>{{ $grupo->nome}}</td>
                         
                         <td>{{  $grupo->lider->name." ".$grupo->lider->sobrenome}}</td>
-                        <td>{{ $grupo->sede->nome}}</td>
+                        @can('presidente')
+                            <td>{{ $grupo->sede->nome}}</td>
+                        @endcan
                         <td ><a href="{{ route('admin.menu.grupo.show',[$grupo->id])}}"> <i class="fas fa-eye text-primary"></i> </a></td>
                      
                         <td class="d-flex justify-content-center align-items-center">

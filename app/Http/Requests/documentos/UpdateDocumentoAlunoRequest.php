@@ -25,6 +25,7 @@ class UpdateDocumentoAlunoRequest extends FormRequest
             "nome" => "bail|required",
             "path" => "bail|nullable|file|mimes:pdf,epub,docx",
             "aluno_id" => "bail|required",
+            "sede_id" => "bail|required",
         ];
     }
 
@@ -33,6 +34,7 @@ class UpdateDocumentoAlunoRequest extends FormRequest
         return [
             "path" => "ficheiro",
             "aluno_id" => "aluno",
+            "sede_id" => "sede",
         ];   
     }
     public function messages()
