@@ -357,10 +357,14 @@ class UserController extends Controller
 
         $professores = $query->get();
         Log::info('Professores recuperados:', ['count' => $professores->count(), 'user_ids' => $professores->pluck('id')->toArray()]);
-
+        $usuarios = User::whereNivelAcessoId(3)->get();
+        $type = "Formador";
         $niveisAcesso = NivelAcesso::all();
         $sedes = Sede::all();
-        return view('admin.menu.usuario.professor', compact('professores', 'niveisAcesso', 'sedes'));
+        $niveisAcademicos = NivelAcademico::all();
+        $municipios = Municipio::with('provincia')->get();
+        return view('admin.menu.usuario.usuario',compact("type",'usuarios', 'niveisAcesso', 'municipios', 'sedes','niveisAcademicos'));
+       
     }
 
     public function alunos(Request $request)

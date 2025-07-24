@@ -28,7 +28,7 @@
 
         <!-- Botão para criar novo usuário -->
         <button class="btn btn-success " data-bs-toggle="modal" data-bs-target="#modalUsuario">
-            <i class="fas fa-plus me-1"></i> Novo Usuário
+            <i class="fas fa-plus me-1"></i> Novo {{ $type ?? Usuário}}
         </button>
 
         @if (request()->fullUrl() == route('admin.menu.usuario.alunos-nao-matriculados'))
