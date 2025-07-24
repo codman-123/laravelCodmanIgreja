@@ -57,7 +57,7 @@ class UserController extends Controller
                 $query->where('email', 'like', "%{$search}%");
             }
         }
-
+        $type = "utilizador";
         $usuarios = $query->get();
         Log::info('Usuários recuperados:', ['count' => $usuarios->count(), 'user_ids' => $usuarios->pluck('id')->toArray()]);
 
@@ -65,7 +65,7 @@ class UserController extends Controller
         $sedes = Sede::all();
         $niveisAcademicos = NivelAcademico::all();
         $municipios = Municipio::with('provincia')->get();
-        return view('admin.menu.usuario.usuario', compact('usuarios', 'niveisAcesso', 'municipios', 'sedes','niveisAcademicos'));
+        return view('admin.menu.usuario.usuario', compact("type",'usuarios', 'niveisAcesso', 'municipios', 'sedes','niveisAcademicos'));
     }
 
     public function create()

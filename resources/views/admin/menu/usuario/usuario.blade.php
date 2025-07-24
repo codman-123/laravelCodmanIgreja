@@ -21,10 +21,10 @@
 
 <div class="row mb-4">
     <div class="col-12">
-        <h2 class="text-success fw-bold">{{ $type ?? Usuários}}</h2>
+        <h2 class="text-success fw-bold">{{ $type ?? "Usuários"}}</h2>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('admin.menu.usuario.index') }}">{{ $type ?? Usuários}}</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('admin.menu.usuario.index') }}">{{ $type ?? "Usuários"}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Listagem</li>
             </ol>
         </nav>
@@ -36,7 +36,7 @@
 
         <!-- Botão para criar novo usuário -->
         <button class="btn btn-success " data-bs-toggle="modal" data-bs-target="#modalUsuario">
-            <i class="fas fa-plus me-1"></i> Adicionar {{ $type  != null ? ($type == "Aluno Não Matriculados" ? "Aluno" : $type ) :  Usuário}}
+            <i class="fas fa-plus me-1"></i> Adicionar {{ $type  != null ? ($type == "Aluno Não Matriculados" ? "Aluno" : $type ) :  "Usuário"}}
         </button>
 
         @if (request()->fullUrl() == route('admin.menu.usuario.alunos-nao-matriculados'))
