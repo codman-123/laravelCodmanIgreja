@@ -242,9 +242,6 @@
                 <li>
                     <a href="#"><i class="fas fa-clipboard-list"></i> <span>Frequência</span></a>
                 </li>
-                <li>
-                    <a href="#"><i class="fas fa-file-alt"></i> <span>Relatórios</span></a>
-                </li>
             </ul>
         </nav>
 

@@ -1,90 +1,68 @@
 @extends('users.layout')
+
 @section('title', 'Actividades')
+
 @section('conteudo')
-<section class="hero-section">
-    <div class="hero-bg"></div>
-    <div class="container position-relative" style="z-index: 1;">
-        <div class="row justify-content-center">
-            <div class="col-lg-8 text-center">
-                <h1 class="display-4 fw-bold mb-4">Junte-se à Nossa Juventude em Cristo</h1>
-                <p class="lead mb-3">
-                    Descubra as atividades que fortalecem a fé, criam laços e transformam vidas. Seja participando da missa, de um grupo de jovens ou de ações sociais, há sempre algo especial para você viver em comunidade e crescer espiritualmente.
-                </p>
-                <p class="lead mb-5">"Mas os que esperam no Senhor renovarão as suas forças; subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão." (Isaías 40:31)</p>
+    <section class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="container position-relative" style="z-index: 1;">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h1 class="display-4 fw-bold mb-4 text-dark">Junte-se à Nossa Juventude em Cristo</h1>
+                    <p class="lead mb-3 text-dark-50">
+                        Descubra as atividades que fortalecem a fé, criam laços e transformam vidas. Seja participando da missa, de um grupo de jovens ou de ações sociais, há sempre algo especial para você viver em comunidade e crescer espiritualmente.
+                    </p>
+                    <p class="lead mb-5 text-dark">"Mas os que esperam no Senhor renovarão as suas forças; subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão." (Isaías 40:31)</p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<div class="container-fluid">
-    <div class="row">
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+    <div class="container-fluid py-5">
+        <div class="row">
+            <main class="col-md-9 mx-auto col-lg-10 px-md-4">
+                <div class="row">
+                    <div class="col-12 mb-5">
+                        <h2 class="display-5 fw-bold mb-4 text-center text-primary">Nossas Atividades</h2>
 
-            <div class="row">
-                @foreach ([
-                    ['title' => 'Missa Dominical', 'local' => 'Paróquia Nossa Senhora Aparecida', 'horario' => 'Todo domingo às 09:00', 'descricao' => 'Participação na missa dominical com a comunidade paroquial.', 'icone' => 'church', 'tag' => 'Comunidade', 'duracao' => '1h'],
-                    ['title' => 'Grupo de Jovens', 'local' => 'Sala de Encontros', 'horario' => 'Toda quinta às 19:30', 'descricao' => 'Encontro semanal do grupo de jovens para formação e partilha.', 'icone' => 'hands-praying', 'tag' => 'Jovens', 'duracao' => '2h'],
-                    ['title' => 'Retiro Espiritual', 'local' => 'Casa de Retiros', 'horario' => '15-17/11/2024', 'descricao' => 'Retiro anual de aprofundamento espiritual com tema "Cristo em nossa vida".', 'icone' => 'mountain', 'tag' => 'Prioridade', 'duracao' => '48h'],
-                    ['title' => 'Visita Pastoral', 'local' => 'Família Silva', 'horario' => '20/10/2024 às 15:00', 'descricao' => 'Visita pastoral à família Silva para oração e aconselhamento.', 'icone' => 'home-heart', 'tag' => 'Pastoral', 'duracao' => '1h30'],
-                    ['title' => 'Distribuição de Alimentos', 'local' => 'Centro Comunitário', 'horario' => '05/11/2024 às 08:00', 'descricao' => 'Participação na ação social de distribuição de cestas básicas.', 'icone' => 'hands-helping', 'tag' => 'Caridade', 'duracao' => '4h'],
-                    ['title' => 'Curso de Liturgia', 'local' => 'Sala de Formação', 'horario' => 'Concluído em 15/09/2024', 'descricao' => 'Curso de formação litúrgica para ministros extraordinários.', 'icone' => 'book-bible', 'tag' => 'Certificado', 'duracao' => '20h'],
-                ] as $atividade)
-                <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="card h-100 border-success">
-                        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0">{{ $atividade['title'] }}</h5>
-                            <span class="badge bg-light text-success">Atividade</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="d-flex align-items-center mb-3">
-                                <i class="fas fa-{{ $atividade['icone'] }} fa-2x text-success me-3"></i>
-                                <div>
-                                    <h6 class="mb-0">{{ $atividade['local'] }}</h6>
-                                    <small class="text-muted">{{ $atividade['horario'] }}</small>
-                                </div>
+                        <!-- Carrossel principal para todas as atividades -->
+                        <div class="swiper-container myActivitiesSwiper position-relative py-3">
+                            <div class="swiper-wrapper">
+                                @foreach ($actividades as $at)
+                                    <div class="swiper-slide">
+                                        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+                                            <div class="card-img-top bg-primary text-white text-center py-4 position-relative">
+                                                <i class="bi bi-book fs-1"></i>
+                                                <div class="position-absolute top-0 end-0 bg-white text-primary px-2 py-1 small fw-bold rounded-bl">
+                                                    {{ $at->status }}
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title fw-bold text-primary">{{ $at->nome }}</h5>
+                                                <p class="card-text text-muted">{{ Str::limit($at->descricao, 60) }}</p>
+                                                <ul class="list-unstyled mt-3">
+                                                    <li class="mb-2"><i class="bi bi-geo-alt-fill text-primary me-2"></i> {{ $at->local }}</li>
+                                                    <li><i class="bi bi-calendar-week text-primary me-2"></i> Domingos 9:00h</li>
+                                                </ul>
+                                            </div>
+                                            <div class="card-footer bg-transparent border-0 pt-0">
+                                                <a href="#" class="btn btn-primary w-100 rounded-pill py-2">
+                                                    Saiba mais <i class="bi bi-arrow-right ms-2"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
                             </div>
-                            <p class="card-text">{{ $atividade['descricao'] }}</p>
-                            <div class="activity-meta">
-                                <span class="badge bg-success bg-opacity-10 text-success me-2">
-                                    <i class="fas fa-tag me-1"></i> {{ $atividade['tag'] }}
-                                </span>
-                                <span class="badge bg-success bg-opacity-10 text-success">
-                                    <i class="fas fa-clock me-1"></i> {{ $atividade['duracao'] }}
-                                </span>
-                            </div>
-                        </div>
-                        <div class="card-footer bg-transparent">
-                            <div class="d-flex justify-content-between">
-                                <button class="btn btn-sm btn-outline-success">
-                                    <i class="fas fa-eye me-1"></i> Ver Detalhes
-                                </button>
-                                <button class="btn btn-sm btn-success">
-                                    <i class="fas fa-check me-1"></i> Participar
-                                </button>
-                            </div>
+                            <!-- Navegação -->
+                            <div class="swiper-button-next bg-white text-primary rounded-circle shadow-sm"></div>
+                            <div class="swiper-button-prev bg-white text-primary rounded-circle shadow-sm"></div>
+                            <!-- Paginação -->
+                            <div class="swiper-pagination"></div>
                         </div>
                     </div>
                 </div>
-                @endforeach
-            </div>
-
-            <nav aria-label="Page navigation">
-                <ul class="pagination justify-content-center">
-                    <li class="page-item disabled">
-                        <a class="page-link" href="#" tabindex="-1">Anterior</a>
-                    </li>
-                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                    <li class="page-item"><a class="page-link" href="#">2</a></li>
-                    <li class="page-item"><a class="page-link" href="#">3</a></li>
-                    <li class="page-item">
-                        <a class="page-link" href="#">Próxima</a>
-                    </li>
-                </ul>
-            </nav>
-        </main>
+            </main>
+        </div>
     </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js"></script>
-
 @endsection
