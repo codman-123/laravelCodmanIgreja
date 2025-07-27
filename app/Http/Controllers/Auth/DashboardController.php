@@ -72,7 +72,6 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
 
-        // Se for aluno, redirecionar para a dashboard específica do aluno
         if ($user->nivel_acesso_id == 4) {
             return redirect()->route('aluno.dashboard');
         }
@@ -85,7 +84,6 @@ class DashboardController extends Controller
             $totalTurmas = Turma::where('sede_id', $sedeId)->count();
             $totalCursos = \App\Models\Curso::where('sede_id', $sedeId)->count();
 
-            // Novos alunos e formadores este mês
             $novosAlunosMes = User::where('nivel_acesso_id', 4)
                 ->where('sede_id', $sedeId)
                 ->whereMonth('created_at', now()->month)
@@ -97,7 +95,6 @@ class DashboardController extends Controller
                 ->whereYear('created_at', now()->year)
                 ->count();
 
-            // Novos alunos e formadores na semana passada
             $startOfLastWeek = now()->subWeek()->startOfWeek();
             $endOfLastWeek = now()->subWeek()->endOfWeek();
             $novosAlunosSemana = User::where('nivel_acesso_id', 4)
@@ -109,7 +106,6 @@ class DashboardController extends Controller
                 ->whereBetween('created_at', [$startOfLastWeek, $endOfLastWeek])
                 ->count();
 
-            // Dados para os gráficos: contagem mensal de alunos, formadores e actividades
             $alunosPorMes = [];
             $formadoresPorMes = [];
             $actividadesPorMes = [];
@@ -149,7 +145,6 @@ class DashboardController extends Controller
             $totalTurmas = Turma::count();
             $totalProfessores = User::where('nivel_acesso_id', 3)->count();
             $totalEstudantes = User::where('nivel_acesso_id', 4)->count();
-            // Dados para os gráficos: contagem mensal de alunos, formadores e actividades (todas as sedes)
             $alunosPorMes = [];
             $formadoresPorMes = [];
             $actividadesPorMes = [];
