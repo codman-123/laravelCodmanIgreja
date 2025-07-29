@@ -12,6 +12,7 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <style>
         body {
@@ -228,19 +229,36 @@
 
             <ul class="list-unstyled components">
                 <li class="{{ request()->is('professor/dashboard') ? 'active' : '' }}">
-                    <a href="#"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                    <a href="{{ route('admin.menu.professor')}}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
                 </li>
                 <li>
-                    <a href="#"><i class="fas fa-users"></i> <span>Minhas Turmas</span></a>
+                    <a href="{{ route('admin.menu.turma.index')}}"><i class="fas fa-users"></i> <span>Minhas Turmas</span></a>
                 </li>
-                <li>
-                    <a href="#"><i class="fas fa-clipboard-check"></i> <span>Avaliações</span></a>
+               <li>
+                    <a href="{{ route('admin.menu.actividade.index')}}"><i class="fas fa-clipboard"></i> <span>Atividades</span></a>
                 </li>
+              
                 <li>
-                    <a href="#"><i class="fas fa-clipboard"></i> <span>Atividades</span></a>
+                    <a href="{{ route('admin.menu.avaliacao.index') }}">
+                        <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
+                    </a>
                 </li>
+                {{-- Apenas Professores que possuam turmas podem marcar presencas--}}
+                @if (auth()->user()->turmas()->count() > 0)
+                    <li>
+                        <a href="{{ route('admin.menu.frequencia.index') }}">
+                            <i class="fas fa-clipboard"></i> <span>Frequência</span>
+                        </a>
+                    </li>
+                @endif
                 <li>
+<<<<<<< HEAD
                     <a href="#"><i class="fas fa-clipboard-list"></i> <span>Frequência</span></a>
+=======
+                    <a href="{{ route('admin.menu.usuario.meus-alunos') }}">
+                        <i class="fas fa-users"></i> <span>Meus Alunos</span>
+                    </a>
+>>>>>>> ec591e5dcde29e2d731918d00c38cc3043e30b6f
                 </li>
             </ul>
         </nav>

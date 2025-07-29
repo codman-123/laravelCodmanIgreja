@@ -119,8 +119,8 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
         <div class="container">
             <a class="navbar-brand" href="#">
-                <img src="https://tailwindui.com/plus/img/logos/mark.svg?color=indigo&shade=600" alt="Logo"
-                    height="32">
+                <img src="{{ asset('img/igreja.jpg') }}" alt="Logo"
+                    height="40">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -128,7 +128,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" href="{{ route('home') }}">Início</a>
+                        <a class="nav-link active" href="{{ route('homeUser.home') }}">Início</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('homeUser.actividades') }}">Actividades</a>

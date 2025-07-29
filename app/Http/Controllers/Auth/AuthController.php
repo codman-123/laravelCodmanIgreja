@@ -20,17 +20,25 @@ class AuthController extends Controller
                 Auth::logout();
                 return redirect()->route('auth.login')->withErrors(['error' => 'Sua conta está inativa. Fale com o administrador.']);
             }
-            view()->share('user', $user);
-            return redirect()->route('admin.menu.index', compact('user'));
-        } else if (Auth::guard('aluno')->attempt($credentials)) {
-            $user = Auth::guard('aluno')->user();
-            if ($user->status !== 'ativo') {
-                Auth::guard('aluno')->logout();
-                return redirect()->route('auth.login')->withErrors(['error' => 'Sua conta está inativa. Fale com o administrador.']);
+            if($user->nivel_acesso_id == "1"){
+                // presidente
+                return redirect()->route('admin.menu.index');
             }
-            view()->share('user', $user);
-            return redirect()->route('painelUser.DashUserInicio', compact('user'));
-        } else {
+            if($user->nivel_acesso_id == "2"){
+                // secretário
+                return redirect()->route('admin.menu.secretario');
+            }
+            if($user->nivel_acesso_id == "3"){
+                // professor
+                return redirect()->route('admin.menu.professor');
+
+            }
+            if($user->nivel_acesso_id == "4") {
+                // aluno
+                return redirect()->route('aluno.dashboard');
+            }
+            
+        }else {
             return redirect()->route('auth.login')->withErrors(['error' => 'Credenciais inválidas.']);
         }
     }

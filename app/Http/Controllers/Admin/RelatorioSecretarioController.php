@@ -32,7 +32,7 @@ class RelatorioSecretarioController extends Controller
         $niveisAcesso = NivelAcesso::all();
 
         // Carregar apenas as sedes do município do usuário
-        $sedes = Sede::where('municipio_id', $user->municipio_id)->get();
+        $sedes = Sede::where('provincia_id', $user->municipio->provincia->id)->get();
 
         // Carregar turmas relacionadas às sedes do município
         $turmas = Turma::whereIn('sede_id', $sedes->pluck('id'))
@@ -101,7 +101,11 @@ class RelatorioSecretarioController extends Controller
         }
 
         $alunos = $query->with('sede')->get();
-        $html = view('secretario.relatorio.alunos', compact('alunos'))->render();
+        
+        // Buscar o nível de acesso dos alunos
+        $nivelAcesso = \App\Models\NivelAcesso::find(4);
+        
+        $html = view('secretario.relatorio.alunos', compact('alunos', 'nivelAcesso'))->render();
 
         $mpdf = $this->gerarPDF($html, 'Relatório de Alunos');
         return $mpdf->Output('relatorio-alunos.pdf', 'D');
@@ -391,5 +395,41 @@ class RelatorioSecretarioController extends Controller
 
         $mpdf = $this->gerarPDF($html, 'Relatório de Províncias');
         return $mpdf->Output('relatorio-provincias.pdf', 'D');
+    }
+
+    public function usuariosSecretario(Request $request)
+    {
+        $user = Auth::user();
+        $query = User::where('municipio_id', $user->municipio_id);
+
+        // Filtros
+        if ($request->nivel_acesso_id !== 'todos') {
+            $query->where('nivel_acesso_id', $request->nivel_acesso_id);
+        }
+
+        if ($request->status !== 'todos') {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->sede_id !== 'todos') {
+            $query->where('sede_id', $request->sede_id);
+        }
+
+        if ($request->data_inicio && $request->data_fim) {
+            $query->whereBetween('created_at', [$request->data_inicio, $request->data_fim]);
+        }
+
+        $usuarios = $query->with(['sede', 'nivelAcesso'])->get();
+        
+        // Buscar o nível de acesso se especificado
+        $nivelAcesso = null;
+        if ($request->nivel_acesso_id !== 'todos') {
+            $nivelAcesso = \App\Models\NivelAcesso::find($request->nivel_acesso_id);
+        }
+        
+        $html = view('secretario.relatorio.usuario', compact('usuarios', 'nivelAcesso'))->render();
+
+        $mpdf = $this->gerarPDF($html, 'Relatório de Usuários');
+        return $mpdf->Output('relatorio-usuarios.pdf', 'D');
     }
 }

@@ -12,6 +12,7 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <style>
         /* Estilo adicional para a imagem circular */
@@ -238,14 +239,9 @@
 
             <ul class="list-unstyled components">
                 <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
-                    <a href=""><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+                    <a href="{{ route('admin.menu.secretario')}}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
                 </li>
 
-                <li>
-                    <li>
-                        <a href="#"><i class="fas fa-users"></i> Utilizador</a>
-                    </li>
-                </li>
 
                 <li>
                     <a href="#cultoSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
@@ -253,28 +249,41 @@
                     </a>
                     <ul class="collapse list-unstyled" id="cultoSubmenu">
                             <li>
-                                <a href="#"><i class="fas fa-book"></i> Cursos</a>
+                                <a href="{{ route('admin.menu.curso.index')}}"><i class="fas fa-book"></i> Cursos</a>
                             </li>
                             <li>
-                                <a href="#"><i class="fas fa-chalkboard-teacher"></i> Disciplinas</a>
+                                <a href="{{ route('admin.menu.turma.index')}}"><i class="fas fa-users"></i>Turmas</a>
                             </li>
                             <li>
-                                <a href="#"><i class="fas fa-users"></i> Turmas</a>
+                                <a href="{{ route('admin.menu.matricula.index')}}"><i class="fas fa-clipboard-list"></i>Matrículas</a>
                             </li>
                             <li>
-                                <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
-                            </li>
+                                    <a href="{{ route('admin.menu.modulo.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Módulos</a>
+                                </li>
+                                 <li>
+                                    <a href="{{ route('admin.menu.departamento.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Departamentos</a>
+                                </li>
+                                 <li>
+                                    <a href="{{ route('admin.menu.grupo.index') }}"><i
+                                            class="fas fa-user-graduate"></i>Grupos</a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.menu.alunos.documentos.index') }}"><i
+                                            class="fas fa-user-graduate"></i>Documentos dos Alunos</a>
+                                </li>
                     </ul>
                 </li>
 
                 <li>
-                    <a href="#">
+                    <a href="{{ route('admin.menu.avaliacao.index')}}">
                         <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
                     </a>
                 </li>
 
                     <li>
-                        <a href="#">
+                        <a href="{{ route('admin.menu.actividade.index')}}">
                             <i class="fas fa-clipboard"></i> <span>Atividades</span>
                         </a>
                     </li>
@@ -286,42 +295,32 @@
                 </li>
 
                 <li>
-                    <a href="#">
+                    <a href="{{ route('admin.menu.frequencia.index')}}">
                         <i class="fas fa-clipboard"></i> <span>Frequência</span>
                     </a>
                 </li>
 
-                    <li>
-                        <a href="#">
-                            <i class="fas fa-map-marker-alt"></i> <span>Províncias</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#">
-                            <i class="fas fa-map-pin"></i> <span>Municípios</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#">
-                            <i class="fas fa-map-pin"></i> <span>Sede</span>
-                        </a>
-                    </li>
-
                 <li>
-                    <a href="#ministeriosSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
-                        <i class="fas fa-users-cog"></i> <span>Usuários</span>
+                    <a href="{{ route('admin.menu.sede.show',[auth()->user()->id])}}">
+                        <i class="fas fa-map-pin"></i> <span>Sede</span>
                     </a>
-                        <ul class="collapse list-unstyled" id="ministeriosSubmenu">
-                            <li>
-                                <a href="#"><i class="fas fa-user-tie"></i> Professores</a>
-                            </li>
-                            <li>
-                                <a href="#"><i class="fas fa-child"></i> Alunos</a>
-                            </li>
-                        </ul>
                 </li>
+                <li>
+                        <a href="{{ route('admin.menu.usuario.professores') }}">
+                            <i class="fas fa-chalkboard-teacher"></i> <span>Formadores</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.menu.usuario.alunos') }}">
+                            <i class="fas fa-child"></i> <span>Alunos</span>
+                        </a>
+                    </li>
+                     <li>
+                        <a href="{{ route('admin.menu.usuario.alunos-nao-matriculados') }}">
+                            <i class="fas fa-chalkboard-teacher"></i><span>Alunos Não Matriculados</span>
+                        </a>
+                    </li>
+                    
             </ul>
         </nav>
 
@@ -332,7 +331,6 @@
                 <div class="container-fluid">
                     <button type="button" id="sidebarCollapse" class="btn btn-success">
                         <i class="fas fa-bars"></i>
-                        <span class="ms-2 d-none d-sm-inline">Menu</span>
                     </button>
 
                     <div class="ms-auto d-flex align-items-center">
@@ -413,11 +411,14 @@
     </div>
 
     <!-- Additional Scripts -->
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

@@ -149,3 +149,45 @@
     
 </style>
 @endpush
+
+@if (session("provincia.store"))
+<script>
+   Swal.fire({
+      icon: 'success',
+      title: 'Província Criada Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
+   });
+</script>
+@endif
+
+@if ($errors->any())
+   <script>
+       Swal.fire({
+           icon: 'error',
+           title: 'Erro',
+           text: 'Verifique os Dados e Tente Novamente'
+       });
+   </script>
+@endif
+
+@if (session("provincia.update"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Província Editada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif
+@if (session("provincia.destroy"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Província Eliminada Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif

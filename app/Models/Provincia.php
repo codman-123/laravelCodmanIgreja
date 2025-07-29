@@ -17,7 +17,7 @@ class Provincia extends Model
     }
 
 
-    public function sede(){
+    public function sedes(){
         return $this->hasMany(Sede::class);
     }
 }

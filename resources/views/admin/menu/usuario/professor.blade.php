@@ -9,11 +9,11 @@
 
     <div class="row mb-4">
         <div class="col-12">
-            <h2 class="text-success fw-bold">Professor</h2>
+            <h2 class="text-success fw-bold">Formador</h2>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="#">Professor</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Professor</li>
+                    <li class="breadcrumb-item"><a href="#">Formador</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Formador</li>
                 </ol>
             </nav>
         </div>
@@ -21,19 +21,6 @@
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center">
-                <form method="GET" action="{{ route('admin.menu.usuario.index') }}" class="d-flex align-items-center">
-                    <input type="text" class="form-control me-2" placeholder="Pesquisar..." id="searchInput" name="search">
-                    <select class="form-select form-select-sm me-2" id="searchType" name="searchType">
-                        <option value="id">ID</option>
-                        <option value="name">Nome</option>
-                        <option value="email">Email</option>
-                    </select>
-                    <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="submit">
-                        <i class="fas fa-search me-1"></i> Pesquisar
-                    </button>
-                </form>
-            </div>
             
         </div>
         <div class="card-body">

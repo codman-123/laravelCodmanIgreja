@@ -1,5 +1,12 @@
-@extends('admin.layout')
-
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }else if(auth()->user()->nivel_acesso_id === 3){
+        $extends = 'professores.admin-professor';
+    }
+@endphp
+@extends($extends)
 @section('title', 'Dashboard - Presenças')
 
 @section('content')
@@ -10,26 +17,18 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('admin.menu.frequencia.index') }}">Presenças</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Gerenciar</li>
+                
+                @cannot('professor')
+                    <li class="breadcrumb-item"><a href="{{ route('admin.menu.frequencia_actividade.index') }}">Atividades</a></li>
+                @endcannot
             </ol>
         </nav>
     </div>
 </div>
 
-@if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
 
-@if (session('success'))
-    <div class="alert alert-success">
-        {{ session('success') }}
-    </div>
+@php $user = auth()->user(); @endphp
+    @if($user->nivel_acesso_id == 1 || $user->nivel_acesso_id == 2)
 @endif
 
 <!-- Formulário de Marcação de Presença em Massa -->
@@ -54,7 +53,6 @@
                     @enderror
                 </div>
                 <div class="col-md-4 mb-3">
-                    @php $user = auth()->user(); @endphp
                     @if($user->nivel_acesso_id == 3)
                         <label for="data_aula_mass" class="form-label">Dia da Aula</label>
                         <input type="date" class="form-control" id="data_aula_mass" name="data" value="{{ date('Y-m-d') }}" required>
@@ -129,6 +127,9 @@
         </form>
     </div>
 </div>
+
+{{-- Remover botão amarelo e bloco de atividades --}}
+{{-- @include('admin.menu.frequencia.frequencia_actividade') --}}
 
 @endsection
 

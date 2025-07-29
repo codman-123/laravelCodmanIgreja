@@ -23,7 +23,7 @@
                 <div class="row align-items-center">
                     <div class="col-md-8">
                         <h3 class="card-title">Província</h3>
-                        <p class="card-text">Você está monitorando 5 sedes nesta província</p>
+                        <p class="card-text">Existem {{$numeroDeSedes}} sedes nesta província</p>
                     </div>
                     <div class="col-md-4 text-end">
                         <i class="fas fa-map-marked-alt fa-4x opacity-50"></i>
@@ -42,7 +42,7 @@
                 <div>
                     <h6 class="text-muted">Total de Membros</h6>
                     <h3>5</h3>
-                    <p class="text-success"><i class="fas fa-arrow-up me-1"></i> 5 este mês</p>
+                    <p class="text-success"><i class="fas fa-arrow-up me-1"></i>{{$totalDeMembros}}</p>
                 </div>
                 <div class="icon-circle bg-success">
                     <i class="fas fa-users text-white"></i>
@@ -56,7 +56,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h6 class="text-muted">Sedas Ativas</h6>
-                    <h3>5/5</h3>
+                    <h3>{{$numeroDeSedesActivas}}/{{$numeroDeSedes}}</h3>
                     <p class="text-success">
                         <i class="fas fa-check-circle me-1"></i>
                         Todas ativas
@@ -77,7 +77,7 @@
                     <h3>5</h3>
                     <p class="text-warning">
                         <i class="fas fa-calendar-day me-1"></i>
-                       5 próximos
+                       {{ $totalDeActividades}}
                     </p>
                 </div>
                 <div class="icon-circle bg-warning">
@@ -129,7 +129,7 @@
         </div>
     </div>
 </div>
-
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 @push('dashboard-scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -137,7 +137,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Últimos 12 meses
     const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    const usuariosPorMeses = @json($usuariosPorMeses);
+    const actividadesPorMeses = @json($actividadesPorMeses);
+    
+    let usuarios = [];
+    for (let index = 0; index < usuariosPorMeses.length; index++) {
+        usuarios[index] = usuariosPorMeses[index].total;
+    }
 
+    let actividades = [];
+    for (let index = 0; index < actividadesPorMeses.length; index++) {
+        actividades[index] = actividadesPorMeses[index].total;
+    }
+   
     // Dados para o gráfico de crescimento
     const sedes = [
         { id: 1, nome: 'Sede Central', membros_count: 120 },
@@ -174,38 +186,13 @@ document.addEventListener('DOMContentLoaded', function() {
         type: 'line',
         data: {
             labels: meses,
-            datasets: crescimentoSedesData
+            datasets: [{
+                label : "Quantidade de Usuários Por Mês",
+                data: usuarios,
+             
+            }]
         },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'top',
-                },
-                tooltip: {
-                    mode: 'index',
-                    intersect: false,
-                }
-            },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    grid: {
-                        drawBorder: false
-                    },
-                    title: {
-                        display: true,
-                        text: 'Novos Membros'
-                    }
-                },
-                x: {
-                    grid: {
-                        display: false
-                    }
-                }
-            }
-        }
+       
     });
 
     // Distribuição por Sede Chart
@@ -213,10 +200,11 @@ document.addEventListener('DOMContentLoaded', function() {
     var distribuicaoChart = new Chart(distribuicaoCtx, {
         type: 'doughnut',
         data: {
-            labels: sedes.map(sede => sede.nome),
+            labels: meses,
             datasets: [{
-                data: sedes.map(sede => sede.membros_count),
-                backgroundColor: sedes.map(sede => getColorForSede(sede.id)),
+                
+                label : "Quantidade de Actividades Por Mês",
+                data: actividades,
                 borderWidth: 0
             }]
         },

@@ -1,16 +1,17 @@
-@extends('admin.layout')
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }else if(auth()->user()->nivel_acesso_id === 3){
+        $extends = 'professores.admin-professor';
+    }
+@endphp
+
+@extends($extends)
 
 @section('title', 'Dashboard - Avaliações')
 
 @section('content')
-
-<div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
-    @include('components.avaliacoes.excluir.excluir')
-    @include('admin.menu.avaliacoes.create.index')
-    @foreach ($avaliacoes as $avaliacao)
-        @include('admin.menu.avaliacoes.edit.index', ['avaliacao' => $avaliacao])
-    @endforeach
-</div>
 
 <div class="row mb-4">
     <div class="col-12">
@@ -18,7 +19,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="#">Avaliações</a></li>
-                <li class="breadcrumb-item active aria-current="page">Avaliações</li>
+                <li class="breadcrumb-item active" aria-current="page">Avaliações</li>
             </ol>
         </nav>
     </div>
@@ -26,26 +27,12 @@
 
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center">
-            <!-- Campo de pesquisa -->
-            <input type="text" class="form-control me-2" placeholder="Pesquisar..." id="searchInput">
-
-            <!-- Seletor de tipo de pesquisa -->
-            <select class="form-select form-select-sm me-2" id="searchType">
-                <option value="id">ID</option>
-                <option value="name">Nome</option>
-            </select>
-
-            <!-- Botão para pesquisa -->
-            <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="button" id="searchButton">
-                <i class="fas fa-search me-1"></i> Pesquisar
-            </button>
-        </div>
-
-        <button class="btn btn-success btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#modalCreateAvaliacao">
-            <i class="fas fa-plus me-1"></i> Adicionar +
-        </button>
-
+        {{-- O professor só adicionará uma avaliação caso tenha turmas para avaliar --}}
+        @if (auth()->user()->turmas()->count() > 0 && auth()->user()->nivel_acesso_id === 3 || \App\Models\Turma::whereSedeId(auth()->user()->sede_id)->count() > 0)
+            <a href="{{ route('admin.menu.avaliacao.create') }}" class="btn btn-success btn-sm">
+                <i class="fas fa-plus me-1"></i> Adicionar
+            </a>    
+        @endif
     </div>
     <div class="card-body">
         <div class="table-responsive">
@@ -53,35 +40,65 @@
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
+                        <th scope="col">Aluno</th>
+                        <th scope="col">Turma</th>
                         <th scope="col">Disciplina</th>
                         <th scope="col">Tipo de Avaliação</th>
-                        <th scope="col">Aluno</th>
-                        <th scope="col">Professor</th>
                         <th scope="col">Nota</th>
                         <th scope="col">Data</th>
-                        <th scope="col">Observações</th>
                         <th scope="col" class="text-center">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach ($avaliacoes as $avaliacao)
-                        <tr>
+                        <tr style="cursor: pointer;" onclick="window.location.href='{{ route('admin.menu.avaliacao.show', $avaliacao->id) }}'">
                             <td>{{ $avaliacao->id }}</td>
-                            <td>{{ $avaliacao->disciplina->nome ?? 'N/A' }}</td>
-                            <td>{{ $avaliacao->tipo_de_avaliacao }}</td>
-                            <td>{{ $avaliacao->aluno->nome ?? 'N/A' }}</td>
-                            <td>{{ $avaliacao->professor->nome ?? 'N/A' }}</td>
-                            <td>{{ $avaliacao->nota }}</td>
-                            <td>{{ $avaliacao->created_at->format('d/m/Y') }}</td>
-                            <td>{{ $avaliacao->descricao ?? 'Nenhuma' }}</td>
-                            <td class="d-flex justify-content-center align-items-center">
-                                <div class="dropdown action-dropdown">
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">
+                                        @if($avaliacao->aluno && $avaliacao->aluno->foto_perfil)
+                                            <img src="{{ asset('storage/' . $avaliacao->aluno->foto_perfil) }}" alt="Foto de Perfil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+                                        @else
+                                            {{ substr($avaliacao->aluno->name ?? 'A', 0, 1) }}{{ substr($avaliacao->aluno->sobrenome ?? '', 0, 1) }}
+                                        @endif
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">{{ $avaliacao->aluno->name ?? 'N/A' }} {{ $avaliacao->aluno->sobrenome ?? '' }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ $avaliacao->turma->nome ?? 'N/A' }}</td>
+                            <td>
+                                @if($avaliacao->turma && $avaliacao->turma->submodulo)
+                                    {{ $avaliacao->turma->submodulo->nome }}
+                                @else
+                                    <span class="text-muted">N/A</span>
+                                @endif
+                            </td>
+                            <td>{{ $avaliacao->tipoAvaliacao->nome ?? 'N/A' }}</td>
+                            <td>
+                                @if($avaliacao->nota)
+                                    <span class="nota-valor {{ $avaliacao->nota->valor >= 10 ? 'text-success' : 'text-danger' }}">
+                                        {{ $avaliacao->nota->valor }}
+                                    </span>
+                                @else
+                                    <span class="text-muted">N/A</span>
+                                @endif
+                            </td>
+                            <td>{{ $avaliacao->data_avaliacao ? \Carbon\Carbon::parse($avaliacao->data_avaliacao)->format('d/m/Y') : 'N/A' }}</td>
+                            <td class="text-center">
+                                <div class="dropdown action-dropdown" onclick="event.stopPropagation();">
                                     <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton{{ $avaliacao->id }}" data-bs-toggle="dropdown" aria-expanded="false">
                                         <i class="fas fa-ellipsis-v"></i>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton{{ $avaliacao->id }}">
                                         <li>
-                                            <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalEditAvaliacao-{{ $avaliacao->id }}">
+                                            <a class="dropdown-item" href="{{ route('admin.menu.avaliacao.show', $avaliacao->id) }}">
+                                                <i class="fas fa-eye me-2 text-info"></i> Ver Detalhes
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('admin.menu.avaliacao.edit', $avaliacao->id) }}">
                                                 <i class="fas fa-edit me-2 text-primary"></i> Editar
                                             </a>
                                         </li>
@@ -133,9 +150,70 @@
         color: #495057;
     }
 
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .text-truncate {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
     .badge {
         font-weight: 500;
         padding: 0.35em 0.65em;
     }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .nota-valor {
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .nota-valor.text-success {
+        color: #198754 !important;
+    }
+
+    .nota-valor.text-danger {
+        color: #dc3545 !important;
+    }
+
+    .aluno-info {
+        min-width: 200px;
+    }
+
+    .disciplina-badge {
+        background-color: #17a2b8 !important;
+        color: white !important;
+    }
 </style>
 @endpush
+
+@if(session('success_alert'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                icon: 'success',
+                title: 'Sucesso',
+                text: @json(session('success_alert')),
+                timer: 2000,
+                showConfirmButton: false
+            });
+        });
+    </script>
+@endif
+@if(session('error_alert'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro',
+                text: @json(session('error_alert')),
+            });
+        });
+    </script>
+@endif

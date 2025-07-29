@@ -22,12 +22,12 @@
 .myTeamSwiper {
     padding-bottom: 40px;
     overflow: hidden;
-    
+
     .swiper-pagination-bullet {
         background: $primary;
         opacity: 0.5;
     }
-    
+
     .swiper-pagination-bullet-active {
         opacity: 1;
     }
@@ -36,17 +36,17 @@
 .myActivitiesSwiper {
     padding: 20px 0 50px;
     overflow: hidden;
-    
+
     .card {
         margin: 0 auto;
         max-width: 350px;
         transition: transform 0.3s ease;
-        
+
         &:hover {
             transform: translateY(-5px);
         }
     }
-    
+
     .swiper-button-next,
     .swiper-button-prev {
         color: #fff;
@@ -57,32 +57,32 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        
+
         &::after {
             font-size: 20px;
             font-weight: bold;
         }
     }
-    
+
     .swiper-button-next {
         right: 10px;
     }
-    
+
     .swiper-button-prev {
         left: 10px;
     }
-    
+
     .swiper-pagination {
         bottom: 10px;
     }
-    
+
     .swiper-pagination-bullet {
         background: $primary;
         opacity: 0.5;
         width: 12px;
         height: 12px;
     }
-    
+
     .swiper-pagination-bullet-active {
         opacity: 1;
     }
@@ -111,7 +111,7 @@
 .btn-primary {
     background-color: $primary;
     border-color: $primary;
-    
+
     &:hover {
         background-color: darken($primary, 10%);
         border-color: darken($primary, 12%);

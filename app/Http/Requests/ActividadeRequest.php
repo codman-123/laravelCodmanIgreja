@@ -29,7 +29,7 @@ class ActividadeRequest extends FormRequest
             "horario_inicio" => "bail|required",
             "horario_fim" => "bail|required",
             "local" => "bail|required",
-            "sede_id" => "bail|required",
+            "sede_id" => "bail|nullable",
             "status" => "bail|required",
         ];
     }

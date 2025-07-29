@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\UserHome;
 
 use App\Http\Controllers\Controller;
+use App\Models\Actividade;
+use App\Models\Curso;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardUserController extends Controller
 {
@@ -16,11 +19,13 @@ class DashboardUserController extends Controller
     }
 
     Public function DashUserCursos(){
-        return view('users.perfil.curso');
+        $cursos = Curso::with(["modulos","submodulos","modulos"])->whereSedeId(Auth::user()->sede_id)->whereStatus(1)->get();
+        return view('users.perfil.curso',compact('cursos'));
     }
 
-    public function DashUserDetalhesCurso(){
-        return view('users.perfil.detalhesCursos');  
+    public function DashUserDetalhesCurso(string $id){
+        $curso = Curso::find($id); 
+        return view('users.perfil.detalhesCursos',compact('curso'));  
     }
 
     public function DashUserdetalhes(){
@@ -28,7 +33,9 @@ class DashboardUserController extends Controller
     }
 
     public function detalhesActidades(){
-        return view('users.perfil.detalhesActidades');
+        
+        $actividades = Actividade::whereSedeId(Auth::user()->sede_id)->whereStatus(1)->paginate(5);
+        return view('users.perfil.detalhesActidades',compact('actividades'));
     }
 
     public function etitarPerfil(){

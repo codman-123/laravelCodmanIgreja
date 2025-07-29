@@ -1,0 +1,132 @@
+@extends('admin.layout')
+
+@section('title', 'Dashboard - Submódulos')
+
+@section('content')
+
+    <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
+        @include('components.submodulo.modal_submodulo')
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="text-success fw-bold">Submódulos</h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Acadêmico</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Submódulos</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <!-- Botão para adicionar submódulo -->
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addSubmoduloModal">
+                <i class="fas fa-plus-circle me-1"></i> Novo Registro
+            </button>
+
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Nome</th>
+                            <th scope="col">Descrição</th>
+                            <th scope="col">Módulo</th>
+                            <th scope="col">Sede</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($submodulos as $submodulo)
+                            <tr>
+                                <td>{{ $submodulo->id }}</td>
+                                <td>{{ $submodulo->nome }}</td>
+                                <td>{{ Str::limit($submodulo->descricao, 50) }}</td>
+                                <td>{{ $submodulo->modulo->nome ?? 'N/A' }}</td>
+                                <td>{{ $submodulo->sede->nome ?? 'N/A' }}</td>
+                                <td>{{ $submodulo->status }}</td>
+                                <td class="d-flex justify-content-center align-items-center">
+                                    <div class="dropdown action-dropdown">
+                                        <button class="btn btn-sm btn-icon" type="button"
+                                            id="dropdownMenuButton{{ $submodulo->id }}" data-bs-toggle="dropdown"
+                                            aria-expanded="false">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end"
+                                            aria-labelledby="dropdownMenuButton{{ $submodulo->id }}">
+                                            <li>
+                                                <a class="dropdown-item"
+                                                    href="{{ route('admin.menu.submodulo.edit', $submodulo->id) }}">
+                                                    <i class="fas fa-edit me-2 text-primary"></i> Editar
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <form action="{{ route('admin.menu.submodulo.destroy', $submodulo->id) }}" method="POST" style="display:inline;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="dropdown-item text-danger" style="background: none; border: none; padding: 0; margin: 0;">
+                                                        <i class="fas fa-trash-alt me-2 text-danger"></i> Excluir
+                                                    </button>
+                                                </form>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="text-center">Nenhum submódulo encontrado</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@push('styles')
+    <style>
+        .action-dropdown .dropdown-menu {
+            min-width: 120px;
+        }
+
+        .action-dropdown .btn-icon {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .action-dropdown .btn-icon:hover {
+            background-color: #e9ecef;
+        }
+
+        .action-dropdown .dropdown-item {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .table th {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .badge {
+            font-weight: 500;
+            padding: 0.35em 0.65em;
+        }
+    </style>
+@endpush

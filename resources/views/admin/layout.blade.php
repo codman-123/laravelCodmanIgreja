@@ -6,11 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Painel Administrativo - Igreja')</title>
+    <title>@yield('title', 'Painel Administrativo - Igreja Graça')</title>
 
     <!-- Vite Assets -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="{{ asset('dataTable/dataTables.bootstrap5.min.css') }}">
+
 
     @stack('styles')
 </head>
@@ -19,133 +25,94 @@
     <div class="wrapper">
         <!-- Sidebar -->
         <nav id="sidebar" class="active">
-            <div class="sidebar-header text-center">
-                <img src="{{ asset('img/igreja.jpg') }}" alt="Logo Igreja" class="sidebar-logo" width="100">
+            <div class="sidebar-header">
+               
+                    <h3>Igreja Graça</h3>
+                    <div class="logo-small">IG</div>
+               
             </div>
 
             <ul class="list-unstyled components">
-                <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
-                    <a href=""><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
-                </li>
-
-                <li>
-                    @cannot('professor', auth()->user())
+                    
                     <li>
                         <a href="{{ route('admin.menu.usuario.index') }}"><i class="fas fa-users"></i> Utilizador</a>
                     </li>
-                @endcannot
-
-                </li>
-                <li>
-                    <a href="#cultoSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
-                        <i class="fas fa-church"></i> <span>Acadêmico</span>
-                    </a>
-                    <ul class="collapse list-unstyled" id="cultoSubmenu">
-                        @cannot('professor', auth()->user())
-                            <li>
-                                <a href="{{ route('admin.menu.curso.index') }}"><i class="fas fa-book"></i> Cursos</a>
-                            </li>
-                            <li>
-                                <a href="#"><i class="fas fa-chalkboard-teacher"></i> Disciplinas</a>
-                            </li>
-                            <li>
-                                <a href="{{ route('admin.menu.turma.index') }}"><i class="fas fa-users"></i> Turmas</a>
-                            </li>
-                            <li>
-                                <a href="#"><i class="fas fa-clipboard-list"></i> Matrículas</a>
-                            </li>
-                             <li>
-                                <a href="{{ route('admin.menu.modulo.index')}}"><i class="fas fa-clipboard-list"></i>Módulos</a>
-                            </li>
-                        @endcannot
-                    </ul>
-                </li>
-
-                <li>
-                    <a href="{{ route('admin.menu.avaliacao.index') }}">
-                        <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
-                    </a>
-                </li>
-
-                @cannot('professor', auth()->user())
+                
                     <li>
-                        <a href="{{ route('admin.menu.actividade.index') }}">
-                            <i class="fas fa-clipboard"></i> <span>Atividades</span>
+                        <a href="#cultoSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                            <i class="fas fa-church"></i> <span>Acadêmico</span>
                         </a>
-
+                        <ul class="collapse list-unstyled" id="cultoSubmenu">
+                                <li>
+                                    <a href="{{ route('admin.menu.curso.index') }}"><i class="fas fa-book"></i> Cursos</a>
+                                </li>
+                              
+                                <li>
+                                    <a href="{{ route('admin.menu.turma.index') }}"><i class="fas fa-users"></i> Turmas</a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.menu.matricula.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Matrículas</a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.menu.modulo.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Módulos</a>
+                                </li>
+                                 <li>
+                                    <a href="{{ route('admin.menu.departamento.index') }}"><i
+                                            class="fas fa-user-graduate"></i> Departamentos</a>
+                                </li>
+                                 <li>
+                                    <a href="{{ route('admin.menu.grupo.index') }}"><i
+                                            class="fas fa-user-graduate"></i>Grupos</a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.menu.alunos.documentos.index') }}"><i
+                                            class="fas fa-user-graduate"></i>Documentos dos Alunos</a>
+                                </li>
+                        </ul>
                     </li>
-                @endcannot
-                <li>
-                    <a href="{{ route('admin.relatorios.index') }}">
-                        <i class="fas fa-file-alt"></i> <span>Relatórios</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="{{ route('admin.menu.frequencia.index') }}">
-                        <i class="fas fa-clipboard"></i> <span>Frequência</span>
-                    </a>
-                </li>
-
-
-                @cannot('professor', auth()->user())
                     <li>
-                        <a href="{{ route('admin.menu.provincia.index') }}">
-                            <i class="fas fa-map-marker-alt"></i> <span>Províncias</span>
+                        <a href="{{ route('admin.menu.avaliacao.index') }}">
+                            <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
                         </a>
                     </li>
-
-                    <li>
-                        <a href="{{ route('admin.menu.municipio.index') }}">
-                            <i class="fas fa-map-pin"></i> <span>Municípios</span>
-                        </a>
-
-                    </li>
-
-                    <li>
-                        <a href="{{ route('admin.menu.sede.index') }}">
-                            <i class="fas fa-map-pin"></i> <span>Sede</span>
-                        </a>
-
-                    </li>
-                @endcannot
-
-                <li>
-                    <a href="#ministeriosSubmenu" data-bs-toggle="collapse" aria-expanded="false"
-                        class="dropdown-toggle">
-                        <i class="fas fa-users-cog"></i> <span>Usuários</span>
-                    </a>
                     @cannot('professor', auth()->user())
-                        <ul class="collapse list-unstyled" id="ministeriosSubmenu">
-                            <li>
-                                <a href="#"><i class="fas fa-user-shield"></i> Sub-admin</a>
-                            </li>
-                            <li>
-                                <a href="{{ route('admin.menu.usuario.professores') }}">
-                                    <i class="fas fa-map-pin"></i> <span>Professor</span>
-                                </a>
-
-                            </li>
-                            <li>
-                                <a href="{{ route('admin.menu.usuario.alunos') }}">
-                                    <i class="fas fa-child"></i> Alunos
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#"><i class="fas fa-child"></i> Nível De Acesso</a>
-                            </li>
-                        </ul>
-                    @else
-                        <ul class="collapse list-unstyled" id="ministeriosSubmenu">
-                            <li>
-                                <a href="{{ route('admin.menu.usuario.meus-alunos') }}">
-                                    <i class="fas fa-users"></i> <span>Meus Alunos</span>
-                                </a>
-                            </li>
-                        </ul>
+                        <li>
+                            <a href="{{ route('admin.menu.actividade.index') }}">
+                                <i class="fas fa-clipboard"></i> <span>Atividades</span>
+                            </a>
+                        </li>
                     @endcannot
-                </li>
-
+                    <li>
+                        <a href="{{ route('admin.menu.submodulo.index') }}"><i class="fas fa-users"></i> Submodulo</a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.menu.frequencia.index') }}">
+                            <i class="fas fa-clipboard"></i> <span>Frequência</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.menu.usuario.professores') }}">
+                            <i class="fas fa-chalkboard-teacher"></i> <span>Formadores</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.menu.usuario.alunos') }}">
+                            <i class="fas fa-child"></i> <span>Alunos</span>
+                        </a>
+                    </li>
+                     <li>
+                        <a href="{{ route('admin.menu.usuario.alunos-nao-matriculados') }}">
+                            <i class="fas fa-chalkboard-teacher"></i><span>Alunos Não Matriculados</span>
+                        </a>
+                    </li>
+                     <li>
+                        <a href="{{ route('admin.menu.usuario.secretarios') }}">
+                            <i class="fas fa-chalkboard-teacher"></i> <span>Secretários</span>
+                        </a>
+                    </li>
+                
             </ul>
         </nav>
 
@@ -260,8 +227,13 @@
                         <div class="dropdown">
                             <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
                                 id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <img src="{{  auth()->user()->foto_perfil == null ? asset('unknow.jpg')  : asset('storage/'.auth()->user()->foto_perfil ) }}" alt="Admin" class="rounded-circle me-2" width="40">
-                                <span>{{ auth()->user()->name}}</span>
+                                <img src="{{ auth()->check() && auth()->user()->foto_perfil ? asset(auth()->user()->foto_perfil) : 'https://ui-avatars.com/api/?name=' . urlencode(auth()->check() ? (auth()->user()->name . ' ' . auth()->user()->sobrenome) : 'Visitante') . '&background=198754&color=fff' }}"
+                                    alt="Perfil" class="rounded-circle me-2" width="40">
+                                <span>
+                                    @if(auth()->check())
+                                        {{ auth()->user()->name }} {{ auth()->user()->sobrenome }}
+                                    @endif
+                                </span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
                                 <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu
@@ -286,9 +258,53 @@
 
     <!-- Additional Scripts -->
     @stack('scripts')
+    
 
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- jQuery + DataTables JS + SweetAlert2 -->
+    <script src="{{ asset('jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('dataTable/jquery.dataTables.min.js')  }}"></script>
+    <script src="{{ asset('dataTable/dataTables.bootstrap5.min.js') }}"></script>
+    <script src="{{ asset('swalert/sweetalert2@11.js') }}"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('#myTable').DataTable();
+        });
+        $('table').attr('id', 'myTable');
+    </script>
+
+    @if (session('error'))
+        <script>
+            Swal.fire({
+                title: 'Erro',
+                text: '{{ session("error") }}',
+                icon: 'error',
+                width: 400,
+                heightAuto: false,
+                showConfirmButton: false,
+                timer: 5000,
+            });
+        </script>
+    @endif
+
+    @if (session('success_alert'))
+        <script>
+            Swal.fire({
+                title: 'Sucesso',
+                text: '{{ session("success") }}',
+                icon: 'success',
+                width: 400,
+                heightAuto: false,
+                showConfirmButton: false,
+                timer: 5000,
+            });
+        </script>
+    @endif
+
     <script>
         $(document).ready(function() {
             $('.select2').select2({
@@ -296,9 +312,66 @@
                 placeholder: 'Selecione',
                 language: 'pt-BR'
             });
+
+            // SweetAlert2 para mensagens de sucesso
+            @if (session('success_alert'))
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Sucesso!',
+                    text: '{{ session('success_alert') }}',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#28a745'
+                });
+            @endif
+
+            // SweetAlert2 para mensagens de erro
+            @if (session('error_alert'))
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Erro!',
+                    text: '{{ session('error_alert') }}',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#dc3545'
+                });
+            @endif
+
+            // SweetAlert2 para erros de validação
+            @if ($errors->any())
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Atenção!',
+                    html: `
+                        <ul class="text-left">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    `,
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#ffc107'
+                });
+            @endif
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            @if (session('success'))
+                Swal.fire({
+                    icon: 'success',
+                    text: @json(session('success')),
+                    timer: 2500,
+                    showConfirmButton: false
+                });
+            @endif
+            @if (session('error'))
+                Swal.fire({
+                    icon: 'error',
+                    text: @json(session('error')),
+                    timer: 3500,
+                    showConfirmButton: false
+                });
+            @endif
         });
     </script>
-
 </body>
 
 </html>

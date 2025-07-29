@@ -1,8 +1,19 @@
-@extends('admin.layout')
+@php
+    $extends = 'admin.layout';
+    if (auth()->user()->nivel_acesso_id === 2){
+        $extends = 'secretario.admin-secretario';
+    }else if(auth()->user()->nivel_acesso_id === 3){
+        $extends = 'professores.admin-professor';
+    }
+@endphp
 
+@extends($extends)
 @section('title', 'Dashboard - Usuário')
 
 @section('content')
+
+
+<link style="display: none" rel="stylesheet" href="{{ asset('js/dataTables/datatables.min.css')}}">
 <div class="container-fluid d-flex flex-column justify-content-center align-items-center mt-4 mb-4">
     @include('components.usuario.usuario.excluir.excluir')
     @include('components.usuario.usuario.modal_usuario')
@@ -10,57 +21,34 @@
 
 <div class="row mb-4">
     <div class="col-12">
-        <h2 class="text-success fw-bold">Usuários</h2>
+        <h2 class="text-success fw-bold">{{ $type ?? "Usuários"}}</h2>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('admin.menu.usuario.index') }}">Usuários</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('admin.menu.usuario.index') }}">{{ $type ?? "Usuários"}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Listagem</li>
             </ol>
         </nav>
     </div>
 </div>
 
-@if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
-
-@if (session('success'))
-    <div class="alert alert-success">
-        {{ session('success') }}
-    </div>
-@endif
-
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center">
-            <!-- Formulário de pesquisa -->
-            <form action="{{ route('admin.menu.usuario.index') }}" method="GET" class="d-flex align-items-center">
-                <input type="text" name="search" class="form-control me-2" placeholder="Pesquisar..." id="searchInput" value="{{ request('search') }}">
-                <select name="search_type" class="form-select form-select-sm me-2" id="searchType">
-                    <option value="id" {{ request('search_type') == 'id' ? 'selected' : '' }}>ID</option>
-                    <option value="name" {{ request('search_type') == 'name' ? 'selected' : '' }}>Nome</option>
-                    <option value="email" {{ request('search_type') == 'email' ? 'selected' : '' }}>Email</option>
-                </select>
-                <button class="btn btn-primary btn-sm d-flex flex-row align-items-center" type="submit" id="searchButton">
-                    <i class="fas fa-search me-1"></i> Pesquisar
-                </button>
-            </form>
-        </div>
 
         <!-- Botão para criar novo usuário -->
-        <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalUsuario">
-            <i class="fas fa-plus me-1"></i> Novo Usuário
+        <button class="btn btn-success " data-bs-toggle="modal" data-bs-target="#modalUsuario">
+            <i class="fas fa-plus me-1"></i> Adicionar {{ $type  != null ? ($type == "Aluno Não Matriculados" ? "Aluno" : $type ) :  "Usuário"}}
         </button>
+
+        @if (request()->fullUrl() == route('admin.menu.usuario.alunos-nao-matriculados'))
+               <!-- Botão para matrícula em lote no caso de rota de aluno não matriculados -->
+            <a href="{{ route('admin.menu.matricula.lote') }}" class="btn btn-primary btn">
+                <i class="fas fa-users me-1"></i> Matrícular
+            </a>
+        @endif
     </div>
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table table-hover">
+            <table class="table table-hover" id="myUserTable">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
@@ -102,12 +90,15 @@
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton{{ $usuario->id }}">
                                         <li>
-                                            <a class="dropdown-item" href="{{ route('admin.menu.usuario.edit', $usuario->id) }}">
+                                           
+                                            <button type="button" data-user='@json($usuario)' class="dropdown-item" onclick="UpdateUser(this,'{{ route('admin.menu.usuario.update',[$usuario->id ])}}')" data-bs-target="#modalUsuario" data-bs-toggle="modal">
                                                 <i class="fas fa-edit me-2 text-primary"></i> Editar
-                                            </a>
+                                            </button>
                                         </li>
                                         <li>
-                                            @include('components.usuario.usuario.excluir.botao_excluir', ['usuario' => $usuario])
+                                            <button type="button"  class="dropdown-item" onclick="deletarUsuario('{{ $usuario->name.' '.$usuario->sobrenome}}','{{ route('admin.menu.usuario.destroy',[$usuario->id ])}}')" data-bs-target="#modalExclusaoUser" data-bs-toggle="modal">
+                                                <i class="fas fa-trash me-2 text-secondary"></i> Excluir
+                                            </button>
                                         </li>
                                     </ul>
                                 </div>
@@ -124,6 +115,38 @@
         </div>
     </div>
 </div>
+{{-- Script do update do User via Modal  --}}
+<script>
+    function toggleNivelAcademico() {
+        var nivelAcesso = document.getElementById('nivel_acesso_id').value;
+        var block = document.getElementById('nivelAcademicoBlock');
+        if (nivelAcesso == '4') {
+            block.style.display = '';
+            document.getElementById('nivel_academico_id').setAttribute('required', 'required');
+        } else {
+            block.style.display = 'none';
+            document.getElementById('nivel_academico_id').removeAttribute('required');
+            document.getElementById('nivel_academico_id').value = '';
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('nivel_acesso_id').addEventListener('change', toggleNivelAcademico);
+        toggleNivelAcademico(); // Executa ao carregar para manter o estado correto
+    
+    });
+
+    
+</script>
+
+<script src="{{ asset("js/cruds_sac.js")}}"></script>
+<script src="{{ asset('js/datatables.min.js')}}"></script>
+<script src="{{ asset('js/sweetalert2.js')}}"></script>
+<script>
+    $(document).ready(function(){
+        $('#myUserTable').DataTable({
+        });
+    });
+</script>
 @endsection
 
 @push('styles')
@@ -165,3 +188,45 @@
     }
 </style>
 @endpush
+
+@if (session("usuario.store"))
+<script>
+   Swal.fire({
+      icon: 'success',
+      title: 'Usuário Criado Com Sucesso !',
+      timer: 1500,
+      showConfirmButton: false
+   });
+</script>
+@endif
+
+@if ($errors->any())
+   <script>
+       Swal.fire({
+           icon: 'error',
+           title: 'Erro',
+           text: 'Verifique os Dados e Tente Novamente'
+       });
+   </script>
+@endif
+
+@if (session("usuario.update"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'usuario Editado Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif
+@if (session("usuario.destroy"))
+   <script>
+       Swal.fire({
+          icon: 'success',
+          title: 'Usuário Eliminado Com Sucesso!',
+          timer: 1500,
+          showConfirmButton: false
+       });
+   </script>
+@endif
