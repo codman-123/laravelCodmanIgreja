@@ -10,8 +10,8 @@ Route::prefix('inicio')->group(function () {
         Route::get('/perfil', [App\Http\Controllers\UserHome\UserHomeController::class, 'perfil'])->name('perfil');
         Route::get('/actividades', [App\Http\Controllers\UserHome\UserHomeController::class, 'actividades'])->name('actividades');
         Route::get('/cursos', [App\Http\Controllers\UserHome\UserHomeController::class, 'cursos'])->name('cursos');
-        Route::get('/detalhes/activides', [App\Http\Controllers\UserHome\UserHomeController::class, 'detalhesactivides'])->name('detalhesactivides');
-        Route::get('/detalhes/cursos', [App\Http\Controllers\UserHome\UserHomeController::class, 'detalhesCursos'])->name('detalhesCursos');
+        Route::get('/detalhes/activides/{id}', [App\Http\Controllers\UserHome\UserHomeController::class, 'detalhesactivides'])->name('detalhesactivides');
+        Route::get('/detalhes/cursos/{id}', [App\Http\Controllers\UserHome\UserHomeController::class, 'detalhesCursos'])->name('detalhesCursos');
         Route::get('/sobre-acerca', [App\Http\Controllers\UserHome\UserHomeController::class, 'sobreAcerca'])->name('sobreAcerca');
     });
 });

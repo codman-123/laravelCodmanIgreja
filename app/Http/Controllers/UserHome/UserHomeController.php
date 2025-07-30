@@ -24,13 +24,16 @@ class UserHomeController extends Controller
         return view('users.paginaPricipal.cursos',compact('cursos'));
     }
 
-    public function detalhesactivides(){
-        return view('users.paginaPricipal.detalhesactivides');
+    public function detalhesactivides($id){
+        $actividade = Actividade::findOrFail($id);
+        return view('users.paginaPricipal.detalhesactivides',compact('actividade'));
     }
 
-    public function detalhesCursos()
+    public function detalhesCursos($id)
     {
-        return view('users.paginaPricipal.detalhesCursos', );
+        $curso = Curso::with(['modulos.submodulos', 'turmas'])->findOrFail($id);
+        return view('users.paginaPricipal.detalhesCursos', compact('curso'));
+            
     }
 
 

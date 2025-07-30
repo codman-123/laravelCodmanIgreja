@@ -46,7 +46,7 @@
                                                 </ul>
                                             </div>
                                             <div class="card-footer bg-transparent border-0 pt-0">
-                                                <a href="#" class="btn btn-primary w-100 rounded-pill py-2">
+                                                <a href="{{ route('homeUser.detalhesactivides',$at->id) }}" class="btn btn-primary w-100 rounded-pill py-2">
                                                     Saiba mais <i class="bi bi-arrow-right ms-2"></i>
                                                 </a>
                                             </div>
