@@ -324,60 +324,7 @@
         </div>
     </nav>
 
-    <!--
-   
-    <div id="mainCarousel" class="carousel slide main-carousel" data-bs-ride="carousel" data-bs-interval="5000">
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        </div>
 
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <img src="#" class="d-block w-100" alt="Juventude com Propósito">
-                <div class="carousel-overlay">
-                    <div class="carousel-content">
-                        <h2>Bem-vindos à Juventude com Propósito</h2>
-                        <p>Transformando vidas através da fé, comunhão e propósito. Junte-se a nós nesta jornada de crescimento espiritual.</p>
-                        <a href="#" class="carousel-btn">Conheça Nossas Atividades</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="carousel-item">
-                <img src="#" class="d-block w-100" alt="Cursos e Formação">
-                <div class="carousel-overlay">
-                    <div class="carousel-content">
-                        <h2>Cursos de Formação Espiritual</h2>
-                        <p>Desenvolva sua fé através dos nossos cursos especializados. Aprenda, cresça e compartilhe conhecimento.</p>
-                        <a href="#" class="carousel-btn">Ver Cursos Disponíveis</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="carousel-item">
-                <img src="#" class="d-block w-100" alt="Comunidade Jovem">
-                <div class="carousel-overlay">
-                    <div class="carousel-content">
-                        <h2>Uma Comunidade Unida</h2>
-                        <p>Faça parte de uma família que se apoia mutuamente. Encontre amizades verdadeiras e propósito de vida.</p>
-                        <a href="#" class="carousel-btn">Saiba Mais Sobre Nós</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Próximo</span>
-        </button>
-    </div>
--->
 
     <!-- Conteúdo Principal -->
     <div class="container-fluid p-4">

@@ -1,6 +1,7 @@
 @extends('users.layout')
 @section('title', 'Inicio')
 @section('conteudo')
+@include('users.carouselInicio')
     <!-- Hero Section -->
     <section class="hero-section">
         <div class="hero-bg"></div>
@@ -181,5 +182,5 @@
             </div>
         </div>
     </section>
-    
+
 @endsection
