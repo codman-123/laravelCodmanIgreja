@@ -1,88 +1,100 @@
 @extends('users.layout')
+
 @section('title', 'Cursos Disponíveis')
 @section('conteudo')
-<section class="hero-section">
-    <div class="hero-bg"></div>
-    <div class="container position-relative" style="z-index: 1;">
-        <div class="row justify-content-center">
-            <div class="col-lg-8 text-center">
-                <h1 class="display-4 fw-bold mb-4">Conheça Nossos Cursos</h1>
-                <p class="lead mb-3">
-                    Amplie seu conhecimento com nossos cursos voltados para a formação cristã e desenvolvimento pessoal. Participe, cresça e compartilhe.
-                </p>
+    <section class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="container position-relative" style="z-index: 1;">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h1 class="display-4 fw-bold mb-4 text-dark">Conheça Nossos Cursos</h1>
+                    <p class="lead mb-3 text-dark-50">
+                        Amplie seu conhecimento com nossos cursos voltados para a formação cristã e desenvolvimento pessoal. Participe, cresça e compartilhe.
+                    </p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<div class="container py-5">
-    <div class="row">
-        @foreach([
-            [
-                'titulo' => 'Curso de Teologia Pastoral',
-                'descricao' => 'Explore os fundamentos da ação pastoral cristã à luz das Sagradas Escrituras e do Magistério da Igreja.',
-                'duracao' => '10 horas',
-                'tag' => 'Teologia'
-            ],
-            [
-                'titulo' => 'Formação Litúrgica para Ministros',
-                'descricao' => 'Aprenda sobre a simbologia e estrutura da liturgia católica, com foco na atuação dos ministros leigos.',
-                'duracao' => '15 horas',
-                'tag' => 'Liturgia'
-            ],
-            [
-                'titulo' => 'Liderança Cristã na Comunidade',
-                'descricao' => 'Desenvolva habilidades de liderança baseadas em valores evangélicos, para atuar em grupos e pastorais.',
-                'duracao' => '8 horas',
-                'tag' => 'Liderança'
-            ],
-            [
-                'titulo' => 'Catequese para Adolescentes',
-                'descricao' => 'Metodologias, dinâmicas e espiritualidade voltadas para catequistas que atuam com jovens.',
-                'duracao' => '12 horas',
-                'tag' => 'Catequese'
-            ],
-            [
-                'titulo' => 'Introdução à Sagrada Escritura',
-                'descricao' => 'Entenda a estrutura, contextos e mensagens principais da Bíblia, desde Gênesis ao Apocalipse.',
-                'duracao' => '6 horas',
-                'tag' => 'Bíblia'
-            ],
-            [
-                'titulo' => 'Evangelização Digital',
-                'descricao' => 'Descubra como evangelizar utilizando as redes sociais e ferramentas online com criatividade e fé.',
-                'duracao' => '5 horas',
-                'tag' => 'Mídia'
-            ],
-        ] as $curso)
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card h-100 border-success bg-white">
-                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0">{{ $curso['titulo'] }}</h5>
-                    <span class="badge bg-light text-success">Curso</span>
-                </div>
-                <div class="card-body">
-                    <p class="card-text">{{ $curso['descricao'] }}</p>
-                    <div class="activity-meta mt-3">
-                        <span class="badge bg-success bg-opacity-10 text-success me-2">
-                            <i class="fas fa-tag me-1"></i> {{ $curso['tag'] }}
-                        </span>
-                        <span class="badge bg-success bg-opacity-10 text-success">
-                            <i class="fas fa-clock me-1"></i> {{ $curso['duracao'] }}
-                        </span>
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent d-flex justify-content-between">
-                    <a href="#" class="btn btn-outline-success btn-sm">
-                        <i class="fas fa-eye me-1"></i> Ver
-                    </a>
-                    <a href="#" class="btn btn-success btn-sm">
-                        <i class="fas fa-edit me-1"></i> Inscrição
-                    </a>
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="display-5 fw-bold mb-3 text-primary">Nossos Cursos</h2>
+                    <p class="lead text-muted">Programas de formação espiritual para todos os níveis de conhecimento.</p>
                 </div>
             </div>
+
+            <!-- Seção estática para os 3 primeiros cursos -->
+            <div class="row mb-5 g-4">
+                @foreach ($cursos->take(3) as $cs)
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm h-100 overflow-hidden">
+                            <div class="position-relative">
+                                @if($cs->capa && file_exists(public_path('storage/' . $cs->capa)))
+                                    <img src="{{ asset('storage/' . $cs->capa) }}" class="card-img-top" alt="{{ $cs->nome }}" style="object-fit: cover; height: 200px;">
+                                @else
+                                    <img src="{{ asset('img/placeholder.jpg') }}" class="card-img-top" alt="Imagem padrão" style="object-fit: cover; height: 200px;">
+                                @endif
+                                <div class="position-absolute top-0 end-0 bg-primary text-white px-3 py-1 small fw-bold rounded-bl">
+                                    {{ $cs->status }}
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold text-primary">{{ $cs->nome }}</h5>
+                                <p class="card-text text-muted">{{ Str::limit($cs->descricao, 60) }}</p>
+                                <ul class="list-unstyled mt-3">
+                                    <li class="mb-2"><i class="bi bi-clock-fill text-primary me-2"></i> {{ $cs->duracao }}</li>
+                                    <li><i class="bi bi-calendar-week text-primary me-2"></i> Início: {{ $cs->data_inicio }}</li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="#" class="btn btn-primary w-100 rounded-pill py-2">
+                                    Saiba mais <i class="bi bi-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <!-- Carrossel para cursos adicionais (se houver mais de 3) -->
+            @if ($cursos->count() > 3)
+                <div class="swiper myCoursesSwiper position-relative py-3">
+                    <div class="swiper-wrapper pb-4">
+                        @foreach ($cursos->skip(3) as $cs)
+                            <div class="swiper-slide">
+                                <div class="card border-0 shadow-sm h-100 overflow-hidden">
+                                    <div class="position-relative">
+                                        <img src="{{ asset('storage/' . $cs->capa) }}" class="card-img-top" alt="{{ $cs->nome }}" style="object-fit: cover; height: 200px;">
+                                        <div class="position-absolute top-0 end-0 bg-primary text-white px-3 py-1 small fw-bold rounded-bl">
+                                            {{ $cs->status }}
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold text-primary">{{ $cs->nome }}</h5>
+                                        <p class="card-text text-muted">{{ Str::limit($cs->descricao, 60) }}</p>
+                                        <ul class="list-unstyled mt-3">
+                                            <li class="mb-2"><i class="bi bi-clock-fill text-primary me-2"></i> {{ $cs->duracao }}</li>
+                                            <li><i class="bi bi-calendar-week text-primary me-2"></i> Início: {{ $cs->data_inicio }}</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-footer bg-transparent border-0 pt-0">
+                                        <a href="#" class="btn btn-primary w-100 rounded-pill py-2">
+                                            Saiba mais <i class="bi bi-arrow-right ms-2"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                    <!-- Navegação -->
+                    <div class="swiper-button-next bg-white text-primary rounded-circle shadow-sm"></div>
+                    <div class="swiper-button-prev bg-white text-primary rounded-circle shadow-sm"></div>
+                    <!-- Paginação -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            @endif
         </div>
-        @endforeach
-    </div>
-</div>
+    </section>
 @endsection

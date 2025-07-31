@@ -243,6 +243,9 @@
                         <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
                     </a>
                 </li>
+                <li>
+                    <a href="#"><i class="fas fa-clipboard-list"></i> <span>Frequência</span></a>
+                </li>
                 {{-- Apenas Professores que possuam turmas podem marcar presencas--}}
                 @if (auth()->user()->turmas()->count() > 0)
                     <li>
