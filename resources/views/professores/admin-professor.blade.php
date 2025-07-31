@@ -255,9 +255,13 @@
                     </li>
                 @endif
                 <li>
+<<<<<<< HEAD
+                    <a href="#"><i class="fas fa-clipboard-list"></i> <span>Frequência</span></a>
+=======
                     <a href="{{ route('admin.menu.usuario.meus-alunos') }}">
                         <i class="fas fa-users"></i> <span>Meus Alunos</span>
                     </a>
+>>>>>>> ec591e5dcde29e2d731918d00c38cc3043e30b6f
                 </li>
             </ul>
         </nav>

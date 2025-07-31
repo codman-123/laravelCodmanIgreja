@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
     <title>@yield('title')</title>
+
     <!-- Vite Assets -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 
     <style>
-        /* Estilos personalizados */
+        /* ===== ESTILOS PERSONALIZADOS ===== */
         .profile-circle {
             width: 40px;
             height: 40px;
             border-radius: 50%;
             background-color: #198754;
-            /* Verde Bootstrap */
             color: white;
             display: flex;
             align-items: center;
@@ -46,6 +44,162 @@
             border-radius: 30px;
         }
 
+        /* ===== CAROUSEL STYLES ===== */
+        .main-carousel {
+            margin-top: 76px; /* Altura da navbar fixa */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-item {
+            height: 500px; /* Altura fixa para consistência */
+            position: relative;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                rgba(0, 0, 0, 0.4) 0%,
+                rgba(0, 0, 0, 0.2) 50%,
+                rgba(0, 0, 0, 0.4) 100%
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-content {
+            text-align: center;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+
+        .carousel-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-btn {
+            background-color: #198754;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            color: white;
+        }
+
+        .carousel-btn:hover {
+            background-color: #157347;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 135, 84, 0.4);
+            color: white;
+        }
+
+        .carousel-indicators {
+            bottom: 20px;
+        }
+
+        .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 5px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-indicators .active {
+            background-color: #198754;
+            transform: scale(1.2);
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(25, 135, 84, 0.8);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-control-prev {
+            left: 20px;
+        }
+
+        .carousel-control-next {
+            right: 20px;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            background-color: rgba(25, 135, 84, 1);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 400px;
+            }
+
+            .carousel-content h2 {
+                font-size: 2rem;
+            }
+
+            .carousel-content p {
+                font-size: 1rem;
+            }
+
+            .carousel-control-prev,
+            .carousel-control-next {
+                width: 50px;
+                height: 50px;
+            }
+
+            .carousel-control-prev {
+                left: 10px;
+            }
+
+            .carousel-control-next {
+                right: 10px;
+            }
+        }
+
+        /* ===== OUTROS ESTILOS ===== */
         .pricing-card {
             transition: transform 0.3s ease;
         }
@@ -91,7 +245,6 @@
             color: white;
         }
 
-        /* Fundo para o menu aberto no mobile */
         .navbar-collapse.show {
             position: absolute;
             top: 100%;
@@ -111,6 +264,13 @@
         .navbar {
             position: relative;
         }
+
+        .circular-img {
+            border-radius: 50%;
+            object-fit: cover;
+            width: 40px;
+            height: 40px;
+        }
     </style>
 </head>
 
@@ -119,9 +279,7 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
         <div class="container">
             <a class="navbar-brand" href="#">
-                <img src="https://tailwindui.com/plus/img/logos/mark.svg?color=indigo&shade=600" alt="Logo"
-                    height="32">
-                <span class="ms-2 fw-bold text-success">Igreja Graça</span>
+                <img src="{{ asset('img/igreja.jpg') }}" alt="Logo" class="circular-img" height="40">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -140,7 +298,6 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('homeUser.sobreAcerca') }}">Contactos/Acerca</a>
                     </li>
-
                 </ul>
 
                 @guest
@@ -148,21 +305,17 @@
                         <a href="{{ route('auth.login') }}" class="btn btn-outline-success me-2">Entrar</a>
                     </div>
                 @endguest
+
                 @auth
                     <div class="d-flex align-items-center">
                         <div class="dropdown me-3">
-                            <div class="d-flex align-items-center" role="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">
+                            <div class="d-flex align-items-center" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <div class="profile-circle">BS</div>
                             </div>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="{{ route('homeUser.perfil') }}"><i
-                                            class="bi bi-person me-2"></i>Perfil</a></li>
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-                                <li><a class="dropdown-item" href="{{ route('auth.logout') }}"><i
-                                            class="bi bi-box-arrow-in-right me-2"></i>Logout</a></li>
+                                <li><a class="dropdown-item" href="{{ route('homeUser.perfil') }}"><i class="bi bi-person me-2"></i>Perfil</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ route('auth.logout') }}"><i class="bi bi-box-arrow-in-right me-2"></i>Logout</a></li>
                             </ul>
                         </div>
                     </div>
@@ -172,6 +325,8 @@
     </nav>
 
 
+
+    <!-- Conteúdo Principal -->
     <div class="container-fluid p-4">
         @yield('conteudo')
     </div>
@@ -190,12 +345,9 @@
                 <div class="col-md-4 mb-4 mb-md-0 text-center">
                     <h5 class="mb-4 text-white">Siga-nos</h5>
                     <div class="d-flex justify-content-center">
-                        <a href="https://facebook.com" class="social-icon text-white me-3"><i
-                                class="bi bi-facebook"></i></a>
-                        <a href="https://instagram.com" class="social-icon text-white me-3"><i
-                                class="bi bi-instagram"></i></a>
-                        <a href="https://tiktok.com" class="social-icon text-white me-3"><i
-                                class="bi bi-tiktok"></i></a>
+                        <a href="https://facebook.com" class="social-icon text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com" class="social-icon text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="https://tiktok.com" class="social-icon text-white me-3"><i class="bi bi-tiktok"></i></a>
                         <a href="https://youtube.com" class="social-icon text-white"><i class="bi bi-youtube"></i></a>
                     </div>
                 </div>
@@ -213,10 +365,7 @@
         </div>
     </footer>
 
-
-
     <script>
-        // JavaScript para funcionalidades adicionais
         document.addEventListener('DOMContentLoaded', function() {
             // Ativar tooltips
             var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
@@ -228,14 +377,27 @@
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function(e) {
                     e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
                 });
             });
+
+            // Pausar carousel ao passar o mouse
+            const carousel = document.getElementById('mainCarousel');
+            if (carousel) {
+                carousel.addEventListener('mouseenter', function() {
+                    bootstrap.Carousel.getInstance(carousel).pause();
+                });
+
+                carousel.addEventListener('mouseleave', function() {
+                    bootstrap.Carousel.getInstance(carousel).cycle();
+                });
+            }
         });
     </script>
-
 </body>
-
 </html>

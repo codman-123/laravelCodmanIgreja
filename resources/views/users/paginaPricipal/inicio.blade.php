@@ -1,14 +1,15 @@
 @extends('users.layout')
 @section('title', 'Inicio')
 @section('conteudo')
+@include('users.carouselInicio')
     <!-- Hero Section -->
     <section class="hero-section">
         <div class="hero-bg"></div>
         <div class="container position-relative" style="z-index: 1;">
             <div class="row justify-content-center">
                 <div class="col-lg-8 text-center">
-                    <h1 class="display-4 fw-bold mb-4">Junte-se à Nossa Juventude em Cristo</h1>
-                    <p class="lead mb-5">"Mas os que esperam no Senhor renovarão as suas forças; subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão." (Isaías 40:31)</p>
+                    <h1 class="display-4 fw-bold mb-4">Junte-se à JCC</h1>
+                    <p class="lead mb-5">"A unção está aqui..."</p>
                     <div class="d-flex justify-content-center gap-3">
                         <a href="#" class="btn btn-primary btn-lg px-4">
                             <i class="bi bi-people-fill me-2"></i> Participar
@@ -30,7 +31,7 @@
                     <img src="caminho/para/logo-juventude.png" alt="Juventude Cristã" height="60" class="mb-4">
                     <figure class="mt-5">
                         <blockquote class="blockquote">
-                            <p class="fs-2 fst-italic">"A juventude é a esperança da Igreja. Vocês são os missionários entusiastas que podem levar o amor de Cristo aos corações mais necessitados."</p>
+                            <p class="fs-2 fst-italic">"JCC, eu continuarei a orar por vós, pois o meu desejo é que me ultrapassem e que o senhor vos utilize poderosamente."</p>
                         </blockquote>
                         <figcaption class="mt-4">
                             <img src="caminho/para/lider-juventude.jpg" alt="Padre João Silva" class="rounded-circle border border-3 border-primary" width="60">
@@ -181,5 +182,5 @@
             </div>
         </div>
     </section>
-    
+
 @endsection

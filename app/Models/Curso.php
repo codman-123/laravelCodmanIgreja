@@ -31,8 +31,16 @@ class Curso extends Model
         return $this->hasMany(Submodulo::class, 'modulo_id');
     }
 
+    // No modelo Curso.php
     public function turmas()
     {
-        return $this->hasMany(Turma::class, 'id_curso');
+        return $this->hasManyThrough(
+            Turma::class,      // Modelo final
+            Modulo::class,     // Modelo intermediário (módulos)
+            'curso_id',        // FK em módulos (referencia cursos)
+            'submodulo_id',    // FK em turmas (referencia submódulos)
+            'id',              // PK em cursos
+            'id'               // PK em módulos
+        );
     }
 }
