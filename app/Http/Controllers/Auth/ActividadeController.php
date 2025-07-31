@@ -34,7 +34,7 @@ class ActividadeController extends Controller
      */
     public function create()
     {
-        
+
     }
 
     /**
@@ -42,6 +42,7 @@ class ActividadeController extends Controller
      */
     public function store(Request $request)
     {
+      //  dd("I m here");
         $user = Auth::user();
         if ($user->nivel_acesso_id == 2 && $request->sede_id != $user->sede_id) {
             return redirect()->back()->withErrors(['sede_id' => 'Você só pode criar atividades para sua própria sede.'])->withInput();
@@ -74,7 +75,7 @@ class ActividadeController extends Controller
      */
     public function show(string $id)
     {
-        
+
         $actvidade = Actividade::find($id);
         return response()->json([
             "actividade" => $actvidade,
@@ -86,14 +87,14 @@ class ActividadeController extends Controller
      */
     public function edit(string $id)
     {
-        
+
         $actvidade = Actividade::find($id);
         return response()->json(
             [
                 "actividade" => $actvidade,
             ],200
         );
-        
+
     }
 
     /**
@@ -101,11 +102,11 @@ class ActividadeController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        
+
         $actvidade = Actividade::find($id);
         $actvidade->update($request->all());
         return redirect()->route('admin.menu.actividade.index')->with('success', 'Atividade foi atualizada com sucesso!');
-        
+
     }
 
     /**
