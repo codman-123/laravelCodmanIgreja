@@ -278,7 +278,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('provincias', [App\Http\Controllers\Admin\RelatorioController::class, 'provincias'])->name('admin.relatorios.provincias');
     });
 
-    Route::prefix('relatoriosSecretarario')->group(function() {
+    Route::prefix('relatorios/secretario')->group(function() {
         Route::get('/', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'indexSecretario'])->name('admin.relatorios.indexSecretario');
         Route::get('usuarios', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'usuariosSecretario'])->name('admin.relatorios.usuariosSecretario');
         Route::get('alunos', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'alunosSecretario'])->name('admin.relatorios.alunosSecretario');
@@ -297,18 +297,6 @@ Route::middleware(['auth'])->group(function () {
 
     //Routas para o usuario
     Route::prefix('usuario')->group(function () {
-        Route::prefix('menu')->group(function () {
-            Route::prefix('painelUser')->name('painelUser.')->group(function () {
-                Route::get('', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserInicio'])->name('DashUserInicio');
-                Route::get('/DashUserActividades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserActividades'])->name('DashUserActividades');
-                Route::get('/DashUserCursos', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserCursos'])->name('DashUserCursos');
-                Route::get('/DashUserDetalhesCurso', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserDetalhesCurso'])->name('DashUserDetalhesCurso');
-                Route::get('/DashUserdetalhes', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserdetalhes'])->name('DashUserdetalhes');
-                Route::get('/detalhesActidades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'detalhesActidades'])->name('detalhesActidades');
-                Route::get('/etitarPerfil', [App\Http\Controllers\UserHome\DashboardUserController::class, 'etitarPerfil'])->name('etitarPerfil');
-                Route::get('/DashUserCertificados', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserCertificados'])->name('DashUserCertificados');
-            });
-        });
         Route::prefix('painel/usuario')->name('painelUser.')->group(function () {
             Route::get('/', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserInicio'])->name('DashUserInicio');
             Route::get('/Dasboard/actividades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserActividades'])->name('DashUserActividades');

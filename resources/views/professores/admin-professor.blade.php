@@ -14,7 +14,18 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
+    
     <style>
+        /* Estilo adicional para a imagem circular */
+        .sidebar-logo {
+            border-radius: 50%;
+            border: 3px solid #fff;
+            object-fit: cover;
+            width: 100px;
+            height: 100px;
+        }
+
+        /* Ajustes para o menu lateral */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f8f9fa;
@@ -54,11 +65,6 @@
         }
 
         @media (min-width: 769px) {
-            #content {
-                width: calc(100% - 250px);
-                margin-left: 250px;
-            }
-
             #sidebar.hidden + #content {
                 width: 100%;
                 margin-left: 0;

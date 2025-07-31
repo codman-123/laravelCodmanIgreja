@@ -64,11 +64,6 @@
         }
 
         @media (min-width: 769px) {
-            #content {
-                width: calc(100% - 250px);
-                margin-left: 250px;
-            }
-
             #sidebar.hidden + #content {
                 width: 100%;
                 margin-left: 0;
@@ -241,8 +236,6 @@
                 <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
                     <a href="{{ route('admin.menu.secretario')}}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
                 </li>
-
-
                 <li>
                     <a href="#cultoSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                         <i class="fas fa-church"></i> <span>Acadêmico</span>
