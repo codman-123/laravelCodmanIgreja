@@ -335,23 +335,17 @@
                             </ul>
                         </div>
 
-                        <div class="dropdown">
-                            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="professorDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}" alt="Professor" class="rounded-circle me-2" width="40">
-                                <span>{{ auth()->user()->name }}</span>
+                        
+                         <div class="dropdown">
+                            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
+                                id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="user-default.png" alt="Admin" class="rounded-circle me-2" width="40">
+                                <span>{{ auth()->user()->name." ".auth()->user()->sobrenome}}</span>
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="professorDropdown">
-                                <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu Perfil</a></li>
-                                <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i> Configurações</a></li>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" href="{{ route('auth.show.page.editar.perfil',[auth()->user()->id])}}"><i class="fas fa-user me-2"></i> Meu Perfil</a></li>
                                 <li><hr class="dropdown-divider"></li>
-                                <li>
-                                    <a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                        <i class="fas fa-sign-out-alt me-2"></i>Sair
-                                    </a>
-                                    <form id="logout-form" action="#" method="POST" style="display: none;">
-                                        @csrf
-                                    </form>
-                                </li>
+                                <li><a class="dropdown-item" href="{{ route('auth.logout')}}"><i class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
                             </ul>
                         </div>
                     </div>
@@ -368,7 +362,8 @@
     <!-- Scripts -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></script>
+  
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>

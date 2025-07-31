@@ -384,12 +384,12 @@
                             <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
                                 id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <img src="user-default.png" alt="Admin" class="rounded-circle me-2" width="40">
-                                <span>Nome</span>
+                                <span>{{ auth()->user()->name." ".auth()->user()->sobrenome}}</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
-                                <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu Perfil</a></li>
+                                <li><a class="dropdown-item" href="{{ route('auth.show.page.editar.perfil',[auth()->user()->id])}}"><i class="fas fa-user me-2"></i> Meu Perfil</a></li>
                                 <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
+                                <li><a class="dropdown-item" href="{{ route('auth.logout')}}"><i class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
                             </ul>
                         </div>
                     </div>

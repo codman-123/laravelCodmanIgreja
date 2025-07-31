@@ -33,7 +33,9 @@
             </div>
 
             <ul class="list-unstyled components">
-                    
+                    <li>
+                        <a href="{{ route('admin.menu.index') }}"><i class="fas fa-chart-line"></i>Dashboard</a>
+                    </li>
                     <li>
                         <a href="{{ route('admin.menu.usuario.index') }}"><i class="fas fa-users"></i> Utilizador</a>
                     </li>
@@ -236,7 +238,7 @@
                                 </span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
-                                <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu
+                                <li><a class="dropdown-item" href="{{ route('auth.show.page.editar.perfil',[ auth()->user()->id])}}"><i class="fas fa-user me-2"></i> Meu
                                         Perfil</a></li>
                                 <li>
                                     <hr class="dropdown-divider">

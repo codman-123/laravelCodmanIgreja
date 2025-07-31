@@ -141,7 +141,7 @@ class DashboardController extends Controller
             ));
         } else {
             $totalTurmasDoMesActual = Turma::whereMonth('created_at', now()->month)->count();
-            $totalUsuarios = User::count();
+            $totalUsuarios = User::where("nivel_acesso_id","!=",1)->count();
             $totalTurmas = Turma::count();
             $totalProfessores = User::where('nivel_acesso_id', 3)->count();
             $totalEstudantes = User::where('nivel_acesso_id', 4)->count();

@@ -20,7 +20,8 @@ Route::prefix('inicio')->group(function () {
 
 Route::prefix('auth')->name('auth.')->group(function () {
     Route::post('/auth', [App\Http\Controllers\Auth\AuthController::class, 'auth'])->name('auth');
-
+    Route::get("/editar/perfil/{user}",[App\Http\Controllers\Admin\UserController::class,'showeditarPerfil'])->name("show.page.editar.perfil");
+    Route::put("/editar/perfil/{user}",[App\Http\Controllers\Admin\UserController::class,'editarPerfil'])->name("editar.perfil");
     Route::get('/login', [App\Http\Controllers\Auth\AuthController::class, 'login'])->name('login');
     Route::get('/logout', [App\Http\Controllers\Auth\AuthController::class, 'logout'])->name('logout');
 
