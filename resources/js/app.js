@@ -1,4 +1,6 @@
 // ===== IMPORTS =====
+import "../sass/app.scss"
+
 import bootstrap from "bootstrap/dist/js/bootstrap.bundle.min" // Bootstrap (inclui Popper.js)
 import $ from "jquery"
 window.jQuery = window.$ = $
