@@ -37,7 +37,10 @@ class AuthController extends Controller
                 // aluno
                 return redirect()->route('aluno.dashboard');
             }
-            
+            if($user->nivel_acesso_id == "5") {
+                // membro
+                return redirect()->route('membro.dashboard');
+            }
         }else {
             return redirect()->route('auth.login')->withErrors(['error' => 'Credenciais inválidas.']);
         }

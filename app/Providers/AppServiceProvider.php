@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Departamento;
+use App\Models\Grupo;
+use App\Models\Solicitacao;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
@@ -49,8 +52,28 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('professor', function (User $user) {
             return $user->nivel_acesso_id === 3 ? true : false;
         });
+
+        Gate::define('editar-solicitacao', function (User $user,Solicitacao $solicitacao) {
+            return $user->id === $solicitacao->emissor_id ? true : false;
+        });
         Gate::define('aluno', function (User $user) {
             return $user->nivel_acesso_id === 4 ? true : false;
+        });
+         Gate::define('membro', function (User $user) {
+            return $user->nivel_acesso_id === 5 ? true : false;
+        });
+        Gate::define('permission',function(User $user,$depOrGroup){
+            if($user->nivel_acesso_id == 1){
+                return true;
+            }     
+            if (get_class($depOrGroup) === \App\Models\Departamento::class) {
+                return $user->id === $depOrGroup->user_id ? true : false;
+            }
+            
+            if (get_class($depOrGroup) === \App\Models\Grupo::class) {
+                return $user->id === $depOrGroup->user_id ? true : false;
+            }
+            return false;
         });
     }
 }

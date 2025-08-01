@@ -308,6 +308,11 @@
                             <i class="fas fa-child"></i> <span>Alunos</span>
                         </a>
                     </li>
+                    <li class="{{ request()->is('aluno/avaliacoes*') ? 'active' : '' }}">
+                    <a href="{{ route('membro.solicitacoes',['enviadas'])}}">
+                        <i class="fas fa-clipboard-check"></i> <span>Solicitações</span>
+                    </a>
+                </li>
                      <li>
                         <a href="{{ route('admin.menu.usuario.alunos-nao-matriculados') }}">
                             <i class="fas fa-chalkboard-teacher"></i><span>Alunos Não Matriculados</span>

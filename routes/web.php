@@ -52,6 +52,17 @@ Route::post('/new-password', [\App\Http\Controllers\Auth\ForgotPasswordPhoneCont
 
 Route::middleware(['auth'])->group(function () {
 
+
+    //Rotas dos membros comuns 
+    Route::prefix("usuarios")->name("membro.")->group(function(){
+        Route::get('/',[\App\Http\Controllers\Auth\MembroController::class,'index'])->name('dashboard');
+        Route::get('/grupos',[\App\Http\Controllers\Auth\MembroController::class,'grupos'])->name('grupos');
+        Route::get('/departamentos',[\App\Http\Controllers\Auth\MembroController::class,'departamentos'])->name('departamentos');
+        Route::get('/solicitacoes/{type}',[\App\Http\Controllers\Auth\MembroController::class,'solicitacoes'])->name('solicitacoes');
+        Route::put('/solicitacao/{solicitacao}',[\App\Http\Controllers\Auth\MembroController::class,'update'])->name('update');
+        Route::post('/solicitacao',[\App\Http\Controllers\Auth\MembroController::class,'store'])->name('store');
+    });
+
     // Rotas do Admin
     Route::prefix('admin')->group(function () {
          //Rotas da dashboard

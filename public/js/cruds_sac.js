@@ -386,3 +386,87 @@ function updateTurma(elemento,url){
     form.appendChild(input);
     form.action = url;
 }
+
+function editarSolicitacao(elemento,url){
+    const solicitacao = JSON.parse(elemento.getAttribute('data-solicitacao'));
+    const form = document.querySelector("#formSolicitacoes");
+    form.action = url;
+    const input = document.createElement("input");
+    input.setAttribute("type","hidden");
+    input.setAttribute("name","_method");
+    input.setAttribute("value","PUT");
+    form.appendChild(input);
+    form.querySelector("#titulo").value = solicitacao.titulo;
+    form.querySelector("#descricao").value = solicitacao.descricao;
+
+    form.querySelectorAll(".statusOptions").forEach((e) => {
+
+        if(e.value == solicitacao.status){
+            e.selected = true;
+        }
+    });
+
+    form.querySelectorAll(".sedesOptions").forEach((e) => {
+
+        if(e.value == solicitacao.sede_id){
+            e.selected = true;
+        }
+    });
+
+    form.querySelectorAll(".destinatariosOptions").forEach((e) => {
+
+        if(e.value == solicitacao.destinatario_id){
+            e.selected = true;
+        }
+    });
+
+     form.querySelectorAll(".statusOptions").forEach((e) => {
+
+        if(e.value == solicitacao.status){
+            e.selected = true;
+        }
+    });
+   
+}
+
+function visualizarDescricaoDaSolicitacao(descricao){
+    const paragraph = document.querySelector("#modal_descricao").innerText = descricao;
+}
+
+function responderSolicitacao(elemento,url){
+    const solicitacao = JSON.parse(elemento.getAttribute('data-solicitacao'));
+    const form = document.querySelector("#formSolicitacoes");
+    form.action = url;   
+
+
+
+    form.querySelectorAll(".destinatariosOptions").forEach((e) => {
+      
+        if(e.value == solicitacao.emissor_id){
+            e.selected = true;
+    
+        }
+    }); 
+
+    form.querySelectorAll(".sedesOptions").forEach((e) => {
+        if(e.value == solicitacao.sede_id){
+            e.selected = true;
+        }
+    });
+
+    
+    
+    form.querySelectorAll(".statusOptions").forEach((e) => {
+
+        if(e.value == solicitacao.status){
+            e.selected = true;
+        }
+    });
+}
+
+
+
+
+
+
+

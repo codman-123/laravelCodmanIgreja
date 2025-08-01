@@ -16,7 +16,7 @@ class GrupoController extends Controller
 {
     public function index (){
         $grupos = Grupo::all();
-        $users = User::doesntHave('grupos')->get();
+        $users = User::all();
         $sedes = Sede::all();
         if(Auth::user()->nivel_acesso_id == 2){
             $grupos = Grupo::whereSedeId(Auth::user()->sede_id)->get();
@@ -50,7 +50,7 @@ class GrupoController extends Controller
 
     // info de um grupo
     public function show($id){
-        $users = User::doesntHave('grupos')->get();
+        $users = User::all();
         $grupo= Grupo::with(["membros"])->find($id);
         return view('admin.menu.grupo.membros',compact('users',"grupo"));
     }

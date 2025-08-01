@@ -54,6 +54,9 @@ class Sede extends Model
     public function documentosAlunos(){
         return $this->hasMany(DocumentoAluno::class);
     }
+     public function solicitacoes(){
+        return $this->hasMany(Solicitacao::class);
+    }
     protected $casts = [
         'data_fundacao' => 'date',
     ];

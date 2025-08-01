@@ -89,6 +89,11 @@
                     <li>
                         <a href="{{ route('admin.menu.submodulo.index') }}"><i class="fas fa-users"></i> Submodulo</a>
                     </li>
+                    <li class="{{ request()->is('aluno/avaliacoes*') ? 'active' : '' }}">
+                       <a href="{{ route('membro.solicitacoes',['enviadas'])}}">
+                         <i class="fas fa-clipboard-check"></i> <span>Solicitações</span>
+                       </a>
+                    </li>
                     <li>
                         <a href="{{ route('admin.menu.frequencia.index') }}">
                             <i class="fas fa-clipboard"></i> <span>Frequência</span>

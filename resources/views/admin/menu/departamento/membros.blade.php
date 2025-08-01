@@ -3,6 +3,12 @@
     if (auth()->user()->nivel_acesso_id === 2){
         $extends = 'secretario.admin-secretario';
     }
+    if (auth()->user()->nivel_acesso_id === 4){
+        $extends = 'users.aluno.layout_aluno';
+    }
+    if (auth()->user()->nivel_acesso_id === 5){
+        $extends = 'users.membro.layout_membro';
+    }
 @endphp
 
 @extends($extends)
@@ -82,8 +88,8 @@
         <h2 class="text-success fw-bold">Acadêmico</h2>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Grupo</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Acadêmico</li>
+                <li class="breadcrumb-item"><a href="#">Departamento</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{$departamento->nome}}</li>
             </ol>
         </nav>
     </div>
@@ -93,9 +99,13 @@
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
 
+      
+       @can('permission',$departamento)
         <button class="btn btn-success" type="button" data-bs-toggle="modal" data-bs-target="#modalCriacao">
             <i class="fas fa-plus-circle me-1"></i> Adicionar Membro
         </button>
+       @endcan
+
 
     </div>
 
@@ -106,7 +116,9 @@
                     <tr>
                         <th scope="col">Nome</th>
                         <th scope="col">Email</th>
-                        <th scope="col" class="text-center">Ações</th>
+                        @can('permission',$departamento)
+                            <th scope="col" class="text-center">Ações</th>
+                        @endcan
                     </tr>
                 </thead>
                 <tbody>
@@ -114,7 +126,8 @@
                     <tr>
                         <td>{{  $membro->name." ".$membro->sobrenome}}</td>
                         <td>{{ $membro->email}}</td>
-                        <td class="d-flex justify-content-center align-items-center">
+                        @can('permission',$departamento)
+                            <td class="d-flex justify-content-center align-items-center">
                             <div class="dropdown action-dropdown">
                                 <button class="btn btn-sm btn-icon" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="fas fa-ellipsis-v"></i>
@@ -129,6 +142,8 @@
                                 </ul>
                             </div>
                         </td>
+                        @endcan
+                        
                     </tr>
                     @endforeach
                 </tbody>
