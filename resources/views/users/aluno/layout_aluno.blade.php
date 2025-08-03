@@ -129,6 +129,17 @@
                         <i class="fas fa-book"></i> <span>Disciplinas</span>
                     </a>
                 </li>
+                 <li class="{{ request()->is('aluno/frequencias*') ? 'active' : '' }}">
+                    <a href="{{ route('membro.grupos') }}">
+                        <i class="fas fa-clipboard"></i> <span>Seus Grupos</span>
+                    </a>
+                </li>
+
+                <li class="{{ request()->is('aluno/avaliacoes*') ? 'active' : '' }}">
+                    <a href="{{ route('membro.departamentos') }}">
+                        <i class="fas fa-clipboard-check"></i> <span>Seus Departamentos</span>
+                    </a>
+                </li>
             </ul>
         </nav>
 
@@ -143,25 +154,17 @@
 
                     <div class="ms-auto d-flex align-items-center">
                         <div class="dropdown me-3 position-relative">
-                            <a href="#" class="text-dark position-relative" id="messageDropdown" role="button"
+                            <a href="{{ route('notificacoes.index') }}" class="text-dark position-relative" id="messageDropdown" role="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-bell fa-lg"></i>
-                                <span
+                                <a href="{{ route('notificacoes.index') }}"
                                     class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
                                     id="notification-count">
                                     0
-                                </span>
+                                </a>
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="messageDropdown"
-                                style="width: 350px;">
-                                <li class="dropdown-header-custom">Notificações</li>
-                                <div id="notifications-list"></div>
-                                <li>
-                                    <a class="dropdown-footer-custom" href="{{ route('notificacoes.index') }}">
-                                        Ver todas as notificações
-                                    </a>
-                                </li>
-                            </ul>
+                            
+                       
                         </div>
 
                         <div class="dropdown">

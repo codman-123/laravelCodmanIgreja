@@ -9,11 +9,13 @@ use App\Models\User;
 use App\Models\Sede;
 use App\Models\NivelAcesso;
 use App\Models\Turma;
+use Illuminate\Contracts\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule as ValidationRule;
 
 class UserController extends Controller
 {
@@ -298,6 +300,52 @@ class UserController extends Controller
             ]);
             return Redirect::back()->with('error', 'Erro ao atualizar o usuário: ' . $e->getMessage())->withInput();
         }
+    }
+
+    public function showeditarPerfil(string $id){
+        $user = User::find($id);
+        return view('users.perfil',compact('user'));
+    }
+
+    public function editarPerfil(Request $request,string $id){
+        
+        $usuario = User::find($id);
+        
+        $validated = $request->validate([
+            'name' => 'nullable|string|max:25|bail',
+            'sobrenome' => 'nullable|string|max:25|bail',
+            'foto_perfil'=>'nullable|max:4096|image|mimes:jpeg,png,jpg|bail',
+            'email' => [
+                "nullable",
+                "email",
+                "bail",
+                ValidationRule::unique('users','email')->ignore($request->route("user")),
+            ],
+            'nivel_academico_id' => 'nullable|integer|exists:nivel_academicos,id|bail',
+            'data_nascimento' => [
+                'nullable',
+                "bail",
+                'date',
+                'before_or_equal:today',
+            ],
+            "telefone" => "nullable|size:9|bail",
+            "bi" => "nullable|size:15|bail",
+            "password" => "nullable|min:8|bail",
+            "confirme_password" => "nullable|same:password|bail",
+        ],[
+            "email.unique" => "Este Email já Existe",
+            "bi.size" => "O bi deve ter 15 caracteres",
+            "telefone.size" => "O telefone deve ter 9 dígitos",
+            "password.min" => "A password deve ter 8 caracteres",
+            "confirme_password.same" => "As palavras passes não são iguais",
+        ]);
+        if($request->has("foto_perfil") && $request->foto_perfil != null && $request->foto_perfil != "" ){
+            $validated["foto_perfil"]=  $request->foto_perfil->store('users/foto_perfil','public');
+        }
+        $data = array_filter($validated, fn ($value) => $value !== "" && $value !== null);
+        
+        $usuario->update($data);
+        return back();
     }
 
     public function destroy(User $usuario)

@@ -1,2 +1,119 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
+@use 'sass:color';
+@use 'variables' as *;
+@use '~bootstrap/scss/bootstrap' as *;
+@use 'fontawesome-custom' as *;
+
+/* Estilos gerais do Swiper */
+.swiper {
+    width: 100%;
+    height: auto;
+}
+
+.swiper-slide {
+    display: flex;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estilos específicos para cada tipo de Swiper */
+.myTeamSwiper {
+    padding-bottom: 40px;
+    overflow: hidden;
+
+    .swiper-pagination-bullet {
+        background: $primary;
+        opacity: 0.5;
+    }
+
+    .swiper-pagination-bullet-active {
+        opacity: 1;
+    }
+}
+
+.myActivitiesSwiper {
+    padding: 20px 0 50px;
+    overflow: hidden;
+
+    .card {
+        margin: 0 auto;
+        max-width: 350px;
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: translateY(-5px);
+        }
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        color: #fff;
+        background: rgba($primary, 0.8);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &::after {
+            font-size: 20px;
+            font-weight: bold;
+        }
+    }
+
+    .swiper-button-next {
+        right: 10px;
+    }
+
+    .swiper-button-prev {
+        left: 10px;
+    }
+
+    .swiper-pagination {
+        bottom: 10px;
+    }
+
+    .swiper-pagination-bullet {
+        background: $primary;
+        opacity: 0.5;
+        width: 12px;
+        height: 12px;
+    }
+
+    .swiper-pagination-bullet-active {
+        opacity: 1;
+    }
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .myActivitiesSwiper {
+        .swiper-button-next,
+        .swiper-button-prev {
+            display: none;
+        }
+    }
+}
+
+/* Estilos para os cards */
+.card-img-top {
+    background-color: $primary !important;
+}
+
+.card-title {
+    color: $primary;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: $primary;
+    border-color: $primary;
+
+    &:hover {
+        background-color: darken($primary, 10%);
+        border-color: darken($primary, 12%);
+    }
+}

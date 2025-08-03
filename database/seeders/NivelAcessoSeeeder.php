@@ -17,5 +17,7 @@ class NivelAcessoSeeeder extends Seeder
         NivelAcesso::create(["nome" => "Secretário"]);
         NivelAcesso::create(["nome" => "Formador"]);
         NivelAcesso::create(["nome" => "Aluno"]);
+        
+        NivelAcesso::create(["nome" => "Membro"]);
     }
 }

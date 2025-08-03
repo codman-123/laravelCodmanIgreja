@@ -46,6 +46,16 @@ class User extends Authenticatable
     {
         return $this->belongsTo(NivelAcesso::class, 'nivel_acesso_id');
     }
+    
+    public function solicitacoesEnviadas()
+    {
+        return $this->hasMany(Solicitacao::class, 'emissor_id');
+    }
+
+    public function solicitacoesRecebidas()
+    {
+        return $this->hasMany(Solicitacao::class, 'destinatario_id');
+    }
     public function matricula()
     {
         return $this->hasOne(Matricula::class, 'user_id');

@@ -64,11 +64,6 @@
         }
 
         @media (min-width: 769px) {
-            #content {
-                width: calc(100% - 250px);
-                margin-left: 250px;
-            }
-
             #sidebar.hidden + #content {
                 width: 100%;
                 margin-left: 0;
@@ -241,8 +236,6 @@
                 <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
                     <a href="{{ route('admin.menu.secretario')}}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
                 </li>
-
-
                 <li>
                     <a href="#cultoSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                         <i class="fas fa-church"></i> <span>Acadêmico</span>
@@ -315,6 +308,11 @@
                             <i class="fas fa-child"></i> <span>Alunos</span>
                         </a>
                     </li>
+                    <li class="{{ request()->is('aluno/avaliacoes*') ? 'active' : '' }}">
+                    <a href="{{ route('membro.solicitacoes',['enviadas'])}}">
+                        <i class="fas fa-clipboard-check"></i> <span>Solicitações</span>
+                    </a>
+                </li>
                      <li>
                         <a href="{{ route('admin.menu.usuario.alunos-nao-matriculados') }}">
                             <i class="fas fa-chalkboard-teacher"></i><span>Alunos Não Matriculados</span>
@@ -391,12 +389,12 @@
                             <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
                                 id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <img src="user-default.png" alt="Admin" class="rounded-circle me-2" width="40">
-                                <span>Nome</span>
+                                <span>{{ auth()->user()->name." ".auth()->user()->sobrenome}}</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
-                                <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Meu Perfil</a></li>
+                                <li><a class="dropdown-item" href="{{ route('auth.show.page.editar.perfil',[auth()->user()->id])}}"><i class="fas fa-user me-2"></i> Meu Perfil</a></li>
                                 <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
+                                <li><a class="dropdown-item" href="{{ route('auth.logout')}}"><i class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
                             </ul>
                         </div>
                     </div>

@@ -2,54 +2,91 @@
 @section('title', 'Detalhes da Atividade')
 
 @section('conteudo')
-<section class="hero-section">
-    <div class="hero-bg"></div>
-    <div class="container position-relative" style="z-index: 1;">
-        <div class="row justify-content-center">
-            <div class="col-lg-8 text-center">
-                <h1 class="display-4 fw-bold mb-4">Retiro Espiritual - "Cristo em Nossa Vida"</h1>
-                <p class="lead mb-3">
-                    Um final de semana de silêncio, oração, reflexão e renovação espiritual. Venha se desconectar da rotina e se conectar mais profundamente com Deus em um ambiente acolhedor e de fé.
-                </p>
-                <p class="lead mb-5">
-                    <strong>Local:</strong> Casa de Retiros Monte Sião<br>
-                    <strong>Data e Horário:</strong> 15 a 17 de Novembro de 2024, início às 19h de sexta-feira<br>
-                    <strong>Duração:</strong> 48 horas
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<div class="container-fluid">
+<div class="container-fluid pb-5">
     <div class="row">
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-            <div class="card h-100 border-success">
-                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0">Detalhes da Atividade</h5>
+            <div class="card h-100 border-primary">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{{ $actividade->nome }}</h5>
+                    <span class="badge bg-light text-primary">{{ $actividade->status }}</span>
                 </div>
                 <div class="card-body">
-                    <h6>Descrição Completa</h6>
-                    <p>
-                        O retiro espiritual é uma oportunidade única para jovens e adultos se afastarem das distrações do dia a dia e aprofundarem seu relacionamento com Cristo.
-                        Durante o retiro, teremos momentos de meditação, palestras com líderes espirituais, dinâmicas em grupo, adoração ao Santíssimo e celebração da Santa Missa.
-                        Recomendamos que leve sua Bíblia, caderno de anotações e o coração aberto para o que Deus deseja falar com você.
-                    </p>
-                    <div class="activity-meta">
-                        <span class="badge bg-success bg-opacity-10 text-success me-2">
-                            <i class="fas fa-tag me-1"></i> Prioridade
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6 class="fw-bold text-primary">Descrição da Atividade</h6>
+                            <p class="mb-4">{{ $actividade->descricao }}</p>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold text-primary"><i class="fas fa-calendar-day me-2"></i>Data</h6>
+                                    <p>
+                                        De {{ date('d/m/Y', strtotime($actividade->data_inicio)) }}
+                                        @if($actividade->data_fim)
+                                            até {{ date('d/m/Y', strtotime($actividade->data_fim)) }}
+                                        @endif
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold text-primary"><i class="fas fa-clock me-2"></i>Horário</h6>
+                                    <p>
+                                        {{ date('H:i', strtotime($actividade->horario_inicio)) }}
+                                        às {{ date('H:i', strtotime($actividade->horario_fim)) }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-primary"><i class="fas fa-map-marker-alt me-2"></i>Localização</h6>
+                                <p>{{ $actividade->local }}</p>
+                                <!-- Você pode adicionar um mapa aqui se tiver coordenadas -->
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="bg-light p-3 rounded">
+                                <h6 class="fw-bold text-primary border-bottom pb-2">Informações Adicionais</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">
+                                        <i class="fas fa-church me-2 text-primary"></i>
+                                        <strong>Sede:</strong> {{ $actividade->sede->nome ?? 'Não especificado' }}
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-users me-2 text-primary"></i>
+                                        <strong>Público-alvo:</strong> Jovens e comunidade
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-clipboard-check me-2 text-primary"></i>
+                                        <strong>Status:</strong>
+                                        <span class="badge
+                                            @if($actividade->status == 'Ativo') bg-success
+                                            @elseif($actividade->status == 'Cancelado') bg-danger
+                                            @elseif($actividade->status == 'Concluído') bg-secondary
+                                            @else bg-primary @endif">
+                                            {{ $actividade->status }}
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-meta mt-4">
+                        <span class="badge bg-primary bg-opacity-10 text-primary me-2">
+                            <i class="fas fa-calendar-alt me-1"></i>
+                            {{ \Carbon\Carbon::parse($actividade->data_inicio)->diffForHumans() }}
                         </span>
-                        <span class="badge bg-success bg-opacity-10 text-success">
-                            <i class="fas fa-clock me-1"></i> 48h
+                        <span class="badge bg-primary bg-opacity-10 text-primary me-2">
+                            <i class="fas fa-stopwatch me-1"></i>
+                            Duração: {{ \Carbon\Carbon::parse($actividade->horario_inicio)
+                                ->diff(\Carbon\Carbon::parse($actividade->horario_fim))
+                                ->format('%Hh%Imin') }}
                         </span>
                     </div>
+
                     <div class="d-flex justify-content-between mt-4">
-                        <a href="" class="btn btn-outline-success">
-                            <i class="fas fa-arrow-left me-1"></i> Voltar para a Lista
+                        <a href="{{ route('homeUser.actividades') }}" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-1"></i> Voltar
                         </a>
-                        <button class="btn btn-success">
-                            <i class="fas fa-check me-1"></i> Confirmar Participação
-                        </button>
                     </div>
                 </div>
             </div>
