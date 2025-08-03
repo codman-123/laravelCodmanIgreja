@@ -59,6 +59,13 @@
         .section {
             margin-bottom: 35px;
         }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #198754;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
         .table-wrapper {
             background: white;
             border-radius: 10px;
@@ -100,16 +107,6 @@
             color: #2c3e50;
             font-size: 15px;
             line-height: 1.4;
-        }
-        .student-id {
-            font-weight: 700;
-            color: #198754;
-            background: #e8f5e8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            display: inline-block;
-            min-width: 40px;
-            text-align: center;
         }
         .student-email {
             color: #6c757d;
@@ -176,9 +173,6 @@
 </head>
 <body>
     <div class="container">
-        <div class="logo-section">
-           <img src="<?= public_path('/img/meela3.png') ?>" alt="Logo">
-        </div>
         <div class="header">
             <h1 class="header-title">Relatório de Presença em Atividade</h1>
             <div class="header-info">
@@ -192,7 +186,11 @@
                 </div>
                 <div class="info-line">
                     <span class="info-label">Data:</span>
-                    <span class="info-value">{{ $atividade->data_inicio }} {{ $atividade->horario_inicio }} - {{ $atividade->data_fim }} {{ $atividade->horario_fim }}</span>
+                    <span class="info-value">{{ \Carbon\Carbon::parse($atividade->data_inicio)->format('d/m/Y') }} {{ $atividade->horario_inicio }} - {{ \Carbon\Carbon::parse($atividade->data_fim)->format('d/m/Y') }} {{ $atividade->horario_fim }}</span>
+                </div>
+                <div class="info-line">
+                    <span class="info-label">Sede:</span>
+                    <span class="info-value">{{ $atividade->sede->nome ?? 'N/A' }}</span>
                 </div>
                 <div class="info-line">
                     <span class="info-label">Gerado em:</span>
@@ -200,7 +198,9 @@
                 </div>
             </div>
         </div>
+
         <div class="section">
+            <h2 class="section-title">Alunos</h2>
             <div class="table-wrapper">
                 <table class="table">
                     <thead>
@@ -230,7 +230,9 @@
                 </table>
             </div>
         </div>
+
         <div class="section">
+            <h2 class="section-title">Formadores</h2>
             <div class="table-wrapper">
                 <table class="table">
                     <thead>
@@ -254,12 +256,45 @@
                                 <td><span class="time">{{ $presenca->hora_fim ?? '-' }}</span></td>
                             </tr>
                         @empty
-                            <tr><td colspan="6">Nenhum professor presente.</td></tr>
+                            <tr><td colspan="6">Nenhum formador presente.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
         </div>
+
+        <div class="section">
+            <h2 class="section-title">Membros</h2>
+            <div class="table-wrapper">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th style="width: 250px;">Nome</th>
+                            <th style="width: 200px;">Sobrenome</th>
+                            <th style="width: 100px;">Status</th>
+                            <th style="width: 120px;">Data</th>
+                            <th style="width: 100px;">Entrada</th>
+                            <th style="width: 100px;">Saída</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($membros as $presenca)
+                            <tr>
+                                <td><div class="student-name">{{ $presenca->user->name ?? '-' }}</div></td>
+                                <td><div class="student-email">{{ $presenca->user->sobrenome ?? '' }}</div></td>
+                                <td><span class="status {{ strtolower($presenca->status) }}">{{ $presenca->status }}</span></td>
+                                <td><span class="date">{{ \Carbon\Carbon::parse($presenca->data_inicio)->format('d/m/Y') }}</span></td>
+                                <td><span class="time">{{ $presenca->hora_inicio ?? '-' }}</span></td>
+                                <td><span class="time">{{ $presenca->hora_fim ?? '-' }}</span></td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="6">Nenhum membro presente.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
         <div class="footer">
             <div class="footer-info">
                 Relatório gerado em {{ date('d/m/Y H:i:s') }}
@@ -267,4 +302,4 @@
         </div>
     </div>
 </body>
-</html> 
+</html>

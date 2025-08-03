@@ -96,7 +96,7 @@ class UserSeeder extends Seeder
             'genero' => 'Masculino',
             'municipio_id' => 2,
             'telefone' => '934211008',
-            'nivel_acesso_id' => 1,
+            'nivel_acesso_id' => 5,
             'sede_id' =>2,
             'email' => 'edv0272@gmail.com',
             'email_verified_at' => now(),
