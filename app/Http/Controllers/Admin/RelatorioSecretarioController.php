@@ -101,11 +101,15 @@ class RelatorioSecretarioController extends Controller
         }
 
         $alunos = $query->with('sede')->get();
+<<<<<<< HEAD
         
         // Buscar o nível de acesso dos alunos
         $nivelAcesso = \App\Models\NivelAcesso::find(4);
         
         $html = view('secretario.relatorio.alunos', compact('alunos', 'nivelAcesso'))->render();
+=======
+        $html = view('secretario.relatorio.alunos', compact('alunos'))->render();
+>>>>>>> morgado_prod_v1
 
         $mpdf = $this->gerarPDF($html, 'Relatório de Alunos');
         return $mpdf->Output('relatorio-alunos.pdf', 'D');
@@ -396,6 +400,7 @@ class RelatorioSecretarioController extends Controller
         $mpdf = $this->gerarPDF($html, 'Relatório de Províncias');
         return $mpdf->Output('relatorio-provincias.pdf', 'D');
     }
+<<<<<<< HEAD
 
     public function usuariosSecretario(Request $request)
     {
@@ -432,4 +437,6 @@ class RelatorioSecretarioController extends Controller
         $mpdf = $this->gerarPDF($html, 'Relatório de Usuários');
         return $mpdf->Output('relatorio-usuarios.pdf', 'D');
     }
+=======
+>>>>>>> morgado_prod_v1
 }

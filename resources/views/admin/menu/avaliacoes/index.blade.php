@@ -56,6 +56,7 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">
+<<<<<<< HEAD
                                         @if($avaliacao->aluno && $avaliacao->aluno->foto_perfil)
                                             <img src="{{ asset('storage/' . $avaliacao->aluno->foto_perfil) }}" alt="Foto de Perfil" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
                                         @else
@@ -71,16 +72,42 @@
                             <td>
                                 @if($avaliacao->turma && $avaliacao->turma->submodulo)
                                     {{ $avaliacao->turma->submodulo->nome }}
+=======
+                                        {{ substr($avaliacao->aluno->name ?? 'A', 0, 1) }}{{ substr($avaliacao->aluno->sobrenome ?? '', 0, 1) }}
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">{{ $avaliacao->aluno->name ?? 'N/A' }} {{ $avaliacao->aluno->sobrenome ?? '' }}</div>
+                                        <small class="text-muted">{{ $avaliacao->aluno->email ?? '' }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">{{ $avaliacao->turma->nome ?? 'N/A' }}</span>
+                            </td>
+                            <td>
+                                @if($avaliacao->turma && $avaliacao->turma->submodulo)
+                                    <span class="badge disciplina-badge">{{ $avaliacao->turma->submodulo->nome }}</span>
+>>>>>>> morgado_prod_v1
                                 @else
                                     <span class="text-muted">N/A</span>
                                 @endif
                             </td>
+<<<<<<< HEAD
                             <td>{{ $avaliacao->tipoAvaliacao->nome ?? 'N/A' }}</td>
+=======
+                            <td>
+                                <span class="badge bg-warning text-dark">{{ $avaliacao->tipoAvaliacao->nome ?? 'N/A' }}</span>
+                            </td>
+>>>>>>> morgado_prod_v1
                             <td>
                                 @if($avaliacao->nota)
                                     <span class="nota-valor {{ $avaliacao->nota->valor >= 10 ? 'text-success' : 'text-danger' }}">
                                         {{ $avaliacao->nota->valor }}
                                     </span>
+<<<<<<< HEAD
+=======
+                                    <small class="text-muted">/ 20</small>
+>>>>>>> morgado_prod_v1
                                 @else
                                     <span class="text-muted">N/A</span>
                                 @endif

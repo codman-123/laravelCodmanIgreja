@@ -161,6 +161,7 @@
                 <tbody id="alunos-avaliacao-tbody">
                     @foreach($alunos as $aluno)
                         <tr>
+<<<<<<< HEAD
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">
@@ -175,6 +176,9 @@
                                     </div>
                                 </div>
                             </td>
+=======
+                            <td>{{ $aluno->name }} {{ $aluno->sobrenome }}</td>
+>>>>>>> morgado_prod_v1
                             <td><input type="number" name="notas[{{ $aluno->id }}]" min="0" max="20" step="0.1" class="form-control" required></td>
                             <td><button type="submit" class="btn btn-primary btn-sm">Avaliar</button></td>
                         </tr>

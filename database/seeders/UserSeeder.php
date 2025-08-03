@@ -59,7 +59,7 @@ class UserSeeder extends Seeder
             'data_nascimento' => '1995-08-15',
             'genero' => 'Masculino',
             'municipio_id' => 2,
-            'telefone' => '923456789',
+            'telefone' => '922877317',
             'nivel_acesso_id' => 3,
             'sede_id' =>2,
             'email' => 'keitesmith@gmail.com',
