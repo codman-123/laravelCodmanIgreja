@@ -116,8 +116,8 @@
         <h2 class="text-success fw-bold">Membro</h2>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Grupos</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Seus Grupos</li>
+                <li class="breadcrumb-item"><a href="#">Departamento</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Seus Departamento</li>
             </ol>
         </nav>
     </div>
@@ -151,7 +151,7 @@
                         @can('presidente')
                             <td>{{ $dep->sede->nome}}</td>
                         @endcan
-                        <td ><a href="{{ route('admin.menu.grupo.show',[$dep->id])}}"> <i class="fas fa-eye text-primary"></i> </a></td>
+                        <td ><a href="{{ route('admin.menu.departamento.show',[$dep->id])}}"> <i class="fas fa-eye text-primary"></i> </a></td>
                      
                         <td class="d-flex justify-content-center align-items-center">
                             <div class="dropdown action-dropdown">
@@ -161,12 +161,12 @@
                                 @can('permission',$dep)
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
                                     <li>
-                                        <button type="button" onclick="editarGrupo('{{ $dep->nome}}','{{ $dep->status}}','{{ $dep->user_id}}','{{ $dep->sede_id}}','{{ route('admin.menu.grupo.update',[$dep->id]) }}')" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#modalCriacao">
+                                        <button type="button" onclick="editarGrupo('{{ $dep->nome}}','{{ $dep->status}}','{{ $dep->user_id}}','{{ $dep->sede_id}}','{{ route('admin.menu.departamento.update',[$dep->id]) }}')" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#modalCriacao">
                                             <i class="fas fa-edit me-2 text-primary"></i> Editar
                                         </button>
                                     </li>
                                     <li>
-                                        <button type="button"  onclick="deletarGrupo('{{ $dep->nome}}','{{ route('admin.menu.grupo.destroy',[$dep->id])}}','grupo')" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#modalExclusao">
+                                        <button type="button"  onclick="deletarGrupo('{{ $dep->nome}}','{{ route('admin.menu.departamento.destroy',[$dep->id])}}','departamenot')" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#modalExclusao">
                                             <i class="fas fa-trash me-2 text-danger"></i> Excluir
                                         </button>
                                     </li>

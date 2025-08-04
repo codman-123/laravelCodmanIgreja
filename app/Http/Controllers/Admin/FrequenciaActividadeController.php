@@ -29,7 +29,7 @@ class FrequenciaActividadeController extends Controller
         return view('admin.menu.frequencia.frequencia_actividade', compact('sedes', 'actividades', 'turmas'));
     }
 
-    // AJAX: retorna alunos e professores da sede
+    // AJAX: retorna alunos, professores e membros da sede
     public function getUsuariosPorSede(Request $request)
     {
         $authUser = Auth::user();
@@ -62,9 +62,18 @@ class FrequenciaActividadeController extends Controller
                 return $prof;
             });
 
+        $membros = User::where('nivel_acesso_id', 5)
+            ->where('sede_id', $sede_id)
+            ->get(['id', 'name', 'sobrenome'])
+            ->map(function($membro) use ($presencas) {
+                $membro->tem_presenca = in_array($membro->id, $presencas);
+                return $membro;
+            });
+
         return response()->json([
             'alunos' => $alunos,
-            'professores' => $professores
+            'professores' => $professores,
+            'membros' => $membros
         ]);
     }
 
@@ -82,7 +91,7 @@ class FrequenciaActividadeController extends Controller
         ]);
     }
 
-    // Registra presenças de alunos e professores em atividades
+    // Registra presenças de alunos, professores e membros em atividades
     public function store(Request $request)
     {
         $authUser = Auth::user();
@@ -103,6 +112,7 @@ class FrequenciaActividadeController extends Controller
             'observacoes' => 'nullable|string',
             'alunos' => 'nullable|array',
             'professores' => 'nullable|array',
+            'membros' => 'nullable|array',
         ]);
 
         $ids = [];
@@ -142,9 +152,27 @@ class FrequenciaActividadeController extends Controller
                 $ids[] = $freq->id;
             }
         }
+        if ($request->has('membros')) {
+            foreach ($request->membros as $membro_id) {
+                $status = $request->input('status_membro')[$membro_id] ?? 'Presente';
+                $freq = Frequencia_actividade::create([
+                    'user_id' => $membro_id,
+                    'sede_id' => $validated['sede_id'],
+                    'actividade_id' => $validated['actividade_id'],
+                    'hora_inicio' => $validated['hora_inicio'] ?? null,
+                    'hora_fim' => $validated['hora_fim'] ?? null,
+                    'data_inicio' => $validated['data_inicio'],
+                    'data_fim' => $validated['data_fim'] ?? null,
+                    'status' => $status,
+                    'observacoes' => $validated['observacoes'] ?? null,
+                    'dia_semana' => \Carbon\Carbon::parse($validated['data_inicio'])->locale('pt_BR')->dayName,
+                ]);
+                $ids[] = $freq->id;
+            }
+        }
         if (empty($ids)) {
-            if ($request->ajax()) return response()->json(['error' => 'Selecione pelo menos um aluno ou professor para registrar presença.'], 422);
-            return Redirect::back()->withErrors(['error' => 'Selecione pelo menos um aluno ou professor para registrar presença.']);
+            if ($request->ajax()) return response()->json(['error' => 'Selecione pelo menos um aluno, professor ou membro para registrar presença.'], 422);
+            return Redirect::back()->withErrors(['error' => 'Selecione pelo menos um aluno, professor ou membro para registrar presença.']);
         }
         if ($request->ajax()) return response()->json(['success' => true, 'message' => 'Presença de atividade marcada com sucesso!']);
         return Redirect::back()->with('success', 'Presença de atividade marcada com sucesso!');
@@ -159,8 +187,9 @@ class FrequenciaActividadeController extends Controller
             ->get();
         $alunos = $presencas->filter(fn($p) => $p->user && $p->user->nivel_acesso_id == 4);
         $professores = $presencas->filter(fn($p) => $p->user && $p->user->nivel_acesso_id == 3);
+        $membros = $presencas->filter(fn($p) => $p->user && $p->user->nivel_acesso_id == 5);
         $dataRelatorio = now()->format('d/m/Y H:i:s');
-        $view = view('admin.menu.frequencia.relatorio_atividade_pdf', compact('atividade', 'alunos', 'professores', 'dataRelatorio'))->render();
+        $view = view('admin.menu.frequencia.relatorio_atividade_pdf', compact('atividade', 'alunos', 'professores', 'membros', 'dataRelatorio'))->render();
         $mpdf = new Mpdf(['mode' => 'utf-8', 'format' => 'A4']);
         $mpdf->WriteHTML($view);
         $nomeArquivo = 'relatorio_presenca_atividade_' . $atividade->id . '_' . now()->format('Ymd_His') . '.pdf';
@@ -168,4 +197,4 @@ class FrequenciaActividadeController extends Controller
             ->header('Content-Type', 'application/pdf')
             ->header('Content-Disposition', 'attachment; filename="' . $nomeArquivo . '"');
     }
-} 
+}

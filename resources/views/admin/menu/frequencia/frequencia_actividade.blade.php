@@ -93,7 +93,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <h6>Alunos da Sede</h6>
                         <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
                             <table class="table table-bordered table-sm">
@@ -110,7 +110,7 @@
                             </table>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <h6>Professores da Sede</h6>
                         <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
                             <table class="table table-bordered table-sm">
@@ -123,6 +123,23 @@
                                 </thead>
                                 <tbody id="professores-atividade-tbody">
                                     <tr><td colspan="3" class="text-center">Nenhum professor encontrado</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Membros da Sede</h6>
+                        <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
+                            <table class="table table-bordered table-sm">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="select-all-membros"></th>
+                                        <th>Nome</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="membros-atividade-tbody">
+                                    <tr><td colspan="3" class="text-center">Nenhum membro encontrado</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -205,6 +222,26 @@ function carregarUsuariosAtividade() {
                     </tr>`;
                 });
             }
+            // Membros
+            let membrosTbody = document.getElementById('membros-atividade-tbody');
+            membrosTbody.innerHTML = '';
+            if (data.membros.length === 0) {
+                membrosTbody.innerHTML = '<tr><td colspan="3" class="text-center">Nenhum membro encontrado</td></tr>';
+            } else {
+                data.membros.forEach(membro => {
+                    let disabled = membro.tem_presenca ? 'disabled class="disabled-checkbox" title="Presença já registrada para esta atividade"' : '';
+                    membrosTbody.innerHTML += `<tr>
+                        <td><input type='checkbox' class='membro-checkbox' name='membros[]' value='${membro.id}' ${disabled}></td>
+                        <td>${membro.name} ${membro.sobrenome} ${membro.tem_presenca ? '<span class="tooltip-text">(Presença já registrada)</span>' : ''}</td>
+                        <td>
+                            <select class='form-select form-select-sm' name='status_membro[${membro.id}]' ${disabled}>
+                                <option value="Presente">Presente</option>
+                                <option value="Ausente">Ausente</option>
+                            </select>
+                        </td>
+                    </tr>`;
+                });
+            }
         });
 }
 
@@ -232,6 +269,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     document.getElementById('select-all-professores').addEventListener('change', function() {
         document.querySelectorAll('.prof-checkbox').forEach(cb => cb.checked = this.checked);
+    });
+    document.getElementById('select-all-membros').addEventListener('change', function() {
+        document.querySelectorAll('.membro-checkbox').forEach(cb => cb.checked = this.checked);
     });
 
     // Preencher datas/horas da atividade ao selecionar
@@ -288,6 +328,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (select) select.disabled = true;
             }
         });
+        document.querySelectorAll('.membro-checkbox').forEach(cb => {
+            if (!cb.checked) {
+                let select = cb.closest('tr').querySelector('select[name^="status_membro"]');
+                if (select) select.disabled = true;
+            }
+        });
         // AJAX submit para feedback
         e.preventDefault();
         var form = this;
@@ -332,4 +378,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-@endpush 
+@endpush
