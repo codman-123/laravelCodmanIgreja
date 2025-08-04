@@ -18,10 +18,11 @@ return new class extends Migration
             $table->enum('status',["pendente","aceite","rejeitada"]);
             $table->foreignId('destinatario_id')->references('id')->on("users")->onDelete("Cascade");
             $table->foreignId('emissor_id')->references('id')->on("users")->onDelete("Cascade");
+            $table->foreignId('departamento_id')->references('id')->on("departamentos")->onDelete("Cascade");
             $table->foreignId('sede_id')->references('id')->on("sedes")->onDelete("Cascade");
             $table->timestamps();
         });
-           
+
     }
 
     /**

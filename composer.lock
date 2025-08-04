@@ -4,11 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-<<<<<<< HEAD
     "content-hash": "a8f6bf7c7f7241cfdb5b8000e70b8d01",
-=======
-    "content-hash": "8fc1b8327e1e28d0195cb474f18f434f",
->>>>>>> morgado_prod_v1
     "packages": [
         {
             "name": "brick/math",
@@ -6309,7 +6305,6 @@
             "time": "2024-12-21T16:25:41+00:00"
         },
         {
-<<<<<<< HEAD
             "name": "twilio/sdk",
             "version": "8.7.0",
             "source": {
@@ -6360,8 +6355,6 @@
             "time": "2025-07-24T08:04:30+00:00"
         },
         {
-=======
->>>>>>> morgado_prod_v1
             "name": "vlucas/phpdotenv",
             "version": "v5.6.2",
             "source": {

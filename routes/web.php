@@ -1,7 +1,9 @@
 <?php
+
+use App\Http\Controllers\Admin\SolicitacaoController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', 'inicio' );
+Route::redirect('/', 'inicio');
 //Routas guests
 Route::prefix('inicio')->group(function () {
     Route::name('homeUser.')->group(function () {
@@ -19,8 +21,8 @@ Route::prefix('inicio')->group(function () {
 
 Route::prefix('auth')->name('auth.')->group(function () {
     Route::post('/auth', [App\Http\Controllers\Auth\AuthController::class, 'auth'])->name('auth');
-    Route::get("/editar/perfil/{user}",[App\Http\Controllers\Admin\UserController::class,'showeditarPerfil'])->name("show.page.editar.perfil");
-    Route::put("/editar/perfil/{user}",[App\Http\Controllers\Admin\UserController::class,'editarPerfil'])->name("editar.perfil");
+    Route::get("/editar/perfil/{user}", [App\Http\Controllers\Admin\UserController::class, 'showeditarPerfil'])->name("show.page.editar.perfil");
+    Route::put("/editar/perfil/{user}", [App\Http\Controllers\Admin\UserController::class, 'editarPerfil'])->name("editar.perfil");
     Route::get('/login', [App\Http\Controllers\Auth\AuthController::class, 'login'])->name('login');
     Route::get('/logout', [App\Http\Controllers\Auth\AuthController::class, 'logout'])->name('logout');
 
@@ -52,23 +54,22 @@ Route::post('/new-password', [\App\Http\Controllers\Auth\ForgotPasswordPhoneCont
 Route::middleware(['auth'])->group(function () {
 
 
-    //Rotas dos membros comuns 
-    Route::prefix("usuarios")->name("membro.")->group(function(){
-        Route::get('/',[\App\Http\Controllers\Auth\MembroController::class,'index'])->name('dashboard');
-        Route::get('/grupos',[\App\Http\Controllers\Auth\MembroController::class,'grupos'])->name('grupos');
-        Route::get('/departamentos',[\App\Http\Controllers\Auth\MembroController::class,'departamentos'])->name('departamentos');
-        Route::get('/solicitacoes/{type}',[\App\Http\Controllers\Auth\MembroController::class,'solicitacoes'])->name('solicitacoes');
-        Route::put('/solicitacao/{solicitacao}',[\App\Http\Controllers\Auth\MembroController::class,'update'])->name('update');
-        Route::post('/solicitacao',[\App\Http\Controllers\Auth\MembroController::class,'store'])->name('store');
+    //Rotas dos membros comuns
+    Route::prefix("usuarios")->name("membro.")->group(function () {
+        Route::get('/', [\App\Http\Controllers\Auth\MembroController::class, 'index'])->name('dashboard');
+        Route::get('/grupos', [\App\Http\Controllers\Auth\MembroController::class, 'grupos'])->name('grupos');
+        Route::get('/departamentos', [\App\Http\Controllers\Auth\MembroController::class, 'departamentos'])->name('departamentos');
+        Route::get('/solicitacoes/{type}', [\App\Http\Controllers\Auth\MembroController::class, 'solicitacoes'])->name('solicitacoes');
+        Route::put('/solicitacao/{solicitacao}', [\App\Http\Controllers\Auth\MembroController::class, 'update'])->name('update');
+        Route::post('/solicitacao', [\App\Http\Controllers\Auth\MembroController::class, 'store'])->name('store');
     });
 
     // Rotas do Admin
     Route::prefix('admin')->group(function () {
-         //Rotas da dashboard
-        Route::prefix('dashboard')->group(function(){
+        //Rotas da dashboard
+        Route::prefix('dashboard')->group(function () {
             Route::get('/professor', [App\Http\Controllers\Auth\DashboardController::class, 'professor'])->name('admin.menu.professor');
             Route::get('/secretario', [App\Http\Controllers\Auth\DashboardController::class, 'secretario'])->name('admin.menu.secretario');
-
         });
         Route::get('/matriculas', [App\Http\Controllers\Admin\MatriculoController::class, 'index'])->name('menu.matricula.index');
         // Rotas do Menu Admin
@@ -149,7 +150,7 @@ Route::middleware(['auth'])->group(function () {
             });
 
             // Rotas de Turmas
-             Route::prefix('turmas')->name('admin.menu.turma.')->group(function () {
+            Route::prefix('turmas')->name('admin.menu.turma.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\TurmaController::class, 'index'])->name('index');
                 Route::get('/create', [App\Http\Controllers\Admin\TurmaController::class, 'create'])->name('create');
                 Route::post('/', [App\Http\Controllers\Admin\TurmaController::class, 'store'])->name('store');
@@ -175,7 +176,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::post('/store', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'store'])->name('store');
                 Route::get('/usuarios-por-sede', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'getUsuariosPorSede'])->name('usuarios-por-sede');
             });
-             Route::prefix('submodulo')->name('admin.menu.submodulo.')->group(function () {
+            Route::prefix('submodulo')->name('admin.menu.submodulo.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\SubmoduloController::class, 'index'])->name('index');
                 Route::get('/create', [App\Http\Controllers\Admin\SubmoduloController::class, 'create'])->name('create');
                 Route::post('/', [App\Http\Controllers\Admin\SubmoduloController::class, 'store'])->name('store');
@@ -220,7 +221,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::put('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'update'])->name('update');
                 Route::delete('/{curso}', [App\Http\Controllers\Auth\CursoController::class, 'destroy'])->name('destroy');
             });
-               // Rotas de Cursos
+            // Rotas de Cursos
             Route::prefix('academico/modulos')->name('admin.menu.modulo.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Auth\ModuloController::class, 'index'])->name('index');
                 Route::get('/create', [App\Http\Controllers\Auth\ModuloController::class, 'create'])->name('create');
@@ -230,13 +231,13 @@ Route::middleware(['auth'])->group(function () {
                 Route::put('/{modulo}', [App\Http\Controllers\Auth\ModuloController::class, 'update'])->name('update');
                 Route::delete('/{modulo}', [App\Http\Controllers\Auth\ModuloController::class, 'destroy'])->name('destroy');
             });
-             // Rotas de Frequencias de Atividades
+            // Rotas de Frequencias de Atividades
             Route::prefix('frequencia-actividade')->name('admin.menu.frequencia_actividade.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'index'])->name('index');
                 Route::get('/usuarios', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'getUsuariosPorSede'])->name('usuarios-por-sede');
                 Route::post('/registrar', [App\Http\Controllers\Admin\FrequenciaActividadeController::class, 'store'])->name('store');
             });
-               // Rotas de Cursos
+            // Rotas de Cursos
             Route::prefix('academico/modulos')->name('admin.menu.modulo.')->group(function () {
                 Route::get('/', [App\Http\Controllers\Auth\ModuloController::class, 'index'])->name('index');
                 Route::get('/create', [App\Http\Controllers\Auth\ModuloController::class, 'create'])->name('create');
@@ -268,11 +269,10 @@ Route::middleware(['auth'])->group(function () {
                 Route::put('/{departamento}', [App\Http\Controllers\Admin\DepartamentoController::class, 'update'])->name('update');
                 Route::delete('/{departamento}', [App\Http\Controllers\Admin\DepartamentoController::class, 'destroy'])->name('destroy');
             });
-
         });
     });
 
-    Route::prefix('relatorios')->group(function() {
+    Route::prefix('relatorios')->group(function () {
         Route::get('', [App\Http\Controllers\Admin\RelatorioController::class, 'index'])->name('admin.relatorios.index');
         Route::get('usuarios', [App\Http\Controllers\Admin\RelatorioController::class, 'usuarios'])->name('admin.relatorios.usuarios');
         Route::get('alunos', [App\Http\Controllers\Admin\RelatorioController::class, 'alunos'])->name('admin.relatorios.alunos');
@@ -289,7 +289,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('provincias', [App\Http\Controllers\Admin\RelatorioController::class, 'provincias'])->name('admin.relatorios.provincias');
     });
 
-    Route::prefix('relatorios/secretario')->group(function() {
+    Route::prefix('relatorios/secretario')->group(function () {
         Route::get('/', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'indexSecretario'])->name('admin.relatorios.indexSecretario');
         Route::get('usuarios', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'usuariosSecretario'])->name('admin.relatorios.usuariosSecretario');
         Route::get('alunos', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'alunosSecretario'])->name('admin.relatorios.alunosSecretario');
@@ -306,6 +306,14 @@ Route::middleware(['auth'])->group(function () {
         Route::get('provincias', [App\Http\Controllers\Admin\RelatorioSecretarioController::class, 'provinciasSecretario'])->name('admin.relatorios.provinciasSecretario');
     });
 
+    Route::prefix('admin')->group(function () {
+        Route::get('solicitacao', [SolicitacaoController::class, 'index'])->name('admin.solicitacao.index');
+        Route::post('solicitacao/criar', [SolicitacaoController::class, 'criar'])->name('admin.solicitacao.criar');
+        Route::patch('solicitacao/{solicitacao}/aprovar', [SolicitacaoController::class, 'aprovar'])->name('admin.solicitacao.aprovar');
+        Route::patch('solicitacao/{solicitacao}/rejeitar', [SolicitacaoController::class, 'rejeitar'])->name('admin.solicitacao.rejeitar');
+        Route::get('solicitacao/{solicitacao}/pdf', [SolicitacaoController::class, 'gerarPdf'])->name('admin.solicitacao.pdf');
+    });
+
     //Routas para o usuario
     Route::prefix('usuario')->group(function () {
         Route::prefix('painel/usuario')->name('painelUser.')->group(function () {
@@ -317,7 +325,7 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/detalhes/actidades', [App\Http\Controllers\UserHome\DashboardUserController::class, 'detalhesActidades'])->name('detalhesActidades');
             Route::get('/ediitar/perfil', [App\Http\Controllers\UserHome\DashboardUserController::class, 'etitarPerfil'])->name('etitarPerfil');
             Route::get('/Dashboard/Certificados', [App\Http\Controllers\UserHome\DashboardUserController::class, 'DashUserCertificados'])->name('DashUserCertificados');
-        }); 
+        });
     });
 });
 
