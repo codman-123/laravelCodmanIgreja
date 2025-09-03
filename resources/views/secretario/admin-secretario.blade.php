@@ -48,7 +48,7 @@
             position: fixed;
             z-index: 1000;
             left: 0;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
             transform: translateX(0);
         }
 
@@ -75,13 +75,41 @@
             }
         }
 
+        @media (max-width: 768px) {
+            /* Corrigindo a lógica CSS para mobile - sidebar fechada por padrão */
+            #sidebar {
+                transform: translateX(-100%);
+            }
+
+            /* Quando não tem a classe hidden, a sidebar aparece em mobile */
+            #sidebar:not(.hidden) {
+                transform: translateX(0);
+            }
+
+            #content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            /* Adicionando overlay quando sidebar está aberta em mobile */
+            #sidebar:not(.hidden)::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: -1;
+            }
+        }
+
         /* Botão que acompanha a sidebar */
         #sidebarCollapse {
             position: fixed;
-            left: 260px;
+            left: 10px;
             top: 10px;
             z-index: 1100;
-            transition: all 0.3s ease;
             background: #198754;
             color: white;
             border: none;
@@ -92,28 +120,16 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
 
-        #sidebar.hidden + #content #sidebarCollapse {
-            left: 10px;
-        }
-
-        @media (max-width: 768px) {
-            #sidebar:not(.hidden) {
-                transform: translateX(0);
-            }
-
-            #sidebar.hidden {
-                transform: translateX(-100%);
-            }
-
+        @media (min-width: 769px) {
             #sidebarCollapse {
-                left: 10px;
+                left: 260px;
             }
 
-            #sidebar:not(.hidden) + #content #sidebarCollapse {
-                left: 260px;
+            #sidebar.hidden + #content #sidebarCollapse {
+                left: 10px;
             }
         }
 
@@ -161,7 +177,7 @@
         .card {
             border: none;
             border-radius: 10px;
-            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,.125);
             margin-bottom: 20px;
             height: 100%;
         }
@@ -231,7 +247,7 @@
 <body>
     <div class="wrapper">
         <!-- Sidebar -->
-        <nav id="sidebar" class="active">
+        <nav id="sidebar">
             <div class="sidebar-header text-center">
                 <img src="{{ asset('img/igreja.jpg') }}" alt="Logo Igreja" class="sidebar-logo">
                 <h6 class="mt-2 text-white">Secretário</h6>
@@ -241,86 +257,74 @@
                 <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
                     <a href="{{ route('admin.menu.secretario')}}"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
                 </li>
-
-
                 <li>
                     <a href="#cultoSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                         <i class="fas fa-church"></i> <span>Acadêmico</span>
                     </a>
                     <ul class="collapse list-unstyled" id="cultoSubmenu">
-                            <li>
-                                <a href="{{ route('admin.menu.curso.index')}}"><i class="fas fa-book"></i> Cursos</a>
-                            </li>
-                            <li>
-                                <a href="{{ route('admin.menu.turma.index')}}"><i class="fas fa-users"></i>Turmas</a>
-                            </li>
-                            <li>
-                                <a href="{{ route('admin.menu.matricula.index')}}"><i class="fas fa-clipboard-list"></i>Matrículas</a>
-                            </li>
-                            <li>
-                                    <a href="{{ route('admin.menu.modulo.index') }}"><i
-                                            class="fas fa-user-graduate"></i> Módulos</a>
-                                </li>
-                                 <li>
-                                    <a href="{{ route('admin.menu.departamento.index') }}"><i
-                                            class="fas fa-user-graduate"></i> Departamentos</a>
-                                </li>
-                                 <li>
-                                    <a href="{{ route('admin.menu.grupo.index') }}"><i
-                                            class="fas fa-user-graduate"></i>Grupos</a>
-                                </li>
-                                <li>
-                                    <a href="{{ route('admin.menu.alunos.documentos.index') }}"><i
-                                            class="fas fa-user-graduate"></i>Documentos dos Alunos</a>
-                                </li>
+                        <li>
+                            <a href="{{ route('admin.menu.curso.index')}}"><i class="fas fa-book"></i> Cursos</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.menu.turma.index')}}"><i class="fas fa-users"></i>Turmas</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.menu.matricula.index')}}"><i class="fas fa-clipboard-list"></i>Matrículas</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.menu.modulo.index') }}"><i class="fas fa-user-graduate"></i> Módulos</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.menu.departamento.index') }}"><i class="fas fa-user-graduate"></i> Departamentos</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.menu.grupo.index') }}"><i class="fas fa-user-graduate"></i>Grupos</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.menu.alunos.documentos.index') }}"><i class="fas fa-user-graduate"></i>Documentos dos Alunos</a>
+                        </li>
                     </ul>
                 </li>
-
                 <li>
                     <a href="{{ route('admin.menu.avaliacao.index')}}">
                         <i class="fas fa-clipboard-check"></i> <span>Avaliações</span>
                     </a>
                 </li>
-
-                    <li>
-                        <a href="{{ route('admin.menu.actividade.index')}}">
-                            <i class="fas fa-clipboard"></i> <span>Atividades</span>
-                        </a>
-                    </li>
-
+                <li>
+                    <a href="{{ route('admin.menu.actividade.index')}}">
+                        <i class="fas fa-clipboard"></i> <span>Atividades</span>
+                    </a>
+                </li>
                 <li>
                     <a href="{{ route('admin.relatorios.indexSecretario') }}">
                         <i class="fas fa-file-alt"></i> <span>Relatórios</span>
                     </a>
                 </li>
-
                 <li>
                     <a href="{{ route('admin.menu.frequencia.index')}}">
                         <i class="fas fa-clipboard"></i> <span>Frequência</span>
                     </a>
                 </li>
-
                 <li>
                     <a href="{{ route('admin.menu.sede.show',[auth()->user()->id])}}">
                         <i class="fas fa-map-pin"></i> <span>Sede</span>
                     </a>
                 </li>
                 <li>
-                        <a href="{{ route('admin.menu.usuario.professores') }}">
-                            <i class="fas fa-chalkboard-teacher"></i> <span>Formadores</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.menu.usuario.alunos') }}">
-                            <i class="fas fa-child"></i> <span>Alunos</span>
-                        </a>
-                    </li>
-                     <li>
-                        <a href="{{ route('admin.menu.usuario.alunos-nao-matriculados') }}">
-                            <i class="fas fa-chalkboard-teacher"></i><span>Alunos Não Matriculados</span>
-                        </a>
-                    </li>
-                    
+                    <a href="{{ route('admin.menu.usuario.professores') }}">
+                        <i class="fas fa-chalkboard-teacher"></i> <span>Formadores</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.menu.usuario.alunos') }}">
+                        <i class="fas fa-child"></i> <span>Alunos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.menu.usuario.alunos-nao-matriculados') }}">
+                        <i class="fas fa-chalkboard-teacher"></i><span>Alunos Não Matriculados</span>
+                    </a>
+                </li>
             </ul>
         </nav>
 
@@ -411,92 +415,71 @@
     </div>
 
     <!-- Additional Scripts -->
-    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-   
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const sidebar = document.getElementById('sidebar');
-            const content = document.getElementById('content');
             const sidebarCollapse = document.getElementById('sidebarCollapse');
 
-            // Verifica o estado inicial
-            let isSidebarOpen = localStorage.getItem('sidebarState') !== 'closed';
+            function toggleSidebar() {
+                if (window.innerWidth <= 768) {
+                    // Em mobile, alterna entre mostrar e esconder
+                    sidebar.classList.toggle('hidden');
+                } else {
+                    // Em desktop, mantém a lógica original
+                    sidebar.classList.toggle('hidden');
+                }
+                console.log('[v0] Sidebar toggled. Hidden:', sidebar.classList.contains('hidden'));
+            }
 
-            // Aplica o estado inicial
-            if (!isSidebarOpen) {
+            // Evento de clique no botão
+            sidebarCollapse.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleSidebar();
+            });
+
+            if (window.innerWidth <= 768) {
                 sidebar.classList.add('hidden');
             }
 
-            // Função para alternar a sidebar
-            function toggleSidebar() {
-                isSidebarOpen = !isSidebarOpen;
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768 &&
+                    !sidebar.contains(e.target) &&
+                    !sidebarCollapse.contains(e.target) &&
+                    !sidebar.classList.contains('hidden')) {
+                    sidebar.classList.add('hidden');
+                }
+            });
 
-                sidebar.classList.toggle('hidden');
-
-                // Salva o estado no localStorage
-                localStorage.setItem('sidebarState', isSidebarOpen ? 'open' : 'closed');
-
-                // Ajusta a posição do botão
-                adjustButtonPosition();
-            }
-
-            // Ajusta a posição do botão
+            // Ajusta a posição do botão em desktop
             function adjustButtonPosition() {
                 if (window.innerWidth > 768) {
                     sidebarCollapse.style.left = sidebar.classList.contains('hidden') ? '10px' : '260px';
                 } else {
-                    sidebarCollapse.style.left = sidebar.classList.contains('hidden') ? '10px' : '260px';
+                    sidebarCollapse.style.left = '10px';
                 }
             }
 
-            // Evento de clique no botão
-            sidebarCollapse.addEventListener('click', toggleSidebar);
+            // Aplica a posição inicial do botão
+            adjustButtonPosition();
 
-            // Comportamento responsivo
-            function checkResponsive() {
-                if (window.innerWidth <= 768) {
-                    // Mobile - fecha a sidebar por padrão
-                    if (isSidebarOpen) {
-                        toggleSidebar();
-                    }
-                } else {
-                    // Desktop - abre a sidebar por padrão
-                    if (!isSidebarOpen) {
-                        toggleSidebar();
-                    }
-                }
-            }
-
-            // Verifica na carga inicial
-            if (window.innerWidth <= 768) {
-                checkResponsive();
-            } else {
-                adjustButtonPosition();
-            }
-
-            // Verifica no redimensionamento
             window.addEventListener('resize', function() {
                 if (window.innerWidth <= 768) {
-                    if (isSidebarOpen) {
-                        sidebar.classList.add('hidden');
-                        isSidebarOpen = false;
-                        localStorage.setItem('sidebarState', 'closed');
-                    }
+                    sidebar.classList.add('hidden'); // Fecha a sidebar em mobile
                 } else {
-                    if (!isSidebarOpen) {
+                    // Em desktop, remove a classe hidden se estava fechada por mobile
+                    if (sidebar.classList.contains('hidden')) {
                         sidebar.classList.remove('hidden');
-                        isSidebarOpen = true;
-                        localStorage.setItem('sidebarState', 'open');
                     }
                 }
                 adjustButtonPosition();
+                console.log('[v0] Window resized. Width:', window.innerWidth, 'Sidebar hidden:', sidebar.classList.contains('hidden'));
             });
         });
     </script>

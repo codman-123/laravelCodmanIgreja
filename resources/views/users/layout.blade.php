@@ -6,6 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title')</title>
 
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
     <!-- Vite Assets -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 
@@ -197,6 +200,23 @@
             .carousel-control-next {
                 right: 10px;
             }
+
+            /* Estilos para o botão de login no menu responsivo */
+            .navbar-collapse .btn {
+                margin-top: 10px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .navbar-collapse .dropdown {
+                width: 100%;
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            .navbar-collapse .profile-circle {
+                margin: 0 auto;
+            }
         }
 
         /* ===== OUTROS ESTILOS ===== */
@@ -300,14 +320,12 @@
                     </li>
                 </ul>
 
-                @guest
-                    <div class="d-flex">
+                <div class="d-flex align-items-center">
+                    @guest
                         <a href="{{ route('auth.login') }}" class="btn btn-outline-success me-2">Entrar</a>
-                    </div>
-                @endguest
+                    @endguest
 
-                @auth
-                    <div class="d-flex align-items-center">
+                    @auth
                         <div class="dropdown me-3">
                             <div class="d-flex align-items-center" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <div class="profile-circle">BS</div>
@@ -318,13 +336,11 @@
                                 <li><a class="dropdown-item" href="{{ route('auth.logout') }}"><i class="bi bi-box-arrow-in-right me-2"></i>Logout</a></li>
                             </ul>
                         </div>
-                    </div>
-                @endauth
+                    @endauth
+                </div>
             </div>
         </div>
     </nav>
-
-
 
     <!-- Conteúdo Principal -->
     <div class="container-fluid p-4">
@@ -364,6 +380,9 @@
             </div>
         </div>
     </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

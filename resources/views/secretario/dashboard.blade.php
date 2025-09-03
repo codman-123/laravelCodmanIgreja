@@ -129,7 +129,8 @@
         </div>
     </div>
 </div>
- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 @push('dashboard-scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -139,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
     const usuariosPorMeses = @json($usuariosPorMeses);
     const actividadesPorMeses = @json($actividadesPorMeses);
-    
+
     let usuarios = [];
     for (let index = 0; index < usuariosPorMeses.length; index++) {
         usuarios[index] = usuariosPorMeses[index].total;
@@ -149,7 +150,7 @@ document.addEventListener('DOMContentLoaded', function() {
     for (let index = 0; index < actividadesPorMeses.length; index++) {
         actividades[index] = actividadesPorMeses[index].total;
     }
-   
+
     // Dados para o gráfico de crescimento
     const sedes = [
         { id: 1, nome: 'Sede Central', membros_count: 120 },
@@ -189,10 +190,10 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 label : "Quantidade de Usuários Por Mês",
                 data: usuarios,
-             
+
             }]
         },
-       
+
     });
 
     // Distribuição por Sede Chart
@@ -202,7 +203,7 @@ document.addEventListener('DOMContentLoaded', function() {
         data: {
             labels: meses,
             datasets: [{
-                
+
                 label : "Quantidade de Actividades Por Mês",
                 data: actividades,
                 borderWidth: 0
