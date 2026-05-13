@@ -10,14 +10,14 @@ O sistema é uma plataforma web para gestão administrativa, acadêmica e comuni
 - Disponibiliza seção informativa “sobre/acerca”.
 
 ### 2) Autenticação e segurança de acesso
-- Login/logout de utilizadores.
+- Login/logout de usuários.
 - Login social com Google.
-- Recuperação de palavra-passe por e-mail.
-- Recuperação de palavra-passe por telefone com código.
+- Recuperação de senha por e-mail.
+- Recuperação de senha por telefone com código.
 - Edição de perfil do utilizador autenticado.
 
-### 3) Gestão de utilizadores e perfis
-- Cadastro e gestão de utilizadores (incluindo professores, secretários e alunos).
+### 3) Gestão de usuários e perfis
+- Cadastro e gestão de usuários (incluindo professores, secretários e alunos).
 - Gestão de níveis de acesso.
 - Acompanhamento de alunos matriculados e não matriculados.
 
@@ -57,14 +57,14 @@ O sistema é uma plataforma web para gestão administrativa, acadêmica e comuni
 - Remoção de notificações.
 
 ### 10) Relatórios
-- Relatórios administrativos para utilizadores, alunos, turmas, frequências, matrículas, avaliações, módulos, submódulos, cursos, sedes, atividades, municípios e províncias.
+- Relatórios administrativos para usuários, alunos, turmas, frequências, matrículas, avaliações, módulos, submódulos, cursos, sedes, atividades, municípios e províncias.
 - Relatórios específicos para perfil de secretário.
 
 ## Perfis principais no sistema
 - **Administrador**
 - **Secretário**
 - **Professor**
-- **Membro/Utilizador autenticado**
+- **Membro/Usuário autenticado**
 - **Aluno**
 
 ## Tecnologias base
