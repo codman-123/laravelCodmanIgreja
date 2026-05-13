@@ -1,13 +1,13 @@
 # Documento do Sistema - Laravel Codman Igreja
 
 ## Visão geral
-O sistema é uma plataforma web para gestão administrativa, académica e comunitária de uma igreja/escola, com áreas públicas e áreas internas para membros, alunos e equipa administrativa.
+O sistema é uma plataforma web para gestão administrativa, acadêmica e comunitária de uma igreja/escola, com áreas públicas e áreas internas para membros, alunos e equipe administrativa.
 
 ## O que o sistema faz
 
 ### 1) Área pública
-- Exibe página inicial, perfil institucional, actividades, cursos e detalhes de conteúdos.
-- Disponibiliza secção informativa “sobre/acerca”.
+- Exibe página inicial, perfil institucional, atividades, cursos e detalhes de conteúdos.
+- Disponibiliza seção informativa “sobre/acerca”.
 
 ### 2) Autenticação e segurança de acesso
 - Login/logout de utilizadores.
@@ -25,18 +25,18 @@ O sistema é uma plataforma web para gestão administrativa, académica e comuni
 - Gestão de províncias e municípios.
 - Gestão de sedes.
 
-### 5) Gestão académica
+### 5) Gestão acadêmica
 - Gestão de cursos, módulos e submódulos.
 - Gestão de turmas.
 - Matrículas individuais e em lote.
 - Verificações de capacidade de turma e listagens de apoio para matrícula.
 - Gestão de avaliações e notas.
-- Registo de frequências/presenças por turma.
+- Registro de frequências/presenças por turma.
 
-### 6) Gestão de actividades comunitárias
-- Cadastro e gestão de actividades.
-- Registo e controlo de frequência em actividades.
-- Geração de relatórios de presença em actividades.
+### 6) Gestão de atividades comunitárias
+- Cadastro e gestão de atividades.
+- Registro e controle de frequência em atividades.
+- Geração de relatórios de presença em atividades.
 
 ### 7) Grupos, departamentos e solicitações
 - Gestão de grupos e departamentos.
@@ -49,7 +49,7 @@ O sistema é uma plataforma web para gestão administrativa, académica e comuni
   - disciplinas,
   - avaliações,
   - frequências,
-  - actividades.
+  - atividades.
 
 ### 9) Notificações
 - Listagem de notificações.
@@ -57,7 +57,7 @@ O sistema é uma plataforma web para gestão administrativa, académica e comuni
 - Remoção de notificações.
 
 ### 10) Relatórios
-- Relatórios administrativos para utilizadores, alunos, turmas, frequências, matrículas, avaliações, módulos, submódulos, cursos, sedes, actividades, municípios e províncias.
+- Relatórios administrativos para utilizadores, alunos, turmas, frequências, matrículas, avaliações, módulos, submódulos, cursos, sedes, atividades, municípios e províncias.
 - Relatórios específicos para perfil de secretário.
 
 ## Perfis principais no sistema
